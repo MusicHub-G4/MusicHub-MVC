@@ -5,8 +5,10 @@ using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Data;
 using MusicHubMVC.Models;
+using MusicHubMVC.ViewModel;
 
 namespace MusicHubMVC.Controllers;
 
@@ -27,4 +29,5 @@ public class UsuarioController : Controller
         _environment = environment;
         _passwordHasher = passwordHasher;
     }
+
 }
