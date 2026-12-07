@@ -6,6 +6,8 @@ namespace MusicHubMVC.Models;
 public partial class Usuario
 {
     public int IdUsuario { get; set; }
+    
+    public string? Nome { get; set; }
 
     public string? NomeUsuario { get; set; }
 
@@ -13,9 +15,11 @@ public partial class Usuario
 
     public string Senha { get; set; } = null!;
 
-    public string? FotoURL { get; set; }
+    public string? FotoURL { get; set; } //
 
     public int? Plano { get; set; }
+
+    public bool? Excluido { get; set; }
 
     public DateTime? DataCadastro { get; set; }
 

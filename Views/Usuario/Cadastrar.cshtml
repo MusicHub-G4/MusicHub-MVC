@@ -1,0 +1,171 @@
+@model MusicHubMVC.ViewModel.CadastrarUsuarioViewModel
+
+@{
+    ViewData["Title"] = "Cadastrar";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/global.css">
+    <link rel="stylesheet" href="~/css/login-cadastro.css" />
+}
+
+<div class="tela-login">
+    <div class="cabecalho">
+        <a asp-controller="Home" asp-action="Index">
+            <img src="~/img/LogoQuadFundo.png" alt="Logo do MusicHub" />
+        </a>
+        <div class="texto-cabecalho-cadastro">
+            <div class="texto-cabecalho">
+                <h1>Cadastrar</h1>
+                <p>Cadastre-se para acessar o MusicHub</p>
+            </div>
+        </div>
+    </div>
+    
+    <form asp-controller="Usuario" asp-action="Cadastrar" method="post" enctype="multipart/form-data"
+            class="formulario-cadastroArtista">
+        <div asp-validation-summary="ModelOnly" class="erro-validacao"></div>
+
+        <!-- Cabeçalho Visual de Banner e Foto (já usa suas classes prontas) -->
+        <div class="personalizacao-perfil">
+            <div class="banner-cadastro" id="box-banner" style="display: none;">
+                <label asp-for="BannerURL" class="adicionar-banner">
+                    Adicionar Banner
+                    <input asp-for="BannerURL" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                </label>
+            </div>
+
+            <div class="foto-perfil-cadastro" id="box-foto">
+                <label asp-for="FotoURL" class="adicionar-foto">
+                    +
+                    <span class="icone-camera-foto">📷</span>
+                    <input asp-for="FotoURL" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                </label>
+            </div>
+
+            <div class="texto-personalizacao">
+                <h3>Personalize seu perfil</h3>
+                <p>Escolha seu tipo de conta e adicione suas imagens</p>
+                <small asp-validation-for="FotoURL" class="erro-validacao"></small>
+                <small asp-validation-for="BannerURL" class="erro-validacao"></small>
+            </div>
+        </div>
+
+        <!-- Seletor de Tipo + Campos Comuns -->
+        <div class="informacoes-pessoais">
+            <h2>Dados da Conta</h2>
+            <div class="grade-campos">
+                <div class="campo">
+                    <label asp-for="TipoUsuario">Tipo de Conta</label>
+                    <select asp-for="TipoUsuario" id="TipoUsuario" class="input-form">
+                        <option value="Convidado">Ouvinte (Convidado)</option>
+                        <option value="Administrador">Artista (Administrador)</option>
+                    </select>
+                    <small asp-validation-for="TipoUsuario" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Nome">Nome Completo</label>
+                    <input asp-for="Nome" type="text" placeholder="Nome Completo" class="input-form" />
+                    <small asp-validation-for="Nome" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Email">E-mail</label>
+                    <input asp-for="Email" type="email" placeholder="E-mail" class="input-form" />
+                    <small asp-validation-for="Email" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Senha">Senha</label>
+                    <input asp-for="Senha" type="password" placeholder="Senha" class="input-form" />
+                    <small asp-validation-for="Senha" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="ConfirmarSenha">Confirmar Senha</label>
+                    <input asp-for="ConfirmarSenha" type="password" placeholder="Confirmar Senha" class="input-form" />
+                    <small asp-validation-for="ConfirmarSenha" class="erro-validacao"></small>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCO CONVIDADO -->
+        <div id="campos-convidado" class="informacoes-pessoais">
+            <h2>Perfil de Ouvinte</h2>
+            <div class="grade-campos">
+                <div class="campo">
+                    <label asp-for="NomeUsuario">Nome de Usuário</label>
+                    <input asp-for="NomeUsuario" type="text" placeholder="Nome de Usuário" class="input-form" />
+                    <small asp-validation-for="NomeUsuario" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="DataNascimento">Data de Nascimento</label>
+                    <div class="campo-data">
+                        <input asp-for="DataNascimento" type="date" class="input-form" />
+                    </div>
+                    <small asp-validation-for="DataNascimento" class="erro-validacao"></small>
+                </div>
+            </div>
+        </div>
+
+        <!-- BLOCO ADMINISTRADOR (ARTISTA) -->
+        <div id="campos-administrador" class="perfil-artistico" style="display: none;">
+            <h2>Perfil Artístico</h2>
+            <div class="grade-campos">
+                <div class="campo">
+                    <label asp-for="NomeArtistico">Nome Artístico</label>
+                    <input asp-for="NomeArtistico" type="text" placeholder="Nome Artístico" class="input-form" />
+                    <small asp-validation-for="NomeArtistico" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="EstiloMusical">Estilo Musical</label>
+                    <input asp-for="EstiloMusical" type="text" placeholder="Ex: Rock, Pop, Trap..."
+                            class="input-form" />
+                    <small asp-validation-for="EstiloMusical" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="AnoInicioCarreira">Ano de Início da Carreira</label>
+                    <input asp-for="AnoInicioCarreira" type="number" placeholder="Ex: 2020" class="input-form" />
+                    <small asp-validation-for="AnoInicioCarreira" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="CPF">CPF</label>
+                    <input asp-for="CPF" type="text" placeholder="000.000.000-00" class="input-form" />
+                    <small asp-validation-for="CPF" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Nacionalidade">Nacionalidade</label>
+                    <input asp-for="Nacionalidade" type="text" placeholder="Ex: Brasileira" class="input-form" />
+                    <small asp-validation-for="Nacionalidade" class="erro-validacao"></small>
+                </div>
+
+                <div class="campo">
+                    <label asp-for="Biografia">Biografia</label>
+                    <textarea asp-for="Biografia" placeholder="Conte um pouco sobre sua carreira..." class="input-form"
+                                style="height: 90px; resize: vertical;"></textarea>
+                    <small asp-validation-for="Biografia" class="erro-validacao"></small>
+                </div>
+            </div>
+        </div>
+
+        <div class="botoes">
+            <label class="link-termos">
+                <input type="checkbox" required />
+                Eu concordo com os <a href="~/Termos/termo.html" target="_blank">termos e condições</a>
+            </label>
+            <button type="submit" class="botao-cadastrar">CADASTRAR</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/cadastro-usuario.js"></script>
+    <script src="~/js/exibicao-foto-usuario.js"></script>
+}
