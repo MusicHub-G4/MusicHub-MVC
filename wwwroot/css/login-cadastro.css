@@ -787,3 +787,13 @@ input[type="checkbox"] {
         width: 100%;
     }
 }
+
+.erro-validacao {
+    color: #ff4d6d;
+    font-size: 0.82rem;
+    display: block;
+}
+
+.foto-perfil-cadastro.sem-banner {
+    margin-top: 0;
+}

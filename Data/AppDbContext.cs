@@ -36,9 +36,25 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdAdministrador).HasName("PK__Administ__2B3E34A846B984D6");
 
-            entity.Property(e => e.IdAdministrador).ValueGeneratedOnAdd();
+            entity.HasIndex(e => e.CPF, "UQ_Administrador_CPF").IsUnique();
+
+            entity.Property(e => e.IdAdministrador).ValueGeneratedNever();
+            entity.Property(e => e.NomeArtistico)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+            entity.Property(e => e.BannerURL)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+            entity.Property(e => e.EstiloMusical)
+                .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.CPF)
+                .HasMaxLength(14)
+                .IsUnicode(false);
             entity.Property(e => e.Nacionalidade)
                 .HasMaxLength(50)
+                .IsUnicode(false);
+            entity.Property(e => e.Biografia)
                 .IsUnicode(false);
 
             entity.HasOne(d => d.IdAdministradorNavigation).WithOne(p => p.Administrador)
@@ -70,7 +86,7 @@ public partial class AppDbContext : DbContext
         {
             entity.HasKey(e => e.IdConvidado).HasName("PK__Convidad__00F8C14968E2C117");
 
-            entity.Property(e => e.IdConvidado).ValueGeneratedOnAdd();
+            entity.Property(e => e.IdConvidado).ValueGeneratedNever();
 
             entity.HasOne(d => d.IdConvidadoNavigation).WithOne(p => p.Convidado)
                 .HasForeignKey<Convidado>(d => d.IdConvidado)
@@ -192,24 +208,28 @@ public partial class AppDbContext : DbContext
 
             entity.HasIndex(e => e.Email, "UQ__Usuario__A9D10534443D08FB").IsUnique();
 
-            entity.Property(e => e.DataCadastro)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
-            entity.Property(e => e.DataNascimento)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
-            entity.Property(e => e.Email)
-                .HasMaxLength(150)
-                .IsUnicode(false);
-            entity.Property(e => e.FotoURL)
-                .HasMaxLength(255)
+            entity.Property(e => e.Nome)
+                .HasMaxLength(100)
                 .IsUnicode(false);
             entity.Property(e => e.NomeUsuario)
                 .HasMaxLength(45)
                 .IsUnicode(false);
+            entity.Property(e => e.Email)
+                .HasMaxLength(150)
+                .IsUnicode(false);
             entity.Property(e => e.Senha)
                 .HasMaxLength(255)
                 .IsUnicode(false);
+            entity.Property(e => e.FotoURL)
+                .HasMaxLength(255)
+                .IsUnicode(false);
+            entity.Property(e => e.Excluido)
+                .HasDefaultValue(false);
+            entity.Property(e => e.DataCadastro)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnType("datetime");
+            entity.Property(e => e.DataNascimento)
+                .HasColumnType("datetime");
         });
 
         OnModelCreatingPartial(modelBuilder);

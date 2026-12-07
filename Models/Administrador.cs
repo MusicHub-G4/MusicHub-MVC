@@ -7,7 +7,19 @@ public partial class Administrador
 {
     public int IdAdministrador { get; set; }
 
+    public string NomeArtistico { get; set; } = null!;
+
+    public string BannerURL { get; set; } = null!;
+
+    public string EstiloMusical { get; set; } = null!;
+
+    public int AnoInicioCarreira { get; set; }
+
+    public string CPF { get; set; } = null!;
+
     public string? Nacionalidade { get; set; }
+
+    public string? Biografia { get; set; }
 
     public virtual Album? Album { get; set; }
 
