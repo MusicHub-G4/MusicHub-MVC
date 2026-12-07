@@ -30,7 +30,7 @@ public class CadastrarUsuarioViewModel
 
     public int? Plano { get; set; }
 
-    public DateOnly? DataCadastro { get; set; }
+    public DateTime DataCadastro { get; } = DateTime.Now;
 
     // Convidado
     [StringLength(50)]
@@ -55,5 +55,6 @@ public class CadastrarUsuarioViewModel
     [StringLength(60)]
     public string? Nacionalidade { get; set; }
 
+    [StringLength(500)]
     public string? Biografia { get; set; }
 }

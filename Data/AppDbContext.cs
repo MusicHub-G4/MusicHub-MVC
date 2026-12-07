@@ -88,6 +88,13 @@ public partial class AppDbContext : DbContext
 
             entity.Property(e => e.IdConvidado).ValueGeneratedNever();
 
+            entity.Property(e => e.NomeUsuario)
+                .HasMaxLength(100)
+                .IsUnicode(false);
+
+            entity.Property(e => e.DataNascimento)
+                .HasColumnType("date");
+
             entity.HasOne(d => d.IdConvidadoNavigation).WithOne(p => p.Convidado)
                 .HasForeignKey<Convidado>(d => d.IdConvidado)
                 .OnDelete(DeleteBehavior.ClientSetNull)
