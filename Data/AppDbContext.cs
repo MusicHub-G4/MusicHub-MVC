@@ -4,7 +4,6 @@ using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Models;
 
 namespace MusicHubMVC.Data;
-//APAGAAAAAAAAAAAAAAAAAAAA
 public partial class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options)

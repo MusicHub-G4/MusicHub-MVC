@@ -40,7 +40,7 @@ public class UsuarioController : Controller
     public async Task<IActionResult> Cadastrar(CadastrarUsuarioViewModel model)
     {
         // Valida o tipo de usuário
-        if (model.TipoUsuario != "Convidado" && model.TipoUsuario != "Administrador")
+        if (model.TipoUsuario != "Ouvinte" && model.TipoUsuario != "Administrador")
         {
             ModelState.AddModelError("TipoUsuario", "Tipo de usuário inválido.");
         }
@@ -68,8 +68,8 @@ public class UsuarioController : Controller
             }
         }
 
-        // Valida dados do convidado
-        if (model.TipoUsuario == "Convidado")
+        // Valida dados do Ouvinte
+        if (model.TipoUsuario == "Ouvinte")
         {
             // Valida o nome de usuário
             if (string.IsNullOrWhiteSpace(model.NomeUsuario))
@@ -78,7 +78,7 @@ public class UsuarioController : Controller
             }
             else
             {
-                bool nomeUsuarioExiste = await _context.Usuario.AnyAsync(u => u.NomeUsuario == model.NomeUsuario);
+                bool nomeUsuarioExiste = await _context.Ouvinte.AnyAsync(u => u.NomeUsuario == model.NomeUsuario);
                 if (nomeUsuarioExiste)
                 {
                     ModelState.AddModelError("NomeUsuario", "Este nome de usuário já está sendo usado.");
@@ -165,12 +165,7 @@ public class UsuarioController : Controller
             Email = model.Email,
             DataCadastro = DateTime.Now,
             Plano = 1,
-            Excluido = false,
-            // NomeUsuario e DataNascimento ficam na tabela Usuario
-            NomeUsuario = model.TipoUsuario == "Convidado" ? model.NomeUsuario : null,
-            DataNascimento = model.TipoUsuario == "Convidado" && model.DataNascimento.HasValue
-            ? model.DataNascimento.Value.ToDateTime(TimeOnly.MinValue)
-            : null
+            Excluido = false
         };
 
         // gera o hash da senha
@@ -197,14 +192,16 @@ public class UsuarioController : Controller
 
         _context.Usuario.Add(usuario);
 
-        if (model.TipoUsuario == "Convidado")
+        if (model.TipoUsuario == "Ouvinte")
         {
-            Convidado convidado = new Convidado
+            Ouvinte ouvinte = new Ouvinte
             {
-                IdConvidadoNavigation = usuario,
+                IdUsuarioNavigation = usuario,
+                NomeUsuario = model.NomeUsuario!,
+                DataNascimento = model.DataNascimento!.Value.ToDateTime(TimeOnly.MinValue)
             };
 
-            // _context.IdConvidado.Add(convidado);
+            _context.Ouvinte.Add(ouvinte);
         }
 
         if (model.TipoUsuario == "Administrador")
@@ -253,8 +250,8 @@ public class UsuarioController : Controller
     {
         // Cria a consulta dos usuários e seus relacionamentos (JOIN)
         var consulta = _context.Usuario
-            // Carrega os dados de Convidado associados ao usuário (se houver)
-            // .Include(u => u.Convidado)
+            // Carrega os dados de ouvinte associados ao usuário (se houver)
+            .Include(u => u.Ouvinte)
             // Carrega os dados de Administrador/Artista associados ao usuário (se houver)
             .Include(u => u.Administrador)
             // Permite adicionar filtros dinamicamente antes de executar a query no banco
@@ -270,10 +267,10 @@ public class UsuarioController : Controller
         }
 
         // Filtra pelo tipo de usuário
-        // if (tipoUsuario == "Convidado")
-        // {
-        //     consulta = consulta.Where(u => u.Convidado != null);
-        // }
+        if (tipoUsuario == "Ouvinte")
+        {
+            consulta = consulta.Where(u => u.Ouvinte != null);
+        }
         else if (tipoUsuario == "Administrador")
         {
             consulta = consulta.Where(u => u.Administrador != null);
