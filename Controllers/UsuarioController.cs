@@ -204,14 +204,14 @@ public class UsuarioController : Controller
                 IdConvidadoNavigation = usuario,
             };
 
-            _context.Convidado.Add(convidado);
+            // _context.IdConvidado.Add(convidado);
         }
 
         if (model.TipoUsuario == "Administrador")
         {
             Administrador administrador = new Administrador
             {
-                IdAdministradorNavigation = usuario,
+                IdUsuarioNavigation = usuario,
                 NomeArtistico = model.NomeArtistico!,
                 EstiloMusical = model.EstiloMusical!,
                 AnoInicioCarreira = model.AnoInicioCarreira!.Value,
@@ -254,7 +254,7 @@ public class UsuarioController : Controller
         // Cria a consulta dos usuários e seus relacionamentos (JOIN)
         var consulta = _context.Usuario
             // Carrega os dados de Convidado associados ao usuário (se houver)
-            .Include(u => u.Convidado)
+            // .Include(u => u.Convidado)
             // Carrega os dados de Administrador/Artista associados ao usuário (se houver)
             .Include(u => u.Administrador)
             // Permite adicionar filtros dinamicamente antes de executar a query no banco
@@ -270,10 +270,10 @@ public class UsuarioController : Controller
         }
 
         // Filtra pelo tipo de usuário
-        if (tipoUsuario == "Convidado")
-        {
-            consulta = consulta.Where(u => u.Convidado != null);
-        }
+        // if (tipoUsuario == "Convidado")
+        // {
+        //     consulta = consulta.Where(u => u.Convidado != null);
+        // }
         else if (tipoUsuario == "Administrador")
         {
             consulta = consulta.Where(u => u.Administrador != null);
