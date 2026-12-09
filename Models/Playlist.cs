@@ -7,13 +7,15 @@ public partial class Playlist
 {
     public int IdPlaylist { get; set; }
 
+    public int IdUsuario { get; set; }
+
     public string? NomePlaylist { get; set; }
 
     public int? QuantSalvamento { get; set; }
 
     public string? CapaPlaylist { get; set; }
 
-    public virtual Usuario IdPlaylist1 { get; set; } = null!;
+    public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
 
-    public virtual Musica IdPlaylistNavigation { get; set; } = null!;
+    public virtual ICollection<Musica> IdMusica { get; set; } = new List<Musica>();
 }

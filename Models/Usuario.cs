@@ -6,16 +6,14 @@ namespace MusicHubMVC.Models;
 public partial class Usuario
 {
     public int IdUsuario { get; set; }
-    
-    public string? Nome { get; set; }
 
-    public string? NomeUsuario { get; set; }
+    public string? Nome { get; set; }
 
     public string Email { get; set; } = null!;
 
     public string Senha { get; set; } = null!;
 
-    public string? FotoURL { get; set; } //
+    public string? FotoURL { get; set; }
 
     public int? Plano { get; set; }
 
@@ -23,15 +21,13 @@ public partial class Usuario
 
     public DateTime? DataCadastro { get; set; }
 
-    public DateTime? DataNascimento { get; set; }
-
     public virtual Administrador? Administrador { get; set; }
 
-    public virtual Convidado? Convidado { get; set; }
+    public virtual ICollection<Favorito> Favorito { get; set; } = new List<Favorito>();
 
-    public virtual Favorito? Favorito { get; set; }
+    public virtual Ouvinte? Ouvinte { get; set; }
 
-    public virtual Playlist? Playlist { get; set; }
+    public virtual ICollection<Playlist> Playlist { get; set; } = new List<Playlist>();
 
-    public virtual Social? Social { get; set; }
+    public virtual ICollection<Social> Social { get; set; } = new List<Social>();
 }

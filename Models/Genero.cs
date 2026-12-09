@@ -9,5 +9,5 @@ public partial class Genero
 
     public string? Nome_Genero { get; set; }
 
-    public virtual ICollection<Administrador> IdAdministrador { get; set; } = new List<Administrador>();
+    public virtual ICollection<Administrador> IdUsuario { get; set; } = new List<Administrador>();
 }
