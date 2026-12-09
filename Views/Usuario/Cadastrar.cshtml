@@ -58,7 +58,7 @@
                 <div class="campo">
                     <label asp-for="TipoUsuario">Tipo de Conta</label>
                     <select asp-for="TipoUsuario" id="TipoUsuario" class="input-form">
-                        <option value="Convidado">Ouvinte (Convidado)</option>
+                        <option value="Ouvinte">Ouvinte (ouvinte)</option>
                         <option value="Administrador">Artista (Administrador)</option>
                     </select>
                     <small asp-validation-for="TipoUsuario" class="erro-validacao"></small>
@@ -90,8 +90,8 @@
             </div>
         </div>
 
-        <!-- BLOCO CONVIDADO -->
-        <div id="campos-convidado" class="informacoes-pessoais">
+        <!-- BLOCO ouvinte -->
+        <div id="campos-ouvinte" class="informacoes-pessoais">
             <h2>Perfil de Ouvinte</h2>
             <div class="grade-campos">
                 <div class="campo">
@@ -165,7 +165,6 @@
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
     <script src="~/js/cadastro-usuario.js"></script>
     <script src="~/js/exibicao-foto-usuario.js"></script>
 }

@@ -5,7 +5,7 @@ namespace MusicHubMVC.Models;
 
 public partial class Administrador
 {
-    public int IdAdministrador { get; set; }
+    public int IdUsuario { get; set; }
 
     public string NomeArtistico { get; set; } = null!;
 
@@ -21,11 +21,11 @@ public partial class Administrador
 
     public string? Biografia { get; set; }
 
-    public virtual Album? Album { get; set; }
+    public virtual ICollection<Album> Album { get; set; } = new List<Album>();
 
-    public virtual Usuario IdAdministradorNavigation { get; set; } = null!;
+    public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
 
-    public virtual Musica? Musica { get; set; }
+    public virtual ICollection<Musica> Musica { get; set; } = new List<Musica>();
 
     public virtual ICollection<Genero> IdGenero { get; set; } = new List<Genero>();
 }
