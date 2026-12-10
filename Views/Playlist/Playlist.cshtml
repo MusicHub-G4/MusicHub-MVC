@@ -1,3 +1,6 @@
+@model MusicHubMVC.Models.Playlist
+
+
 @{
     ViewData["Title"] = "Playlist";
 }
@@ -28,7 +31,7 @@
     <header class="header">
         <input type="text" placeholder="Buscar" id="input-buscar">
         <a href="" id="menu">
-            <img id="menu-img" src="../img/icones/menu.svg" alt="Menu">
+            <img id="menu-img" src="~/img/icones/menu.svg" alt="Menu">
         </a>
     </header>
 
@@ -40,51 +43,51 @@
         <div class="conteudo">
             <h3 class="item-menu">Menu</h3>
             <a href="../Home/index.html" class="item-menu">
-                <img src="../img/icones/exploreIcon.svg" alt="">
+                <img src="~/img/icones/exploreIcon.svg" alt="">
                 <span>Explore</span>
             </a>
             <a href="../Generos/genero.html" class="item-menu">
-                <img src="../img/icones/generoIcon.svg" alt="">
+                <img src="~/img/icones/generoIcon.svg" alt="">
                 <span>Gênero</span>
             </a>
             <a href="../Álbuns/albuns.html" class="item-menu">
-                <img src="../img/icones/albunsIcon.svg" alt="">
+                <img src="~/img/icones/albunsIcon.svg" alt="">
                 <span>Álbuns</span>
             </a>
             <a href="../Artistas/artistas.html" class="item-menu">
-                <img src="../img/icones/artistasIcon.svg" alt="">
+                <img src="~/img/icones/artistasIcon.svg" alt="">
                 <span>Artistas</span>
             </a>
             <a href="../Social/social.html" class="item-menu">
-                <img src="../img/icones/socialIcon.svg" alt="">
+                <img src="~/img/icones/socialIcon.svg" alt="">
                 <span>Social</span>
             </a>
 
             <h3 class="item-menu">Biblioteca</h3>
             <a href="" class="item-menu">
-                <img src="../img/icones/recentesIcon.svg" alt="">
+                <img src="~/img/icones/recentesIcon.svg" alt="">
                 <span>Recentes</span>
             </a>
             <a href="../Playrists/playrist.html" class="item-menu">
-                <img src="../img/icones/baixadosIcon.svg" alt="">
+                <img src="~/img/icones/baixadosIcon.svg" alt="">
                 <span>Baixados</span>
             </a>
             <a href="../Playrists/playrist.html" class="item-menu">
-                <img src="../img/icones/favoritosIcon.svg" alt="">
+                <img src="~/img/icones/favoritosIcon.svg" alt="">
                 <span>Favoritos</span>
             </a>
 
             <h3 class="item-menu">Playlists</h3>
             <a href="" class="item-menu ativo">
-                <img src="../img/icones/favoritosIcon.svg" alt="">
+                <img src="~/img/icones/favoritosIcon.svg" alt="">
                 <span>Favoritos</span>
             </a>
             <a href="" class="item-menu">
-                <img src="../img/icones/iconePlayrist.png" alt="">
+                <img src="~/img/icones/iconePlayrist.png" alt="">
                 <span>Playlist 1</span>
             </a>
             <a href="" class="item-menu">
-                <img src="../img/icones/iconePlayrist.png" alt="">
+                <img src="~/img/icones/iconePlayrist.png" alt="">
                 <span>Playlist 2</span>
             </a>
         </div>
@@ -157,7 +160,7 @@
             <article class="playlist-item" data-tipo="playlist" data-nome="Favoritas">
     <a href="../Favoritos/playlistFavoritos.html" style="text-decoration: none; color: inherit;">
                 <div class="capa-playlist capa-favoritas">
-                    <img src="../img/logoMHmaior.png" alt="Favoritas">
+                    <img src="~/img/logoMHmaior.png" alt="Favoritas">
                     <button class="play-playlist" aria-label="Reproduzir Favoritas">
                         <i class="fa-solid fa-play"></i>
                     </button>   
@@ -172,7 +175,7 @@
             <article class="playlist-item" data-tipo="playlist" data-nome="Rock">
              <a href="../Favoritos/playlistRock.html" style="text-decoration: none; color: inherit;">
                 <div class="capa-playlist">
-                    <img src="../img/colagemRock.jpg" alt="Playlist Rock">
+                    <img src="~/img/colagemRock.jpg" alt="Playlist Rock">
                     <button class="play-playlist" aria-label="Reproduzir Rock">
                         <i class="fa-solid fa-play"></i>
                     </button>
@@ -187,7 +190,7 @@
             <article class="playlist-item" data-tipo="playlist" data-nome="Pop">
 
                 <div class="capa-playlist">
-                    <img src="../img/PopHits.jpg" alt="Playlist Pop">
+                    <img src="~/img/PopHits.jpg" alt="Playlist Pop">
                     <button class="play-playlist" aria-label="Reproduzir Pop">
                         <i class="fa-solid fa-play"></i>
                     </button>
@@ -202,7 +205,7 @@
             <article class="playlist-item" data-tipo="playlist" data-nome="Indie">
 
                 <div class="capa-playlist">
-                    <img src="../img/Indie.jpg" alt="Playlist Indie">
+                    <img src="~/img/Indie.jpg" alt="Playlist Indie">
                     <button class="play-playlist" aria-label="Reproduzir Indie">
                         <i class="fa-solid fa-play"></i>
                     </button>
@@ -219,7 +222,7 @@
 
             <footer class="footer">
                 <div class="footer-cima">
-                    <img class="logo-footer" src="../img/Logo Quad.png" alt="">
+                    <img class="logo-footer" src="~/img/Logo Quad.png" alt="">
                     <div class="footer-cima-dir">
                         <h3>Quem somos</h3>
                         <p></p>
@@ -227,9 +230,9 @@
                         <a href="">Fale Conosco</a>
                         <h3>Fique por dentro</h3>
                         <div class="icones-footer">
-                            <a href=""><img src="../img/icones/Face.svg" alt=""></a>
-                            <a href=""><img src="../img/icones/Instagram.svg" alt=""></a>
-                            <a href=""><img src="../img/icones/Linkedin.svg" alt=""></a>
+                            <a href=""><img src="~/img/icones/Face.svg" alt=""></a>
+                            <a href=""><img src="~/img/icones/Instagram.svg" alt=""></a>
+                            <a href=""><img src="~/img/icones/Linkedin.svg" alt=""></a>
                         </div>
                     </div>
                 </div>

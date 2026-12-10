@@ -19,6 +19,8 @@ namespace MusicHubMVC.Controllers
 
         public IActionResult Index(int? id)
         {
+
+            
             var todosGeneros = _context.Genero.ToList();
 
             ViewBag.TodosGeneros = todosGeneros;
@@ -27,10 +29,21 @@ namespace MusicHubMVC.Controllers
                 ? _context.Genero.FirstOrDefault(g => g.IdGenero == id.Value)
                 : todosGeneros.FirstOrDefault();
 
-                string nomeDaView = generoAtual?.Nome_Genero ?? "Rock";
+                string Genero = generoAtual?.Nome_Genero ?? "Rock";
 
-                // return View(Rock, generoAtual);
+                return View("Rock", generoAtual);
         }
+
+            public IActionResult Teste()
+            {
+                var generoTeste = new Genero{
+                IdGenero = 1,
+                Nome_Genero = "Rock"
+            };
+
+            return View("Rock", generoTeste);
+            }
+        
     }
 }
    

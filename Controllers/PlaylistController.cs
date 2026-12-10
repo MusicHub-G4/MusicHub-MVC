@@ -18,19 +18,78 @@ namespace MusicHubMVC.Controllers
 
         }
 
-         public IActionResult Index(int? id)
+public async Task<IActionResult> Index(int? id)
+{
+    var todasAsPlaylists = _context.Playlist.ToList();
+
+
+    ViewBag.TodasAsPlaylists = todasAsPlaylists;
+
+
+    var playlistAtual = id.HasValue
+        ? todasAsPlaylists.FirstOrDefault(p => p.IdPlaylist == id.Value)
+        : todasAsPlaylists.FirstOrDefault();
+
+
+    var musicasDaPlaylist = new List<Musica>();
+
+
+    if (playlistAtual != null)
+    {
+        var connection = _context.Database.GetDbConnection();
+        bool fecharConexao = connection.State == ConnectionState.Closed;
+
+
+        try
         {
-            var todasAsPlaylists = _context.Playlist.ToList();
+            if (fecharConexao)
+                await connection.OpenAsync();
 
-            ViewBag.TodasAsPlaylists = todasAsPlaylists;
 
-            var playlistAtual = id.HasValue
-                ? _context.Playlist.FirstOrDefault(p => p.IdPlaylist == id.Value)
-                : todasAsPlaylists.FirstOrDefault();
+            using var command = connection.CreateCommand();
 
-                return View(playlistAtual);
+
+            command.CommandText =
+                "SELECT IdMusica FROM PlaylistMusica WHERE IdPlaylist = @IdPlaylist";
+
+
+            var parametro = command.CreateParameter();
+            parametro.ParameterName = "@IdPlaylist";
+            parametro.Value = playlistAtual.IdPlaylist;
+
+
+            command.Parameters.Add(parametro);
+
+
+            using var reader = await command.ExecuteReaderAsync();
+
+
+            var idsMusicas = new List<int>();
+
+
+            while (await reader.ReadAsync())
+            {
+                idsMusicas.Add(reader.GetInt32(0));
+            }
+
+
+            musicasDaPlaylist = _context.Musica
+                .Where(m => idsMusicas.Contains(m.IdMusica))
+                .ToList();
         }
+        finally
+        {
+            if (fecharConexao)
+                await connection.CloseAsync();
+        }
+    }
 
+
+    ViewBag.MusicasPlaylist = musicasDaPlaylist;
+
+
+    return View(playlistAtual);
+}
     }
 }
 

@@ -53,7 +53,7 @@
 }
 
 .info-banner h2 {
-    font-size: clamp(2rem, 2.5vw, 1.5rem);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
     color: var(--branco);
     margin-bottom: 5px;
     padding-left: 5px;
@@ -328,7 +328,7 @@ article{
     color: #524D3B;
 }
 
-.lofi .lofi a{
+.lofi, .lofi a{
     background-color: #8E82B5;
     color: #443E56;
 }
