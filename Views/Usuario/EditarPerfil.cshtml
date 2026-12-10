@@ -1,357 +1,405 @@
-@model MusicHubMVC.ViewModel.EditarUsuarioViewModel
+@model MusicHubMVC.ViewModel.EditarPerfilViewModel
 
 @{
-    Layout = null;
+    ViewData["Title"] = "Editar Perfil";
 }
 
-<!DOCTYPE html>
-<html lang="pt-BR">
+@section Styles {
+    <link rel="stylesheet" href="~/css/global.css">
+    <link rel="stylesheet" href="~/css/editar-perfil.css" />
+}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- HEADER -->
+<header class="header">
+    <input type="text" placeholder="Buscar" id="input-buscar">
 
-    <title>Editar Perfil | MusicHub</title>
+    <a href="#meuModal" id="menu">
+        <img id="menu-img" src="~/img/icones/menu.svg" alt="Menu">
+    </a>
+</header>
 
-    <link rel="stylesheet" href="~/Global/global.css">
-    <link rel="stylesheet" href="~/css/editarPerfil.css">
+<!-- MODAL DO MENU -->
+<div id="meuModal" class="modal">
+    <a href="#" class="modal-fundo"></a>
 
-    <link rel="shortcut icon" href="~/img/logoMusicHub.png" type="image/x-icon">
-</head>
-
-<body>
-
-    <!-- HEADER -->
-    <header class="header">
-
-        <input type="text" placeholder="Buscar" id="input-buscar">
-
-        <a href="#meuModal" id="menu">
-            <img id="menu-img" src="~/img/icones/menu.svg" alt="Menu">
+    <div class="modal-coisas">
+        <a href="#" class="btn-fechar">
+            <img src="~/img/icones/fecharMenu.svg" alt="Fechar menu">
         </a>
 
-    </header>
+        <div class="nav-modal">
+            <img src="~/img/LogoMusicHub.png" alt="MusicHub">
 
-
-    <!-- MODAL DO MENU -->
-    <div id="meuModal" class="modal">
-
-        <a href="#" class="modal-fundo"></a>
-
-        <div class="modal-coisas">
-
-            <a href="#" class="btn-fechar">
-                <img src="~/img/icones/fecharMenu.svg" alt="Fechar menu">
+            <a asp-controller="Configuracoes" asp-action="Index" class="item-menu">
+                <img src="~/img/icones/engrenagem.svg" alt="">
+                <p>Configurações</p>
             </a>
 
-            <div class="nav-modal">
+            <a asp-controller="Usuario" asp-action="Perfil" class="item-menu">
+                <img src="~/img/icones/user.svg" alt="">
+                <p>Perfil</p>
+            </a>
 
-                <img src="~/img/LogoMusicHub.png" alt="MusicHub">
+            <a href="" class="item-menu">
+                <img src="~/img/icones/assinatura.svg" alt="">
+                <p>Assinaturas</p>
+            </a>
 
-                <a asp-controller="Configuracoes" asp-action="Index" class="item-menu">
-                    <img src="~/img/icones/engrenagem.svg" alt="">
-                    <p>Configurações</p>
-                </a>
+            <a asp-controller="Suporte" asp-action="Index" class="item-menu">
+                <img src="~/img/icones/suporte.svg" alt="">
+                <p>Suporte</p>
+            </a>
 
-                <a asp-controller="Usuario" asp-action="Perfil" class="item-menu">
-                    <img src="~/img/icones/user.svg" alt="">
-                    <p>Perfil</p>
-                </a>
-
-                <a href="" class="item-menu">
-                    <img src="~/img/icones/assinatura.svg" alt="">
-                    <p>Assinaturas</p>
-                </a>
-
-                <a asp-controller="Suporte" asp-action="Index" class="item-menu">
-                    <img src="~/img/icones/suporte.svg" alt="">
-                    <p>Suporte</p>
-                </a>
-
-                <a asp-controller="Auth" asp-action="Logout" class="item-menu">
-                    <img src="~/img/icones/sair.svg" alt="">
-                    <p>Sair</p>
-                </a>
-
-            </div>
+            <a asp-controller="Auth" asp-action="Logout" class="item-menu">
+                <img src="~/img/icones/sair.svg" alt="">
+                <p>Sair</p>
+            </a>
         </div>
     </div>
+</div>
 
+<!-- ASIDE -->
+<aside>
+    <div class="topo">
+        <h1>MusicHub</h1>
+    </div>
 
-    <!-- ASIDE -->
-    <aside>
+    <div class="conteudo">
+        <h3 class="item-menu">Menu</h3>
 
-        <div class="topo">
-            <h1>MusicHub</h1>
+        <a asp-controller="Home" asp-action="Index" class="item-menu">
+            <img src="~/img/icones/exploreIcon.svg" alt="">
+            <span>Explore</span>
+        </a>
+
+        <a href="#generos" class="item-menu">
+            <img src="~/img/icones/generoIcon.svg" alt="">
+            <span>Gênero</span>
+        </a>
+
+        <a href="#albuns" class="item-menu">
+            <img src="~/img/icones/albunsIcon.svg" alt="">
+            <span>Álbuns</span>
+        </a>
+
+        <a href="#artistas" class="item-menu">
+            <img src="~/img/icones/artistasIcon.svg" alt="">
+            <span>Artistas</span>
+        </a>
+
+        <a asp-controller="Social" asp-action="Index" class="item-menu">
+            <img src="~/img/icones/socialIcon.svg" alt="">
+            <span>Social</span>
+        </a>
+
+        <h3 class="item-menu">Biblioteca</h3>
+
+        <a href="" class="item-menu">
+            <img src="~/img/icones/recentesIcon.svg" alt="">
+            <span>Recentes</span>
+        </a>
+
+        <a asp-controller="Playlist" asp-action="Baixados" class="item-menu">
+            <img src="~/img/icones/baixadosIcon.svg" alt="">
+            <span>Baixados</span>
+        </a>
+
+        <a asp-controller="Playlist" asp-action="Favoritos" class="item-menu">
+            <img src="~/img/icones/favoritosIcon.svg" alt="">
+            <span>Favoritos</span>
+        </a>
+
+        <h3 class="item-menu">Playlists</h3>
+
+        <a href="" class="item-menu">
+            <img src="~/img/icones/favoritosIcon.svg" alt="">
+            <span>Favoritos</span>
+        </a>
+
+        <a href="" class="item-menu">
+            <img src="~/img/icones/iconePlayrist.png" alt="">
+            <span>Playlist 1</span>
+        </a>
+
+        <a href="" class="item-menu">
+            <img src="~/img/icones/iconePlayrist.png" alt="">
+            <span>Playlist 2</span>
+        </a>
+    </div>
+</aside>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<main class="pagina">
+    <section class="editar-perfil">
+        <!-- TÍTULO -->
+        <div class="editar-topo">
+            <span class="subtitulo">CONFIGURAÇÕES DA CONTA</span>
+            <h1>Editar perfil</h1>
+            <p>
+                Atualize suas informações e personalize sua conta no MusicHub.
+            </p>
         </div>
 
-        <div class="conteudo">
+        <!-- FORMULÁRIO -->
+        <form asp-action="EditarPerfil" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="IdUsuario" />
+            <input type="hidden" asp-for="TipoUsuario" />
+            <input type="hidden" asp-for="FotoAtual" />
+            <input type="hidden" asp-for="BannerAtual" />
 
-            <h3 class="item-menu">Menu</h3>
+            <div asp-validation-summary="ModelOnly" class="erro-campo" style="margin-bottom: 15px;"></div>
 
-            <a asp-controller="Home" asp-action="Index" class="item-menu">
-                <img src="~/img/icones/exploreIcon.svg" alt="">
-                <span>Explore</span>
-            </a>
+            <!-- FOTO DE PERFIL -->
+            <section class="edit-card">
+                <div class="edit-titulo">
+                    <h2>Foto de perfil</h2>
+                    <p>
+                        Escolha uma imagem para representar você.
+                    </p>
+                </div>
 
-            <a href="#generos" class="item-menu">
-                <img src="~/img/icones/generoIcon.svg" alt="">
-                <span>Gênero</span>
-            </a>
+                <div class="foto-conteudo">
+                    <div class="foto-preview">
+                        <img id="previewFoto"
+                             src="@(string.IsNullOrEmpty(Model.FotoAtual) ? Url.Content("~/img/fotoPerfilEx.jpg") : Model.FotoAtual)"
+                             alt="Foto de perfil">
+                    </div>
 
-            <a href="#albuns" class="item-menu">
-                <img src="~/img/icones/albunsIcon.svg" alt="">
-                <span>Álbuns</span>
-            </a>
+                    <div class="foto-acoes">
+                        <label asp-for="FotoURL" class="btn-foto">
+                            Alterar foto
+                        </label>
 
-            <a href="#artistas" class="item-menu">
-                <img src="~/img/icones/artistasIcon.svg" alt="">
-                <span>Artistas</span>
-            </a>
+                        <input asp-for="FotoURL" type="file" accept=".jpg,.jpeg,.png,.webp"
+                               onchange="previewImagem(this, 'previewFoto')">
+                        <span asp-validation-for="FotoURL" class="erro-campo"></span>
 
-            <a asp-controller="Social" asp-action="Index" class="item-menu">
-                <img src="~/img/icones/socialIcon.svg" alt="">
-                <span>Social</span>
-            </a>
+                        <span class="foto-observacao">
+                            Se não quiser alterar, mantenha sua foto atual.
+                        </span>
+                    </div>
+                </div>
+            </section>
 
-
-            <h3 class="item-menu">Biblioteca</h3>
-
-            <a href="" class="item-menu">
-                <img src="~/img/icones/recentesIcon.svg" alt="">
-                <span>Recentes</span>
-            </a>
-
-            <a asp-controller="Playlist" asp-action="Baixados" class="item-menu">
-                <img src="~/img/icones/baixadosIcon.svg" alt="">
-                <span>Baixados</span>
-            </a>
-
-            <a asp-controller="Playlist" asp-action="Favoritos" class="item-menu">
-                <img src="~/img/icones/favoritosIcon.svg" alt="">
-                <span>Favoritos</span>
-            </a>
-
-
-            <h3 class="item-menu">Playlists</h3>
-
-            <a href="" class="item-menu">
-                <img src="~/img/icones/favoritosIcon.svg" alt="">
-                <span>Favoritos</span>
-            </a>
-
-            <a href="" class="item-menu">
-                <img src="~/img/icones/iconePlayrist.png" alt="">
-                <span>Playlist 1</span>
-            </a>
-
-            <a href="" class="item-menu">
-                <img src="~/img/icones/iconePlayrist.png" alt="">
-                <span>Playlist 2</span>
-            </a>
-
-        </div>
-    </aside>
-
-
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="pagina">
-        <section class="editar-perfil">
-            <!-- TÍTULO -->
-            <div class="editar-topo">
-
-                <span class="subtitulo">CONFIGURAÇÕES DA CONTA</span>
-
-                <h1>Editar perfil</h1>
-
-                <p>
-                    Atualize suas informações e personalize sua conta no MusicHub.
-                </p>
-
-            </div>
-
-            <!-- FORMULÁRIO -->
-            <form asp-action="Editar" method="post" enctype="multipart/form-data">
-                <input type="hidden" asp-for="IdUsuario" />
-
-                <!-- FOTO DE PERFIL -->
+            <!-- BANNER (APENAS ADMINISTRADOR) -->
+            @if (Model.TipoUsuario == "Administrador")
+            {
                 <section class="edit-card">
                     <div class="edit-titulo">
-                        <h2>Foto de perfil</h2>
+                        <h2>Banner do artista</h2>
                         <p>
-                            Escolha uma imagem para representar você.
+                            Escolha uma imagem de capa para o seu perfil artístico.
                         </p>
                     </div>
 
                     <div class="foto-conteudo">
+                        @if (!string.IsNullOrEmpty(Model.BannerAtual))
+                        {
+                            <div
+                                style="width: 220px; height: 95px; border-radius: 8px; overflow: hidden; border: 2px solid #a71942;">
+                                <img id="previewBanner" src="@Model.BannerAtual" alt="Banner atual"
+                                     style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        }
+                        else
+                        {
+                            <div style="width: 220px; height: 95px; border-radius: 8px; overflow: hidden; border: 2px solid #a71942; display: none;"
+                                 id="boxPreviewBanner">
+                                <img id="previewBanner" src="" alt="Banner atual"
+                                     style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                        }
 
-                        <div class="foto-preview">
-                            <img src="~/img/fotoPerfilEx.jpg" alt="Foto de perfil">
-                        </div>
                         <div class="foto-acoes">
-
-                            <label asp-for="FotoURL" class="btn-foto">
-                                Alterar foto
+                            <label asp-for="BannerURL" class="btn-foto">
+                                Alterar banner
                             </label>
 
-                            <input asp-for="FotoURL" type="file" accept=".jpg,.jpeg,.png,.webp">
-                            <span asp-validation-for="FotoURL" class="text-danger"></span>
+                            <input asp-for="BannerURL" type="file" accept=".jpg,.jpeg,.png,.webp"
+                                   onchange="previewImagem(this, 'previewBanner', 'boxPreviewBanner')">
+                            <span asp-validation-for="BannerURL" class="erro-campo"></span>
 
                             <span class="foto-observacao">
-                                Se não quiser alterar, mantenha sua foto atual.
+                                Formatos aceitos: .jpg, .jpeg, .png ou .webp.
                             </span>
                         </div>
                     </div>
                 </section>
+            }
 
+            <!-- INFORMAÇÕES PESSOAIS -->
+            <section class="edit-card">
+                <div class="edit-titulo">
+                    <h2>Informações pessoais</h2>
+                    <p>
+                        Altere os dados principais da sua conta.
+                    </p>
+                </div>
 
-                <!-- INFORMAÇÕES PESSOAIS -->
-                <section class="edit-card">
-                    <div class="edit-titulo">
-                        <h2>Informações pessoais</h2>
-
-                        <p>
-                            Altere os dados principais da sua conta.
-                        </p>
+                <div class="edit-form-grid">
+                    <div class="campo-edit">
+                        <label asp-for="Nome">Nome completo</label>
+                        <input asp-for="Nome" type="text" placeholder="Digite seu nome completo" maxlength="45"
+                               required>
+                        <span asp-validation-for="Nome" class="erro-campo"></span>
                     </div>
-                    <div class="edit-form-grid">
-                        <div class="campo-edit">
-                            <label asp-for="Nome">Nome completo</label>
 
-                            <input asp-for="Nome" type="text" placeholder="Digite seu nome completo"
-                                maxlength="45" required>
-                            <span asp-validation-for="Nome" class="text-danger"></span>
-                        </div>
+                    <div class="campo-edit">
+                        <label asp-for="Email">E-mail</label>
+                        <input asp-for="Email" type="email" placeholder="seuemail@exemplo.com" maxlength="100" required>
+                        <span asp-validation-for="Email" class="erro-campo"></span>
+                    </div>
 
-                        <div class="campo-edit">
-                            <label asp-for="Email">E-mail</label>
-
-                            <input asp-for="Email" type="email" placeholder="seuemail@exemplo.com"
-                                maxlength="100" required>
-                            <span asp-validation-for="Email" class="text-danger"></span>
-                        </div>
-
+                    @if (Model.TipoUsuario == "Ouvinte")
+                    {
                         <div class="campo-edit">
                             <label asp-for="NomeUsuario">Nome de usuário</label>
-
                             <input asp-for="NomeUsuario" type="text" placeholder="@@seuusuario" maxlength="50">
-                            <span asp-validation-for="NomeUsuario" class="text-danger"></span>
+                            <span asp-validation-for="NomeUsuario" class="erro-campo"></span>
                         </div>
 
                         <div class="campo-edit">
                             <label asp-for="DataNascimento">Data de nascimento</label>
-
                             <input asp-for="DataNascimento" type="date">
-                            <span asp-validation-for="DataNascimento" class="text-danger"></span>
+                            <span asp-validation-for="DataNascimento" class="erro-campo"></span>
                         </div>
-                    </div>
-                </section>
-                
+                    }
+                </div>
+            </section>
 
-                <!-- SENHA -->
+            <!-- INFORMAÇÕES ARTÍSTICAS (APENAS ADMINISTRADOR) -->
+            @if (Model.TipoUsuario == "Administrador")
+            {
                 <section class="edit-card">
                     <div class="edit-titulo">
-                        <h2>Alterar senha</h2>
-
+                        <h2>Perfil artístico</h2>
                         <p>
-                            Deseja trocar sua senha? Preencha os campos abaixo.
-                            Caso contrário, deixe-os vazios.
+                            Atualize as informações públicas e profissionais do seu perfil.
                         </p>
                     </div>
 
                     <div class="edit-form-grid">
                         <div class="campo-edit">
-                            <label asp-for="Senha">Nova senha</label>
-
-                            <input asp-for="Senha" type="password" placeholder="Digite sua nova senha"
-                                minlength="6" autocomplete="new-password">
-                            <span asp-validation-for="Senha" class="text-danger"></span>
+                            <label asp-for="NomeArtistico">Nome artístico</label>
+                            <input asp-for="NomeArtistico" type="text" placeholder="Seu nome artístico" maxlength="60">
+                            <span asp-validation-for="NomeArtistico" class="erro-campo"></span>
                         </div>
 
+                        <div class="campo-edit">
+                            <label asp-for="EstiloMusical">Estilo musical</label>
+                            <input asp-for="EstiloMusical" type="text" placeholder="Ex: Pop, Rock, Trap, MPB..."
+                                   maxlength="50">
+                            <span asp-validation-for="EstiloMusical" class="erro-campo"></span>
+                        </div>
 
                         <div class="campo-edit">
-                            <label asp-for="ConfirmarSenha">Confirmar nova senha</label>
+                            <label asp-for="AnoInicioCarreira">Ano de início da carreira</label>
+                            <input asp-for="AnoInicioCarreira" type="number" placeholder="Ex: 2020" min="1900" max="2026">
+                            <span asp-validation-for="AnoInicioCarreira" class="erro-campo"></span>
+                        </div>
 
-                            <input asp-for="ConfirmarSenha" type="password"
-                                placeholder="Digite novamente sua senha" minlength="6" autocomplete="new-password">
-                            <span asp-validation-for="ConfirmarSenha" class="text-danger"></span>
+                        <div class="campo-edit">
+                            <label asp-for="CPF">CPF</label>
+                            <input asp-for="CPF" type="text" placeholder="000.000.000-00" maxlength="14">
+                            <span asp-validation-for="CPF" class="erro-campo"></span>
+                        </div>
+
+                        <div class="campo-edit">
+                            <label asp-for="Nacionalidade">Nacionalidade</label>
+                            <input asp-for="Nacionalidade" type="text" placeholder="Ex: Brasileira" maxlength="50">
+                            <span asp-validation-for="Nacionalidade" class="erro-campo"></span>
+                        </div>
+
+                        <div class="campo-edit">
+                            <label asp-for="Biografia">Biografia</label>
+                            <input asp-for="Biografia" type="text" placeholder="Conte um pouco sobre sua trajetória..."
+                                   maxlength="500">
+                            <span asp-validation-for="Biografia" class="erro-campo"></span>
                         </div>
                     </div>
                 </section>
+            }
 
-                <!-- BOTÕES -->
-                <div class="editar-botoes">
-                    <a asp-action="Perfil" class="btn-cancelar">
-                        Cancelar
-                    </a>
-
-                    <button type="submit" class="btn-salvar">
-                        Salvar alterações
-                    </button>
-                </div>
-            </form>
-        </section>
-    </main>
-
-
-    <div class="body2">
-        <div class="coluna">
-
-            <!-- FOOTER -->
-            <footer class="footer">
-                <div class="footer-cima">
-                    <img class="logo-footer" src="~/img/Logo Quad.png" alt="MusicHub">
-
-                    <div class="footer-cima-dir">
-
-                        <h3>Quem somos</h3>
-
-                        <a href="">MusicHub</a>
-                        <a href="">Fale Conosco</a>
-
-                        <h3>Fique por dentro</h3>
-
-                        <div class="icones-footer">
-
-                            <a href="">
-                                <img src="~/img/icones/Face.svg" alt="Facebook">
-                            </a>
-
-                            <a href="">
-                                <img src="~/img/icones/Instagram.svg" alt="Instagram">
-                            </a>
-
-                            <a href="">
-                                <img src="~/img/icones/Linkedin.svg" alt="LinkedIn">
-                            </a>
-                        </div>
-                    </div>
+            <!-- SENHA -->
+            <section class="edit-card">
+                <div class="edit-titulo">
+                    <h2>Alterar senha</h2>
+                    <p>
+                        Deseja trocar sua senha? Preencha os campos abaixo.
+                        Caso contrário, deixe-os vazios.
+                    </p>
                 </div>
 
-
-                <span class="traco2"></span>
-
-                <div class="footer-baixo">
-
-                    <p>©MusicHub</p>
-
-                    <div class="esq">
-
-                        <a href="">Acessibilidade</a>
-                        <a href="">Política de Privacidade</a>
-
+                <div class="edit-form-grid">
+                    <div class="campo-edit">
+                        <label asp-for="Senha">Nova senha</label>
+                        <input asp-for="Senha" type="password" placeholder="Digite sua nova senha" minlength="6"
+                               autocomplete="new-password">
+                        <span asp-validation-for="Senha" class="erro-campo"></span>
                     </div>
 
+                    <div class="campo-edit">
+                        <label asp-for="ConfirmarSenha">Confirmar nova senha</label>
+                        <input asp-for="ConfirmarSenha" type="password" placeholder="Confirme sua nova senha" />
+                        <span asp-validation-for="ConfirmarSenha" class="erro-campo"></span>
+                    </div>
                 </div>
+            </section>
 
-            </footer>
-        </div>
+            <!-- BOTÕES -->
+            <div class="editar-botoes">
+                <a asp-action="Perfil" class="btn-cancelar">
+                    Cancelar
+                </a>
+
+                <button type="submit" class="btn-salvar">
+                    Salvar alterações
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<div class="body2">
+    <div class="coluna">
+        <!-- FOOTER -->
+        <footer class="footer">
+            <div class="footer-cima">
+                <img class="logo-footer" src="~/img/Logo Quad.png" alt="MusicHub">
+
+                <div class="footer-cima-dir">
+                    <h3>Quem somos</h3>
+                    <a href="">MusicHub</a>
+                    <a href="">Fale Conosco</a>
+
+                    <h3>Fique por dentro</h3>
+                    <div class="icones-footer">
+                        <a href="">
+                            <img src="~/img/icones/Face.svg" alt="Facebook">
+                        </a>
+                        <a href="">
+                            <img src="~/img/icones/Instagram.svg" alt="Instagram">
+                        </a>
+                        <a href="">
+                            <img src="~/img/icones/Linkedin.svg" alt="LinkedIn">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <span class="traco2"></span>
+
+            <div class="footer-baixo">
+                <p>©MusicHub</p>
+                <div class="esq">
+                    <a href="">Acessibilidade</a>
+                    <a href="">Política de Privacidade</a>
+                </div>
+            </div>
+        </footer>
     </div>
+</div>
 
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
-    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
-
-</body>
-
-</html>
+@section Scripts {
+    <script src="~/js/editar-perfil.js"></script>
+}

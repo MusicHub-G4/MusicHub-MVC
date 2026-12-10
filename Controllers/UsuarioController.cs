@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using MusicHubMVC.Data;
 using MusicHubMVC.Models;
 using MusicHubMVC.ViewModel;
@@ -333,7 +334,7 @@ public class UsuarioController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Editar(int id)
+    public async Task<IActionResult> EditarPerfil(int id)
     {
         // Busca o usuário pelo ID, incluindo os relacionamentos com Ouvinte e Administrador
         var usuario = await _context.Usuario
@@ -347,7 +348,7 @@ public class UsuarioController : Controller
             return NotFound();
         }
 
-        var model = new EditarUsuarioViewModel
+        var model = new EditarPerfilViewModel
         {
             // Dados comuns
             IdUsuario = usuario.IdUsuario,
@@ -377,7 +378,7 @@ public class UsuarioController : Controller
     }
 
     [HttpPost]
-    public async Task<IActionResult> Editar(EditarUsuarioViewModel model)
+    public async Task<IActionResult> EditarPerfil(EditarPerfilViewModel model)
     {
 
         var usuario = await _context.Usuario
@@ -414,7 +415,6 @@ public class UsuarioController : Controller
 
         if (usuario.Ouvinte != null)
         {
-            // 1. Valida o NomeUsuario
             if (string.IsNullOrWhiteSpace(model.NomeUsuario))
             {
                 ModelState.AddModelError("NomeUsuario", "Informe o nome de usuário.");
@@ -432,7 +432,6 @@ public class UsuarioController : Controller
                 }
             }
 
-            // 2. Valida a DataNascimento
             if (!model.DataNascimento.HasValue)
             {
                 ModelState.AddModelError("DataNascimento", "Informe a data de nascimento.");
@@ -445,7 +444,6 @@ public class UsuarioController : Controller
 
         if (usuario.Administrador != null)
         {
-            // 1. Valida o CPF
             if (string.IsNullOrWhiteSpace(model.CPF))
             {
                 ModelState.AddModelError("CPF", "Informe o CPF.");
@@ -526,11 +524,11 @@ public class UsuarioController : Controller
         {
             usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
         }
-        // Atualiza dados específicos do aluno
+        // Atualiza dados específicos do ouvinte
         if (usuario.Ouvinte != null)
         {
             usuario.Ouvinte.NomeUsuario = model.NomeUsuario!;
-            usuario.Ouvinte.DataNascimento = model.DataNascimento!.Value;
+            usuario.Ouvinte.DataNascimento = model.DataNascimento!.Value.ToDateTime(TimeOnly.MinValue);
         }
 
 
@@ -590,6 +588,22 @@ public class UsuarioController : Controller
         await _context.SaveChangesAsync();
 
         return RedirectToAction("Perfil"); // ou a Action de destino após salvar
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Perfil(int id)
+    {
+        var usuario = await _context.Usuario
+            .Include(u => u.Ouvinte)
+            .Include(u => u.Administrador)
+            .FirstOrDefaultAsync(u => u.IdUsuario == id);
+
+        if (usuario == null)
+        {
+            return NotFound();
+        }
+
+        return View(usuario);
     }
 
 

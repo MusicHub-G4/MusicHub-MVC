@@ -26,7 +26,7 @@ builder.Services.AddAuthentication("CookieAuth")
     .AddCookie("CookieAuth", options =>
     {
         options.LoginPath = "/Login/Index"; // ajuste para a rota da sua tela de login
-        options.AccessDeniedPath = "/Home/Index";
+        options.AccessDeniedPath = "/Home/Visitantes";
     });
 
 var app = builder.Build();
@@ -51,7 +51,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=Visitantes}/{id?}")
     .WithStaticAssets();
 
 

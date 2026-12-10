@@ -1,12 +1,8 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
 
 namespace MusicHubMVC.ViewModel
 {
-    public class EditarUsuarioViewModel
+    public class EditarPerfilViewModel
     {
         public int IdUsuario { get; set; }
 
