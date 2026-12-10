@@ -1,11 +1,13 @@
 using DotNetEnv;
 using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Data;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using MusicHubMVC.Models;
 
 // Carrega as variáveis de ambiente.
 Env.Load();
+
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,16 +22,32 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
-builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
-
-builder.Services.AddAuthentication("CookieAuth")
-    .AddCookie("CookieAuth", options =>
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options => 
     {
         options.LoginPath = "/Login/Index"; // ajuste para a rota da sua tela de login
         options.AccessDeniedPath = "/Home/Visitantes";
+        // quando tentar acessar uma área que precisa estar logado
+        options.LoginPath = "/Login/Index";
+
+        // quando a pessoa estiver logada, mas não te permissão para entrar na pagina
+        options.AccessDeniedPath = "/Login/AcessoNegado";
+
+        // Tempo de duração do login caso o usuario fique sem mexer no site
+        options.ExpireTimeSpan = TimeSpan.FromHours(2);
+
+        // reseta o tempo caso o usuario navegue na pagina
+        options.SlidingExpiration = true;
     });
 
+builder.Services.AddAuthorization();
+
+
+builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
+
+
 var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

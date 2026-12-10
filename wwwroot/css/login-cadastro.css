@@ -797,3 +797,41 @@ input[type="checkbox"] {
 .foto-perfil-cadastro.sem-banner {
     margin-top: 0;
 }
+
+.formulario-login .campo-senha {
+    position: relative;
+    width: 100%;
+}
+
+.formulario-login .campo-senha .input-form {
+    padding-right: 45px;
+}
+
+.formulario-login .campo-senha .botao-olho {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: auto;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.formulario-login span.mensagem-erro {
+    width: 100%;
+    height: auto;
+    background-color: transparent;
+    margin: 0;
+    color: #ff4d6d;
+    font-size: 0.85rem;
+}
