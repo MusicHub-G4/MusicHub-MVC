@@ -25,7 +25,6 @@ public class CadastrarUsuarioViewModel
     [Required(ErrorMessage = "Selecione o tipo de usuário.")]
     public string TipoUsuario { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Informe a URL da foto de perfil.")]
     public IFormFile? FotoURL { get; set; }
 
     public int? Plano { get; set; }

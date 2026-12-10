@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
+using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -45,12 +46,37 @@ public class UsuarioController : Controller
             ModelState.AddModelError("TipoUsuario", "Tipo de usuário inválido.");
         }
 
-        // Valida se o email já existe
-        bool emailExiste = await _context.Usuario.AnyAsync(u => u.Email == model.Email);
+        // Dados básicos obrigatórios
+        if (string.IsNullOrWhiteSpace(model.Nome))
+            ModelState.AddModelError("Nome", "Informe seu nome completo.");
 
-        if (emailExiste)
+        // Valida se o email já existe
+        if (string.IsNullOrWhiteSpace(model.Email))
         {
+            ModelState.AddModelError("Email", "Informe seu e-mail.");
+        }
+        else 
+        {
+            bool emailExiste = await _context.Usuario.AnyAsync(u => u.Email == model.Email);
+            
+            if (emailExiste)
+            {
             ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(model.Senha))
+        {
+            ModelState.AddModelError("Senha", "Informe uma senha.");
+        }
+        else if (model.Senha.Length < 6)
+        {
+            ModelState.AddModelError("Senha", "A senha deve ter no mínimo 6 caracteres.");
+        }
+
+        if (model.Senha != model.ConfirmarSenha)
+        {
+            ModelState.AddModelError("ConfirmarSenha", "As senhas não coincidem.");
         }
 
         if (model.FotoURL != null)
@@ -84,7 +110,6 @@ public class UsuarioController : Controller
                     ModelState.AddModelError("NomeUsuario", "Este nome de usuário já está sendo usado.");
                 }
             }
-
 
             // Valida data de nascimento
             if (!model.DataNascimento.HasValue)
@@ -139,6 +164,15 @@ public class UsuarioController : Controller
                 ModelState.AddModelError("Nacionalidade", "Informe sua nacionalidade.");
             }
 
+            if (!model.AnoInicioCarreira.HasValue)
+            {
+                ModelState.AddModelError("AnoInicioCarreira", "Informe o ano de início da sua carreira.");
+            }
+            else if (model.AnoInicioCarreira.Value < 1900 || model.AnoInicioCarreira.Value > DateTime.Today.Year)
+            {
+                ModelState.AddModelError("AnoInicioCarreira", "Ano de início de carreira inválido.");
+            }
+
             if (string.IsNullOrWhiteSpace(model.CPF))
             {
                 ModelState.AddModelError("CPF", "Informe seu CPF.");
@@ -152,6 +186,11 @@ public class UsuarioController : Controller
                     ModelState.AddModelError("CPF", "Esse CPF já está cadastrado.");
                 }
             }
+        }
+
+        if (model.Senha != model.ConfirmarSenha)
+        {
+            ModelState.AddModelError("ConfirmarSenha", "As senhas não coicidem.");
         }
 
         if (!ModelState.IsValid)
@@ -242,7 +281,7 @@ public class UsuarioController : Controller
 
         TempData["Sucesso"] = "Usuário cadastrado com sucesso";
 
-        return RedirectToAction("Index");
+        return RedirectToAction("Index", "Home");
     }
 
     [HttpGet]

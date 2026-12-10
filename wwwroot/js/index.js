@@ -1,3 +1,4 @@
+// ======= FAVORITAR BANNER =======
 const favoritos = document.querySelectorAll(".favorito");
 
 favoritos.forEach((botao) => {
