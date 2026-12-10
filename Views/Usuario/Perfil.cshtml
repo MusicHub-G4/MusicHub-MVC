@@ -132,8 +132,6 @@
     <!-- PERFIL -->
     <section class="perfil">
 
-        <div class="capa"></div>
-
         <div class="perfil-info">
 
             <div class="avatar">
@@ -154,9 +152,10 @@
                 </span>
             </div>
 
-            <a asp-controller="Usuario" asp-action="EditarPerfil" asp-route-id="@Model.IdUsuario" class="editar">
+            <button type="button" class="editar"
+                    onclick="location.href='@Url.Action("EditarPerfil", "Usuario", new { id = Model.IdUsuario })'">
                 ✎ Editar perfil
-            </a>
+            </button>
 
         </div>
 
