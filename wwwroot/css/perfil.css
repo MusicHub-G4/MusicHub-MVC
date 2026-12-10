@@ -1,0 +1,551 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #1e2033;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* =========================================
+   ESTRUTURA DA PÁGINA
+========================================= */
+
+.pagina {
+    width: calc(100% - 240px);
+    max-width: none;
+
+    margin-left: 240px;
+
+    padding: 80px 35px 0;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   PERFIL
+========================================= */
+
+.perfil {
+    width: 100%;
+    margin-top: 35px;
+}
+
+
+/* CAPA */
+
+.capa {
+    width: 100%;
+    height: 160px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(
+        90deg,
+        #50162f,
+        #24263c,
+        #7e173c
+    );
+
+    position: relative;
+    overflow: hidden;
+}
+
+.capa::after {
+    content: "♫";
+
+    position: absolute;
+    right: 60px;
+    top: -45px;
+
+    font-size: 240px;
+    color: rgba(255,255,255,0.06);
+}
+
+
+/* INFORMAÇÕES DO PERFIL */
+
+.perfil-info {
+    display: flex;
+    align-items: center;
+
+    gap: 25px;
+
+    padding: 0 30px;
+
+    margin-top: -65px;
+
+    position: relative;
+    z-index: 1;
+
+    width: 100%;
+}
+
+
+/* FOTO DE PERFIL */
+
+.avatar {
+    width: 130px;
+    height: 130px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 5px solid #1e2033;
+
+    background: linear-gradient(
+        135deg,
+        #a71942,
+        #4a1c45
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 55px;
+}
+
+
+/* DADOS DO USUÁRIO */
+
+.dados-usuario {
+    padding-top: 85px;
+    min-width: 0;
+}
+
+.subtitulo {
+    color: #e34470;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.dados-usuario h1 {
+    font-size: 30px;
+    margin: 7px 0;
+}
+
+.dados-usuario p {
+    color: #b6b6c4;
+
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.desde {
+    color: #858598;
+    font-size: 12px;
+}
+
+
+/* BOTÃO EDITAR */
+
+.editar {
+    margin-left: auto;
+    flex-shrink: 0;
+
+    padding: 12px 20px;
+
+    color: white;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+/* =========================================
+   ESTATÍSTICAS
+========================================= */
+
+.estatisticas {
+    display: flex;
+    gap: 60px;
+
+    margin: 35px 30px;
+}
+
+.estatistica {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.numero {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.descricao {
+    font-size: 13px;
+    color: #a7a7b5;
+}
+
+
+/* =========================================
+   ABAS
+========================================= */
+
+.abas {
+    display: flex;
+    gap: 35px;
+
+    width: 100%;
+
+    border-bottom: 1px solid #38394a;
+
+    margin-top: 35px;
+}
+
+.abas a {
+    padding: 15px 5px;
+
+    color: #a7a7b5;
+
+    font-size: 14px;
+    white-space: nowrap;
+
+    transition: 0.2s;
+}
+
+.abas a:hover,
+.abas .selecionada {
+    color: white;
+}
+
+.abas .selecionada {
+    border-bottom: 3px solid #c51d50;
+}
+
+
+/* =========================================
+   CONTEÚDO DAS SEÇÕES
+========================================= */
+
+.conteudo {
+    width: 100%;
+    padding: 35px 5px;
+}
+
+.titulo-secao {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+.titulo-secao h2 {
+    font-size: 23px;
+    margin-top: 7px;
+}
+
+.titulo-secao > a {
+    color: #e34470;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   MÚSICAS FAVORITAS
+========================================= */
+
+.lista-musicas {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.musica {
+    display: flex;
+    align-items: center;
+
+    gap: 17px;
+
+    padding: 12px;
+
+    background-color: #292b40;
+
+    border-radius: 9px;
+
+    transition: 0.2s;
+}
+
+.musica:hover {
+    background-color: #34364c;
+}
+
+.capa-musica {
+    width: 55px;
+    height: 55px;
+
+    flex-shrink: 0;
+
+    border-radius: 7px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 25px;
+}
+
+.capa-1 {
+    background: linear-gradient(135deg, #a71942, #321a46);
+}
+
+.capa-2 {
+    background: linear-gradient(135deg, #243f70, #a71942);
+}
+
+.capa-3 {
+    background: linear-gradient(135deg, #693d70, #d45b68);
+}
+
+.info-musica {
+    flex: 1;
+    min-width: 0;
+}
+
+.info-musica h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.info-musica p {
+    color: #9999aa;
+    font-size: 13px;
+}
+
+.duracao {
+    color: #9999aa;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   PLAYLISTS
+========================================= */
+
+.cards-playlist {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.playlist {
+    min-height: 160px;
+
+    padding: 20px;
+
+    border-radius: 10px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    transition: 0.2s;
+}
+
+.playlist:hover {
+    transform: translateY(-5px);
+}
+
+.playlist span {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.playlist h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.playlist p {
+    font-size: 12px;
+    color: #e0dce4;
+}
+
+.playlist-1 {
+    background: linear-gradient(135deg, #a71942, #42152f);
+}
+
+.playlist-2 {
+    background: linear-gradient(135deg, #31517a, #1d2946);
+}
+
+.playlist-3 {
+    background: linear-gradient(135deg, #71436e, #38203e);
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .pagina {
+        padding-left: 25px;
+        padding-right: 25px;
+    }
+
+    .perfil-info {
+        gap: 18px;
+        padding: 0 15px;
+    }
+
+    .dados-usuario h1 {
+        font-size: 26px;
+    }
+
+    .cards-playlist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 768px) {
+
+    .pagina {
+        width: calc(100% - 240px);
+        margin-left: 240px;
+        padding: 80px 20px 0;
+    }
+
+    .perfil-info {
+        padding: 0 10px;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .avatar {
+        width: 105px;
+        height: 105px;
+    }
+
+    .dados-usuario {
+        padding-top: 65px;
+    }
+
+    .dados-usuario h1 {
+        font-size: 24px;
+    }
+
+    .editar {
+        margin-left: 0;
+    }
+
+    .estatisticas {
+        gap: 30px;
+        margin-left: 10px;
+    }
+
+    .numero {
+        font-size: 22px;
+    }
+
+    .descricao {
+        font-size: 11px;
+    }
+
+    .abas {
+        gap: 18px;
+        overflow-x: auto;
+    }
+
+    .cards-playlist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .pagina {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .capa {
+        height: 120px;
+    }
+
+    .perfil-info {
+        margin-top: -45px;
+    }
+
+    .avatar {
+        width: 90px;
+        height: 90px;
+        font-size: 40px;
+    }
+
+    .dados-usuario {
+        padding-top: 45px;
+    }
+
+    .dados-usuario h1 {
+        font-size: 21px;
+    }
+
+    .dados-usuario p {
+        font-size: 12px;
+    }
+
+    .editar {
+        padding: 10px 14px;
+    }
+
+    .estatisticas {
+        justify-content: space-between;
+        gap: 10px;
+        margin: 30px 5px;
+    }
+
+    .numero {
+        font-size: 21px;
+    }
+
+    .descricao {
+        font-size: 10px;
+    }
+
+    .abas {
+        gap: 18px;
+    }
+
+    .abas a {
+        font-size: 12px;
+    }
+
+    .cards-playlist {
+        grid-template-columns: 1fr;
+    }
+
+}

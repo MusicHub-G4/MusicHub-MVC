@@ -1,0 +1,407 @@
+
+/* =========================================
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #1e2033;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   PÁGINA
+========================================= */
+
+.pagina {
+    width: calc(100% - 240px);
+    margin-left: 240px;
+
+    padding: calc(var(--altura-header, 80px) + 35px) 5% 50px;
+
+    box-sizing: border-box;
+}
+
+.editar-perfil {
+    width: 100%;
+    max-width: 1100px;
+
+    margin: auto;
+
+    padding: 35px 4%;
+
+    border: 2px solid #D90B4F;
+    border-radius: 10px;
+
+    background-color: #73143225;
+}
+
+
+/* =========================================
+   TÍTULO DA PÁGINA
+========================================= */
+
+.editar-topo {
+    margin-bottom: 30px;
+}
+
+.subtitulo {
+    color: #e34470;
+
+    font-size: 11px;
+    font-weight: bold;
+
+    letter-spacing: 2px;
+}
+
+.editar-topo h1 {
+    font-size: 30px;
+    margin: 8px 0;
+}
+
+.editar-topo p {
+    color: #c2bdca;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   CARDS
+========================================= */
+
+.edit-card {
+    background: rgba(0, 0, 0, 0.15);
+
+    border: 1px solid rgba(255,255,255,0.04);
+
+    border-radius: 10px;
+
+    padding: 25px 20px;
+
+    margin-bottom: 22px;
+}
+
+.edit-titulo {
+    margin-bottom: 22px;
+}
+
+.edit-titulo h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.edit-titulo p {
+    color: #c2bdca;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================
+   FOTO DE PERFIL
+========================================= */
+
+.foto-conteudo {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.foto-preview {
+    width: 115px;
+    height: 115px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    border: 4px solid #a71942;
+
+    background: linear-gradient(
+        135deg,
+        #a71942,
+        #4a1c45
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    font-size: 48px;
+}
+
+.foto-preview img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.foto-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 10px;
+}
+
+.foto-acoes input[type="file"] {
+    display: none;
+}
+
+.btn-foto {
+    background-color: #D90B4F;
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-foto:hover {
+    background-color: #A6083C;
+}
+
+.foto-acoes span {
+    color: #c2bdca;
+    font-size: 12px;
+}
+
+.foto-acoes .foto-observacao {
+    color: #858598;
+}
+
+
+/* =========================================
+   FORMULÁRIO
+========================================= */
+
+.edit-form-grid {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+}
+
+.campo-edit {
+    display: flex;
+    flex-direction: column;
+
+    gap: 9px;
+
+    width: 100%;
+}
+
+.campo-edit label {
+    font-size: 13px;
+    color: white;
+    font-weight: 500;
+}
+
+
+/* INPUTS E SELECT */
+
+.campo-edit input,
+.campo-edit select {
+    width: 100%;
+    height: 43px;
+
+    padding: 0 13px;
+
+    background-color: rgba(0, 0, 0, 0.25);
+
+    border: 1px solid #45364b;
+    border-radius: 7px;
+
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.3s;
+}
+
+.campo-edit input::placeholder {
+    color: #77717f;
+}
+
+.campo-edit input:focus,
+.campo-edit select:focus {
+    border-color: #D90B4F;
+
+    box-shadow: 0 0 7px rgba(217,11,79,0.2);
+}
+
+.campo-edit select {
+    cursor: pointer;
+}
+
+.campo-edit select option {
+    background-color: #191420;
+    color: white;
+}
+
+
+/* CAMPO DE DATA */
+
+.campo-edit input[type="date"] {
+    color-scheme: dark;
+}
+
+
+/* MENSAGENS DE VALIDAÇÃO */
+
+.erro-campo {
+    color: #ff668d;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   BOTÕES
+========================================= */
+
+.editar-botoes {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 30px;
+}
+
+.btn-cancelar,
+.btn-salvar {
+    padding: 12px 22px;
+
+    border-radius: 7px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+.btn-cancelar {
+    background-color: transparent;
+
+    border: 1px solid #a71942;
+
+    color: white;
+}
+
+.btn-cancelar:hover {
+    background-color: rgba(167,25,66,0.2);
+}
+
+.btn-salvar {
+    background-color: #D90B4F;
+
+    border: 1px solid #D90B4F;
+
+    color: white;
+}
+
+.btn-salvar:hover {
+    background-color: #A6083C;
+    border-color: #A6083C;
+}
+
+
+/* =========================================
+   RESPONSIVIDADE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .pagina {
+        padding-left: 3%;
+        padding-right: 3%;
+    }
+
+    .editar-perfil {
+        padding: 30px 3%;
+    }
+
+}
+
+
+@media (max-width: 650px) {
+
+    .edit-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .foto-conteudo {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .foto-preview {
+        width: 90px;
+        height: 90px;
+        font-size: 38px;
+    }
+
+    .editar-topo h1 {
+        font-size: 25px;
+    }
+
+    .edit-card {
+        padding: 20px 15px;
+    }
+
+}
+
+
+@media (max-width: 480px) {
+
+    .pagina {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .editar-perfil {
+        padding: 25px 12px;
+    }
+
+    .foto-conteudo {
+        flex-direction: column;
+    }
+
+    .editar-botoes {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .btn-cancelar,
+    .btn-salvar {
+        text-align: center;
+        width: 100%;
+    }
+
+}
