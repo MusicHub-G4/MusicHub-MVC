@@ -1,12 +1,16 @@
 @model MusicHubMVC.Models.Usuario
 
 @{
-    ViewData["Title"] = "Meu Perfil";
+    ViewData["Title"] = Model.Administrador != null ? "Perfil do Artista" : "Meu Perfil";
 }
 
 @section Styles {
     <link rel="stylesheet" href="~/css/global.css">
     <link rel="stylesheet" href="~/css/perfil.css" />
+    @if (Model.Administrador != null)
+    {
+        <link rel="stylesheet" href="~/css/index.css" />
+    }
 }
 
 <!-- HEADER -->
@@ -132,24 +136,53 @@
     <!-- PERFIL -->
     <section class="perfil">
 
+        @if (Model.Administrador != null)
+        {
+            <div class="capa" style="@(!string.IsNullOrEmpty(Model.Administrador.BannerURL) ? $"background-image: url('{Model.Administrador.BannerURL}'); background-size: cover; background-position: center;" : "")"></div>
+        }
+
         <div class="perfil-info">
 
             <div class="avatar">
-                <span>♪</span>
+                @if (!string.IsNullOrEmpty(Model.FotoURL))
+                {
+                    <img src="@Model.FotoURL" alt="Foto de perfil" style="width: 100%; height: 100%; object-fit: cover; border-radius: 50%;" />
+                }
+                else
+                {
+                    <span>♪</span>
+                }
             </div>
 
             <div class="dados-usuario">
-                <span class="subtitulo">MEU PERFIL</span>
+                @if (Model.Administrador != null)
+                {
+                    <span class="subtitulo">PERFIL DO ARTISTA • @Model.Administrador.EstiloMusical.ToUpper()</span>
 
-                <h1>@Model.Nome</h1>
+                    <h1>@Model.Administrador.NomeArtistico</h1>
 
-                <p>
-                    Apaixonado por música e novas descobertas.
-                </p>
+                    <p>
+                        @(string.IsNullOrWhiteSpace(Model.Administrador.Biografia) ? "Apaixonado por música e novas descobertas." : Model.Administrador.Biografia)
+                    </p>
 
-                <span class="desde">
-                    Membro MusicHub desde 2026
-                </span>
+                    <span class="desde">
+                        Na estrada desde @Model.Administrador.AnoInicioCarreira • Membro MusicHub desde @Model.DataCadastro.Year
+                    </span>
+                }
+                else
+                {
+                    <span class="subtitulo">MEU PERFIL @(Model.Ouvinte != null ? $"• @{Model.Ouvinte.NomeUsuario}" : "")</span>
+
+                    <h1>@Model.Nome</h1>
+
+                    <p>
+                        Apaixonado por música e novas descobertas.
+                    </p>
+
+                    <span class="desde">
+                        Membro MusicHub desde @Model.DataCadastro.Year
+                    </span>
+                }
             </div>
 
             <button type="button" class="editar"
@@ -161,152 +194,317 @@
 
     </section>
 
+    @if (Model.Administrador != null)
+    {
+        <!-- ==================== VISÃO DE ARTISTA ==================== -->
 
-    <!-- ESTATÍSTICAS -->
-    <section class="estatisticas">
-
-        <div class="estatistica">
-            <span class="numero">128</span>
-            <span class="descricao">Músicas ouvidas</span>
-        </div>
-
-        <div class="estatistica">
-            <span class="numero">12</span>
-            <span class="descricao">Playlists</span>
-        </div>
-
-        <div class="estatistica">
-            <span class="numero">35</span>
-            <span class="descricao">Artistas favoritos</span>
-        </div>
-
-    </section>
-
-
-    <!-- ABAS -->
-    <nav class="abas">
-
-        <a href="#musicas" class="selecionada">
-            ♫ Músicas favoritas
-        </a>
-
-        <a href="#playlists">
-            ▤ Playlists
-        </a>
-
-        <a href="#artistas">
-            ♬ Artistas
-        </a>
-
-    </nav>
-
-
-    <!-- MÚSICAS -->
-    <section class="conteudo" id="musicas">
-
-        <div class="titulo-secao">
-            <div>
-                <span class="subtitulo">SUA COLEÇÃO</span>
-                <h2>Músicas favoritas</h2>
+        <!-- ESTATÍSTICAS ARTISTA -->
+        <section class="estatisticas">
+            <div class="estatistica">
+                <span class="numero">128</span>
+                <span class="descricao">Minhas músicas</span>
             </div>
 
-            <a href="#">Ver todas →</a>
-        </div>
-
-
-        <div class="lista-musicas">
-
-            <article class="musica">
-
-                <div class="capa-musica capa-1">
-                    <span>♫</span>
-                </div>
-
-                <div class="info-musica">
-                    <h3>Minha música favorita</h3>
-                    <p>Nome do artista</p>
-                </div>
-
-                <span class="duracao">3:45</span>
-
-            </article>
-
-
-            <article class="musica">
-
-                <div class="capa-musica capa-2">
-                    <span>♫</span>
-                </div>
-
-                <div class="info-musica">
-                    <h3>Outra música</h3>
-                    <p>Nome do artista</p>
-                </div>
-
-                <span class="duracao">4:12</span>
-
-            </article>
-
-
-            <article class="musica">
-
-                <div class="capa-musica capa-3">
-                    <span>♫</span>
-                </div>
-
-                <div class="info-musica">
-                    <h3>Mais uma música</h3>
-                    <p>Nome do artista</p>
-                </div>
-
-                <span class="duracao">2:58</span>
-
-            </article>
-
-        </div>
-
-    </section>
-
-
-    <!-- PLAYLISTS -->
-    <section class="conteudo playlists" id="playlists">
-
-        <div class="titulo-secao">
-            <div>
-                <span class="subtitulo">ORGANIZE SEU SOM</span>
-                <h2>Minhas playlists</h2>
+            <div class="estatistica">
+                <span class="numero">12</span>
+                <span class="descricao">Meus álbuns</span>
             </div>
-        </div>
+        </section>
 
-        <div class="cards-playlist">
+        <!-- ABAS ARTISTA -->
+        <nav class="abas">
+            <a href="#minhas-musicas" class="selecionada">
+                ♫ Minhas músicas
+            </a>
 
-            <article class="playlist playlist-1">
-                <span>♫</span>
-                <h3>Minhas favoritas</h3>
-                <p>Playlist pessoal</p>
-            </article>
+            <a href="#meus-albuns">
+                ▤ Meus álbuns
+            </a>
+        </nav>
 
-            <article class="playlist playlist-2">
-                <span>♫</span>
-                <h3>Para relaxar</h3>
-                <p>Playlist pessoal</p>
-            </article>
+        <!-- MINHAS MÚSICAS -->
+        <section class="card espacamento" id="minhas-musicas">
+            <div class="texto-card">
+                <h3>Minhas músicas</h3>
+            </div>
 
-            <article class="playlist playlist-3">
-                <span>♫</span>
-                <h3>Meus momentos</h3>
-                <p>Playlist pessoal</p>
-            </article>
+            <div class="card-fundo">
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/EOB-Djo.jpg" alt="">
+                        End of Beginning - Djo
+                    </a>
+                </div>
 
-        </div>
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Boneca.jpg" alt="">
+                        Babydoll - Dominic Fike
+                    </a>
+                </div>
 
-    </section>
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Sombr album cover_ I barely know her_.jpg" alt="">
+                        back to friends - sombr
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Beauty And A Beat.jpg" alt="">
+                        Beauty And A Beat - Justin Bieber & Nicki Minaj
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/arirang.jpg" alt="">
+                        SWIM - BTS
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/A arte de amar — Olivia Dean.jpg" alt="">
+                        Man I Need - Olivia Dean
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/taylor swift _ the life of a showgirl.jpg" alt="">
+                        The Fate of Ophelia - Taylor Swift
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Eu deveria ter tirado mais fotos.jpg" alt="">
+                        DtMF - Bad Bunny
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/thriller.jpg" alt="">
+                        Billie Jean - Michael Jackson
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Iris.jpg" alt="">
+                        Iris - The Goo Goo Dolls
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ÁLBUNS -->
+        <section class="card espacamento" id="meus-albuns">
+            <div class="texto-card">
+                <h3>Álbuns mais ouvidos atualmente</h3>
+            </div>
+
+            <div class="card-fundo">
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Eu deveria ter tirado mais fotos.jpg" alt="">
+                        DeBÍ TiRAR MáS FOToS - Bad Bunny
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/arirang.jpg" alt="">
+                        ARIRANG - BTS
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/SOS Álbum.jpg" alt="">
+                        SOS - SZA
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/A arte de amar — Olivia Dean.jpg" alt="">
+                        The Art of Loving - Olivia Dean
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Um Verão Sem Você - Bad Bunny.jpg" alt="">
+                        Un Verano Sin Ti - Bad Bunny
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/thriller.jpg" alt="">
+                        Thriller - Michael Jackson
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/DINASTÍA_ Peso Pluma & Tito Double P (Portada del álbum).jpg" alt="">
+                        DINASTÍA - Peso Pluma & Tito Double P
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/taylor swift _ the life of a showgirl.jpg" alt="">
+                        The Life of a Showgirl - Taylor Swift
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/Sombr album cover_ I barely know her_.jpg" alt="">
+                        I Barely Know Her - sombr
+                    </a>
+                </div>
+
+                <div class="cantores">
+                    <a href="">
+                        <img src="~/img/taylor swift _ the life of a showgirl.jpg" alt="">
+                        The Great Divide - Noah Kahan
+                    </a>
+                </div>
+            </div>
+        </section>
+    }
+    else
+    {
+        <!-- ==================== VISÃO DE OUVINTE ==================== -->
+
+        <!-- ESTATÍSTICAS OUVINTE -->
+        <section class="estatisticas">
+            <div class="estatistica">
+                <span class="numero">128</span>
+                <span class="descricao">Músicas ouvidas</span>
+            </div>
+
+            <div class="estatistica">
+                <span class="numero">12</span>
+                <span class="descricao">Playlists</span>
+            </div>
+
+            <div class="estatistica">
+                <span class="numero">35</span>
+                <span class="descricao">Artistas favoritos</span>
+            </div>
+        </section>
+
+        <!-- ABAS OUVINTE -->
+        <nav class="abas">
+            <a href="#musicas" class="selecionada">
+                ♫ Músicas favoritas
+            </a>
+
+            <a href="#playlists">
+                ▤ Playlists
+            </a>
+
+            <a href="#artistas">
+                ♬ Artistas
+            </a>
+        </nav>
+
+        <!-- MÚSICAS -->
+        <section class="conteudo" id="musicas">
+            <div class="titulo-secao">
+                <div>
+                    <span class="subtitulo">SUA COLEÇÃO</span>
+                    <h2>Músicas favoritas</h2>
+                </div>
+
+                <a href="#">Ver todas →</a>
+            </div>
+
+            <div class="lista-musicas">
+                <article class="musica">
+                    <div class="capa-musica capa-1">
+                        <span>♫</span>
+                    </div>
+
+                    <div class="info-musica">
+                        <h3>Minha música favorita</h3>
+                        <p>Nome do artista</p>
+                    </div>
+
+                    <span class="duracao">3:45</span>
+                </article>
+
+                <article class="musica">
+                    <div class="capa-musica capa-2">
+                        <span>♫</span>
+                    </div>
+
+                    <div class="info-musica">
+                        <h3>Outra música</h3>
+                        <p>Nome do artista</p>
+                    </div>
+
+                    <span class="duracao">4:12</span>
+                </article>
+
+                <article class="musica">
+                    <div class="capa-musica capa-3">
+                        <span>♫</span>
+                    </div>
+
+                    <div class="info-musica">
+                        <h3>Mais uma música</h3>
+                        <p>Nome do artista</p>
+                    </div>
+
+                    <span class="duracao">2:58</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- PLAYLISTS -->
+        <section class="conteudo playlists" id="playlists">
+            <div class="titulo-secao">
+                <div>
+                    <span class="subtitulo">ORGANIZE SEU SOM</span>
+                    <h2>Minhas playlists</h2>
+                </div>
+            </div>
+
+            <div class="cards-playlist">
+                <article class="playlist playlist-1">
+                    <span>♫</span>
+                    <h3>Minhas favoritas</h3>
+                    <p>Playlist pessoal</p>
+                </article>
+
+                <article class="playlist playlist-2">
+                    <span>♫</span>
+                    <h3>Para relaxar</h3>
+                    <p>Playlist pessoal</p>
+                </article>
+
+                <article class="playlist playlist-3">
+                    <span>♫</span>
+                    <h3>Meus momentos</h3>
+                    <p>Playlist pessoal</p>
+                </article>
+            </div>
+        </section>
+    }
 
 </main>
 
 <div class="body2">
     <div class="coluna">
-
         <footer class="footer">
             <div class="footer-cima">
                 <img class="logo-footer" src="~/img/Logo Quad.png" alt="">
@@ -332,7 +530,6 @@
                     <a href="">Política de Privacidade</a>
                 </div>
             </div>
-
         </footer>
     </div>
 </div>
