@@ -38,7 +38,6 @@
             <div class="foto-perfil-cadastro" id="box-foto">
                 <label asp-for="FotoURL" class="adicionar-foto">
                     +
-                    <span class="icone-camera-foto">📷</span>
                     <input asp-for="FotoURL" type="file" accept=".jpg,.jpeg,.png,.webp" />
                 </label>
             </div>
@@ -46,8 +45,8 @@
             <div class="texto-personalizacao">
                 <h3>Personalize seu perfil</h3>
                 <p>Escolha seu tipo de conta e adicione suas imagens</p>
-                <small asp-validation-for="FotoURL" class="erro-validacao"></small>
-                <small asp-validation-for="BannerURL" class="erro-validacao"></small>
+                <span asp-validation-for="FotoURL" class="erro-validacao"></span>
+                <span asp-validation-for="BannerURL" class="erro-validacao"></span>
             </div>
         </div>
 
@@ -58,46 +57,46 @@
                 <div class="campo">
                     <label asp-for="TipoUsuario">Tipo de Conta</label>
                     <select asp-for="TipoUsuario" id="TipoUsuario" class="input-form">
-                        <option value="Convidado">Ouvinte (Convidado)</option>
+                        <option value="Ouvinte">Ouvinte (ouvinte)</option>
                         <option value="Administrador">Artista (Administrador)</option>
                     </select>
-                    <small asp-validation-for="TipoUsuario" class="erro-validacao"></small>
+                    <span asp-validation-for="TipoUsuario" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="Nome">Nome Completo</label>
                     <input asp-for="Nome" type="text" placeholder="Nome Completo" class="input-form" />
-                    <small asp-validation-for="Nome" class="erro-validacao"></small>
+                    <span asp-validation-for="Nome" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="Email">E-mail</label>
                     <input asp-for="Email" type="email" placeholder="E-mail" class="input-form" />
-                    <small asp-validation-for="Email" class="erro-validacao"></small>
+                    <span asp-validation-for="Email" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="Senha">Senha</label>
                     <input asp-for="Senha" type="password" placeholder="Senha" class="input-form" />
-                    <small asp-validation-for="Senha" class="erro-validacao"></small>
+                    <span asp-validation-for="Senha" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="ConfirmarSenha">Confirmar Senha</label>
                     <input asp-for="ConfirmarSenha" type="password" placeholder="Confirmar Senha" class="input-form" />
-                    <small asp-validation-for="ConfirmarSenha" class="erro-validacao"></small>
+                    <span asp-validation-for="ConfirmarSenha" class="erro-validacao"></span>
                 </div>
             </div>
         </div>
 
-        <!-- BLOCO CONVIDADO -->
-        <div id="campos-convidado" class="informacoes-pessoais">
+        <!-- BLOCO ouvinte -->
+        <div id="campos-ouvinte" class="informacoes-pessoais">
             <h2>Perfil de Ouvinte</h2>
             <div class="grade-campos">
                 <div class="campo">
                     <label asp-for="NomeUsuario">Nome de Usuário</label>
                     <input asp-for="NomeUsuario" type="text" placeholder="Nome de Usuário" class="input-form" />
-                    <small asp-validation-for="NomeUsuario" class="erro-validacao"></small>
+                    <span asp-validation-for="NomeUsuario" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
@@ -105,7 +104,7 @@
                     <div class="campo-data">
                         <input asp-for="DataNascimento" type="date" class="input-form" />
                     </div>
-                    <small asp-validation-for="DataNascimento" class="erro-validacao"></small>
+                    <span asp-validation-for="DataNascimento" class="erro-validacao"></span>
                 </div>
             </div>
         </div>
@@ -117,39 +116,39 @@
                 <div class="campo">
                     <label asp-for="NomeArtistico">Nome Artístico</label>
                     <input asp-for="NomeArtistico" type="text" placeholder="Nome Artístico" class="input-form" />
-                    <small asp-validation-for="NomeArtistico" class="erro-validacao"></small>
+                    <span asp-validation-for="NomeArtistico" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="EstiloMusical">Estilo Musical</label>
                     <input asp-for="EstiloMusical" type="text" placeholder="Ex: Rock, Pop, Trap..."
                             class="input-form" />
-                    <small asp-validation-for="EstiloMusical" class="erro-validacao"></small>
+                    <span asp-validation-for="EstiloMusical" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="AnoInicioCarreira">Ano de Início da Carreira</label>
                     <input asp-for="AnoInicioCarreira" type="number" placeholder="Ex: 2020" class="input-form" />
-                    <small asp-validation-for="AnoInicioCarreira" class="erro-validacao"></small>
+                    <span asp-validation-for="AnoInicioCarreira" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="CPF">CPF</label>
                     <input asp-for="CPF" type="text" placeholder="000.000.000-00" class="input-form" />
-                    <small asp-validation-for="CPF" class="erro-validacao"></small>
+                    <span asp-validation-for="CPF" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="Nacionalidade">Nacionalidade</label>
                     <input asp-for="Nacionalidade" type="text" placeholder="Ex: Brasileira" class="input-form" />
-                    <small asp-validation-for="Nacionalidade" class="erro-validacao"></small>
+                    <span asp-validation-for="Nacionalidade" class="erro-validacao"></span>
                 </div>
 
                 <div class="campo">
                     <label asp-for="Biografia">Biografia</label>
                     <textarea asp-for="Biografia" placeholder="Conte um pouco sobre sua carreira..." class="input-form"
                                 style="height: 90px; resize: vertical;"></textarea>
-                    <small asp-validation-for="Biografia" class="erro-validacao"></small>
+                    <span asp-validation-for="Biografia" class="erro-validacao"></span>
                 </div>
             </div>
         </div>
@@ -165,7 +164,6 @@
 </div>
 
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
     <script src="~/js/cadastro-usuario.js"></script>
     <script src="~/js/exibicao-foto-usuario.js"></script>
 }

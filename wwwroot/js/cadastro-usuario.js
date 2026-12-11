@@ -1,6 +1,6 @@
 document.addEventListener("DOMContentLoaded", function () {
     const selectTipo = document.getElementById("TipoUsuario");
-    const blocoConvidado = document.getElementById("campos-convidado");
+    const blocoConvidado = document.getElementById("campos-ouvinte");
     const blocoAdministrador = document.getElementById("campos-administrador");
     const boxBanner = document.getElementById("box-banner");
     const boxFoto = document.getElementById("box-foto");

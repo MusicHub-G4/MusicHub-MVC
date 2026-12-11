@@ -7,11 +7,15 @@ public partial class Social
 {
     public int IdSocial { get; set; }
 
+    public int IdUsuario { get; set; }
+
+    public int? IdOuvinte { get; set; }
+
     public string? Link { get; set; }
 
     public TimeOnly? Duracao { get; set; }
 
-    public virtual Usuario IdSocial1 { get; set; } = null!;
+    public virtual Ouvinte? IdOuvinteNavigation { get; set; }
 
-    public virtual Convidado IdSocialNavigation { get; set; } = null!;
+    public virtual Usuario IdUsuarioNavigation { get; set; } = null!;
 }

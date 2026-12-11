@@ -1,19 +1,36 @@
+/* Trava o layout para não vazar além do espaço que sobra do aside */
+html,
+body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+.body2 {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow-x: hidden;
+}
+
+.coluna,
+main,
+article,
+.card {
+    min-width: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
 .banner {
     background-image: url(../img/banner-explore.png);
-
     background-repeat: no-repeat;
     background-size: cover;
     background-position: right center;
-    
     width: 100%;
-    min-height: calc(100vh - var(--altura-header)); 
-
+    min-height: calc(100vh - var(--altura-header));
     padding: 40px 15%;
-
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-
     position: relative;
 }
 
@@ -53,18 +70,14 @@
 .favorito {
     width: 35px;
     height: 35px;
-
     border: 1px solid var(--destaque);
     border-radius: 50%;
-
     background: transparent;
     color: var(--branco);
-
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-
     transition: 0.3s;
 }
 
@@ -76,16 +89,15 @@
     color: var(--destaque);
 }
 
-/*===================================================================================*/
+/* =================================================================================== */
 article {
-    padding: 30px 50px 30px 50px;
+    padding: 30px 50px;
     display: flex;
     flex-direction: column;
     gap: 4vh;
 }
 
 .card {
-    width: 100%;
     background-color: var(--fundoAzul);
     border-radius: 15px;
     box-shadow: -7px 4px 7px rgba(0, 0, 0, 0.3);
@@ -99,7 +111,6 @@ article {
     padding: 0 15px;
 }
 
-/* Agrupamento de estilos genéricos dos links */
 .texto-card a,
 .cantores a,
 .musicas a {
@@ -112,22 +123,25 @@ article {
     font-size: 0.9rem;
 }
 
-/* Agrupamento do padding interno dos containers */
-.card-fundo,
-.card-fundo-musicas {
-    padding: 20px 0;
-}
-
 .card-fundo {
     display: flex;
-    gap: 50px;
+    align-items: flex-start;
+    gap: 30px;
+    padding: 20px 0;
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
 }
 
-.card-fundo-musicas {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(2, 1fr);
-    gap: 20px;
+.card-fundo::-webkit-scrollbar {
+    display: none;
+}
+
+.cantores {
+    flex: 0 0 auto;
 }
 
 .cantores a {
@@ -138,13 +152,6 @@ article {
     width: 120px;
 }
 
-.musicas a {
-    display: flex;
-    gap: 5px;
-    justify-content: flex-start;
-    align-items: center;
-}
-
 .cantores img {
     width: 100px;
     height: 100px;
@@ -153,32 +160,99 @@ article {
     margin-bottom: 8px;
 }
 
-/* ============================================================================================== */
-/* MODAL */
+/* CARROSSEL DE GÊNEROS */
+.generos-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+}
 
+.carrossel-generos {
+    flex: 1 1 0%;
+    min-width: 0;
+    align-items: center;
+    scroll-snap-type: x mandatory;
+}
 
-/*----------------------------------------------------------------------------------*/
+.seta-genero {
+    flex: 0 0 34px;
+    height: 34px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.55);
+    color: white;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.seta-genero:hover:not(:disabled) {
+    background: rgba(0, 0, 0, 0.85);
+}
+
+.seta-genero:disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
 .genero {
-    padding: 7px 45px;
-    width: fit-content;
-    border-radius: 22px;
+    flex: 0 0 170px;
+    height: 72px;
+    border-radius: 30px;
     display: flex;
     align-items: center;
     justify-content: center;
+    scroll-snap-align: start;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
 .genero:hover {
     transform: translateY(-2px);
-    transition: transform 0.2s ease;
     box-shadow: 7px 7px 7px var(--cor);
 }
 
 .genero a {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 30px;
     font-weight: 700;
-    justify-self: center;
     text-decoration: none;
+    font-size: 20px;
 }
 
-/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=-=-=-==-=-=-=-=-=-==-=-=-=-=-=-=-=-=-*/
+.indicadores-generos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.indicador-genero {
+    width: 9px;
+    height: 9px;
+    border: none;
+    border-radius: 50%;
+    background-color: #777;
+    cursor: pointer;
+    padding: 0;
+    transition: 0.3s;
+}
+
+.indicador-genero.ativo {
+    width: 23px;
+    border-radius: 10px;
+    background-color: var(--branco);
+}
+
 .rock,
 .rock a {
     background-color: #C6284F;
@@ -218,7 +292,7 @@ article {
 .funk a {
     background-color: #C83D79;
     color: #5D1D39;
-    --cor:#5D1D3975;
+    --cor: #5D1D3975;
 }
 
 .indie,
@@ -291,7 +365,8 @@ article {
     --cor: #524D3B75;
 }
 
-.lofi, .lofi a{
+.lofi,
+.lofi a {
     background-color: #8E82B5;
     color: #443E56;
     --cor: #443E5675;
@@ -302,43 +377,4 @@ article {
     background-color: #5C9BC4;
     color: #2D4859;
     --cor: #2D485975;
-}
-/*-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-==-=-=-=-=-=-=-=-==-=-=-=-=-=-==-=-=-=-=-=-=-=-=-*/
-.card-seta {
-    position: absolute;
-    top: 50%;
-
-    display: flex;
-    justify-content: center ;
-    align-items: center;
-
-    width: 30px;
-    height: 30px;
-
-    border: none;
-    border-radius: 50%;
-
-    background: rgba(0, 0, 0, 0.45);
-    color: white;
-
-    font-size: 0.75rem;
-
-    cursor: pointer;
-
-    transition: 0.3s;
-}
-
-.card-seta:hover {
-    background: rgba(0, 0, 0, 0.75);
-}
-
-
-.anterior {
-    right: 97%;
-}
-
-
-.proximo {
-    /* left: 2%; */
-    left: 97%;
 }
