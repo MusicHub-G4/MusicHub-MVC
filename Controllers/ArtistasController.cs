@@ -39,11 +39,18 @@ public class ArtistasController : Controller
                 a.EstiloMusical.Contains(termo));
         }
 
-        if (!string.IsNullOrWhiteSpace(genero) && genero != "Todos")
+        if (!string.IsNullOrWhiteSpace(genero) && !genero.Equals("Todos", StringComparison.OrdinalIgnoreCase))
         {
-            query = query.Where(a =>
-                a.EstiloMusical == genero ||
-                a.IdGenero.Any(g => g.Nome_Genero == genero));
+            if (genero.Equals("Favoritos", StringComparison.OrdinalIgnoreCase))
+            {
+                query = query.Where(a => a.FavoritoArtista.Any(f => f.IdUsuario == idUsuarioLogado));
+            }
+            else
+            {
+                query = query.Where(a =>
+                    a.EstiloMusical == genero ||
+                    a.IdGenero.Any(g => g.Nome_Genero == genero));
+            }
         }
 
         query = ordem switch
