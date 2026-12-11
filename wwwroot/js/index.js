@@ -1,3 +1,4 @@
+// ======= FAVORITAR BANNER =======
 const favoritos = document.querySelectorAll(".favorito");
 
 favoritos.forEach((botao) => {
@@ -97,3 +98,4 @@ if (carrosselGeneros && indicadoresContainer) {
     window.addEventListener("resize", calcularPaginas);
     calcularPaginas();
 }
+

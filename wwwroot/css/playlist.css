@@ -1,0 +1,301 @@
+main {
+    margin-left: 40px;
+    /* padding-top: 60px; */
+
+    padding-left: 30px;
+    padding-right: 30px;
+
+    /* width: calc(100% - 270px); */
+    color: var(--branco);
+}
+
+/* PÁGINA DA BIBLIOTECA */
+
+
+.conteudo-playlist {
+    /* margin-left: 150px; */
+    padding: 50px 45px 50px;
+    width: calc(100% - 270px);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+
+/* BIBLIOTECA */
+
+
+.biblioteca {
+    width: 100%;
+}
+
+
+/* TOPO */
+
+
+.topo-biblioteca {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+
+.titulo-biblioteca h1 {
+    color: var(--branco);
+    font-size: 32px;
+    margin: 0;
+}
+
+
+.titulo-biblioteca p {
+    color: var(--cinza);
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+
+/* BOTÃO CRIAR */
+
+
+.btn-criar-playlist {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+
+    padding: 12px 20px;
+    border: none;
+    border-radius: 25px;
+
+
+    background-color: var(--destaque);
+    color: white;
+
+
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.btn-criar-playlist span {
+    font-size: 23px;
+    line-height: 15px;
+}
+
+
+.btn-criar-playlist:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+}
+
+.organizacao-playlist {
+    margin-top: 90px;
+}
+
+
+/* FILTROS */
+
+
+.filtros-playlist {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 35px;
+    /* margin-top: 50px; */
+    flex-wrap: wrap;
+}
+
+
+.filtro {
+    border: none;
+    border-radius: 25px;
+
+
+    padding: 10px 23px;
+
+
+    background-color: #343746;
+    color: white;
+
+
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.filtro:hover {
+    background-color: #505365;
+}
+
+
+.filtro.ativo {
+    background-color: var(--destaque);
+    color: white;
+}
+
+
+/* ORGANIZAÇÃO */
+
+
+.organizacao-playlist {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 25px;
+}
+
+
+.organizacao-playlist h2 {
+    color: var(--branco);
+    font-size: 22px;
+    margin: 0;
+}
+
+
+.organizacao-playlist select {
+    background-color: #343746;
+    color: white;
+
+
+    border: none;
+    border-radius: 20px;
+
+
+    padding: 10px 15px;
+    outline: none;
+    cursor: pointer;
+}
+
+
+/* GRADE DE PLAYLISTS */
+
+
+.grade-playlists {
+    display: grid;
+    grid-template-columns: repeat(4, 170px);
+    gap: 35px;
+    margin-top: 150px;
+}
+
+
+/* CARD */
+
+
+.playlist-item {
+    min-width: 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+
+.playlist-item:hover {
+    transform: translateY(-5px);
+}
+
+
+/* CAPA */
+
+
+.capa-playlist {
+    width: 170px;
+    height: 170px;
+
+
+    position: relative;
+    overflow: hidden;
+
+
+    border-radius: 12px;
+    /* background: linear-gradient(135deg, #383B59, #B94E87); */
+}
+
+
+.capa-playlist img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+.capa-favoritas {
+    /* background: linear-gradient(135deg, #263A72, #C43C83); */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-color: #0000;
+}
+
+
+.capa-favoritas img {
+    width: 55%;
+    height: 55%;
+    object-fit: contain;
+}
+
+
+/* CAPA DE ARTISTA */
+
+
+.capa-artista {
+    border-radius: 50%;
+}
+
+
+/* BOTÃO PLAY */
+
+
+.play-playlist {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+
+
+    width: 48px;
+    height: 48px;
+
+
+    border: none;
+    border-radius: 50%;
+
+
+    background-color: var(--destaque);
+    color: white;
+
+
+    font-size: 17px;
+    cursor: pointer;
+
+
+    opacity: 0;
+    transform: translateY(10px);
+    transition: 0.3s;
+}
+
+
+.playlist-item:hover .play-playlist {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* INFORMAÇÕES */
+
+
+.playlist-item h3 {
+    color: var(--branco);
+    font-size: 17px;
+
+
+    margin: 13px 0 6px;
+}
+
+
+.playlist-item p {
+    color: var(--cinza);
+    font-size: 13px;
+
+
+    margin: 0;
+}
