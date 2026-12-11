@@ -98,3 +98,4 @@ if (carrosselGeneros && indicadoresContainer) {
     window.addEventListener("resize", calcularPaginas);
     calcularPaginas();
 }
+

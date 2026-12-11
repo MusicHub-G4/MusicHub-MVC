@@ -24,3 +24,5 @@ document.addEventListener("DOMContentLoaded", function () {
     alternarCampos();
     selectTipo.addEventListener("change", alternarCampos);
 });
+
+console.log("teste2")

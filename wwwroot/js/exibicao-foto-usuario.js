@@ -28,3 +28,6 @@ inputFoto.addEventListener("change", function () {
     }
 
 });
+
+console.log(urlImagem);
+console.log("teste foto");
