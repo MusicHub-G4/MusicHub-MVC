@@ -1,3 +1,4 @@
+
 using DotNetEnv;
 using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Data;
@@ -7,8 +8,6 @@ using MusicHubMVC.Models;
 
 // Carrega as variáveis de ambiente.
 Env.Load();
-
-
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,38 +21,35 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     )
 );
 
+// Configura a autenticação por cookies.
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
-    .AddCookie(options => 
+    .AddCookie(options =>
     {
-        options.LoginPath = "/Login/Index"; // ajuste para a rota da sua tela de login
-        options.AccessDeniedPath = "/Home/Visitantes";
-        // quando tentar acessar uma área que precisa estar logado
+        // Rota da tela de login.
         options.LoginPath = "/Login/Index";
-
-        // quando a pessoa estiver logada, mas não te permissão para entrar na pagina
+        options.AccessDeniedPath = "/Home/Visitantes";
+        // Rota de acesso negado.
         options.AccessDeniedPath = "/Login/AcessoNegado";
 
-        // Tempo de duração do login caso o usuario fique sem mexer no site
+        // Tempo de duração do login.
         options.ExpireTimeSpan = TimeSpan.FromHours(2);
 
-        // reseta o tempo caso o usuario navegue na pagina
+        // Renova o tempo de login durante a navegação.
         options.SlidingExpiration = true;
     });
 
+// Configura a autorização.
 builder.Services.AddAuthorization();
 
-
+// Configura o serviço de criptografia de senhas.
 builder.Services.AddScoped<IPasswordHasher<Usuario>, PasswordHasher<Usuario>>();
 
-
 var app = builder.Build();
-
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 
@@ -71,6 +67,5 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Visitantes}/{id?}")
     .WithStaticAssets();
-
 
 app.Run();

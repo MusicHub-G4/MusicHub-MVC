@@ -1,0 +1,338 @@
+
+@{
+    ViewData["Title"] = "Artista";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/artista.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
+}
+
+<header class="header">
+    <input type="text" placeholder="Buscar" id="input-buscar">
+
+    <a href="#" id="menu">
+        <img src="~/img/icones/menu.svg" id="menu-img" alt="Menu">
+    </a>
+</header>
+
+<aside>
+    <div class="topo">
+        <h1>MusicHub</h1>
+    </div>
+
+    <div class="conteudo">
+        <h3 class="item-menu">Menu</h3>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/exploreIcon.svg" alt="">
+            <span>Explore</span>
+        </a>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/generoIcon.svg" alt="">
+            <span>Gênero</span>
+        </a>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/albunsIcon.svg" alt="">
+            <span>Álbuns</span>
+        </a>
+
+        <a asp-controller="Artista" asp-action="Index" class="item-menu ativo">
+            <img src="~/img/icones/artistasIcon.svg" alt="">
+            <span>Artistas</span>
+        </a>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/socialIcon.svg" alt="">
+            <span>Social</span>
+        </a>
+
+        <h3 class="item-menu">Biblioteca</h3>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/recentesIcon.svg" alt="">
+            <span>Recentes</span>
+        </a>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/baixadosIcon.svg" alt="">
+            <span>Baixados</span>
+        </a>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/favoritosIcon.svg" alt="">
+            <span>Favoritos</span>
+        </a>
+
+        <h3 class="item-menu">Playlists</h3>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/favoritosIcon.svg" alt="">
+            <span>Favoritos</span>
+        </a>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/iconePlayrist.png" alt="">
+            <span>Playlist 1</span>
+        </a>
+
+        <a href="#" class="item-menu">
+            <img src="~/img/icones/iconePlayrist.png" alt="">
+            <span>Playlist 2</span>
+        </a>
+    </div>
+</aside>
+
+<div class="body2">
+    <div class="coluna">
+
+        <!-- BOTÃO VOLTAR -->
+        <div class="voltar">
+            <button type="button">
+                <img src="~/img/icones/sair.svg" alt="Voltar">
+            </button>
+        </div>
+
+        <!-- ARTISTA -->
+        <section class="artistas">
+
+            <div class="capa-artista">
+                <img src="~/img/capa-artista.jpg"
+                     alt="Artista: Ariana Grande">
+            </div>
+
+            <!-- PLAYER -->
+            <div class="player">
+
+                <div class="musica-atual">
+                    <img src="~/img/Petal Ariana Grande ꕤ｡˚⋆ (1).jpg"
+                         alt="Capa da música">
+
+                    <div>
+                        <p>Trend Music #1</p>
+                        <h1>Hate That I Made You Love Me - Ariana Grande</h1>
+                        <p>Petal</p>
+                    </div>
+                </div>
+
+
+            <div class="controles">
+    <button class="letra" type="button">
+        Mostrar letra
+    </button>
+</div>
+
+<div class="letra-musica" id="letra-musica" hidden>
+    I can't tell you why
+But something inside is dancing with fire
+Eyes lit like the sky
+Turned tears into diamonds, got good at goodbyes
+Just know that I will find my way from you
+Like flowers from a tomb while you decide who you are
+And I can see right through, ooh-ooh, like shadows on the moon
+And it's all bad news
+Yeah, I, I, I
+Hate that I made you love me
+Sorry if I made me your type
+Yeah, I, I
+Hate that I made you love me
+'Cause I barely tried
+Yeah, I, I, I
+What's happening now?
+You studied my crown and borrowed my body
+Warm, kissed by the sun, then cold like the wind
+A bee stuck in honey
+Know that I will find my way (my way) from you (from you)
+I guess it's kind of cute how you like me where you are
+But I can see right through (right through), ooh-ooh (ooh-ooh)
+Just don't eclipse the moon
+'Cause it's all bad news
+Yeah, I, I, I
+Hate that I made you love me
+Sorry if I made me your type
+Yeah, I, I
+Hate that I made (hate that I made you) you love me
+'Cause I barely tried
+Yeah, I (ooh), I, I (yeah, babe)
+I've held your projections when you've felt so insecure
+Tell me, why is it this way?
+Why you so hate to see women endure?
+Is it really my fault you all gave me your hearts of your own accord?
+I don't really think so
+I, I
+Hate that I made you love me (baby)
+Sorry if I made me your type
+Yeah, I, I
+Hate that I made you love me
+'Cause I barely tried
+Yeah, I, I, I
+Hate that I made you love me (baby)
+Sorry if I (sorry if I) made me your type (made me your type)
+Yeah, I, I
+Hate that I made you love me
+'Cause I barely tried
+Yeah, I, I, I
+</div>
+
+        </section>
+
+        <!-- ÁLBUNS E SINGLES POPULARES -->
+        <section class="populares">
+
+            <div class="titulo-populares">
+                <h2>Álbuns e Singles Populares</h2>
+
+                <button type="button">
+                    Ver discografia
+                </button>
+            </div>
+
+            <div class="carrosselVertical">
+
+                <!-- CAPAS DOS ÁLBUNS -->
+                <div class="capas">
+
+                    <div class="album">
+                        <span>1</span>
+                        <img src="~/img/Ariana Grande.jpg"
+                             alt="Álbum Ariana Grande">
+                        <p>Positions</p>
+                        <span id="ano">2020</span>
+                    </div>
+
+                    <div class="album">
+                        <span>2</span>
+                        <img src="~/img/Ariana Grande Petal Desktop Wallpaper.jpg"
+                             alt="Álbum Petal">
+                        <p>Petal</p>
+                        <span id="ano">2025</span>
+                    </div>
+
+                </div>
+
+                <!-- LISTA DE MÚSICAS -->
+                <div class="lista-musicas">
+
+                    <div class="musicasPopulares">
+
+                        <div class="musica">
+
+                            <button class="botao-musica" type="button">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </button>
+
+                            <img src="~/img/Ariana Grande.jpg"
+                                 alt="Capa da música">
+
+                            <div class="info">
+                                <strong>Into You</strong>
+                                <span>Ariana Grande</span>
+                            </div>
+
+                            <span class="tempo">4:04</span>
+
+                            <button class="favorito" type="button"
+                                    aria-label="Favoritar música">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+
+                            <button class="opcoes-musica" type="button"
+                                    aria-label="Mais opções">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </button>
+
+                        </div>
+
+                        <div class="musica">
+
+                            <button class="botao-musica" type="button">
+                                <i class="fa-solid fa-wave-square"></i>
+                            </button>
+
+                            <img src="~/img/Ariana Grande Petal Desktop Wallpaper.jpg"
+                                 alt="Capa da música">
+
+                            <div class="info">
+                                <strong>Petal</strong>
+                                <span>Ariana Grande</span>
+                            </div>
+
+                            <span class="tempo">3:25</span>
+
+                            <button class="favorito" type="button"
+                                    aria-label="Favoritar música">
+                                <i class="fa-regular fa-heart"></i>
+                            </button>
+
+                            <button class="opcoes-musica" type="button"
+                                    aria-label="Mais opções">
+                                <i class="fa-solid fa-ellipsis"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- SOBRE A ARTISTA -->
+        <section class="sobre">
+
+            <h2>Sobre a artista</h2>
+
+            <img src="~/img/ariana grande (1).jpg"
+                 alt="Ariana Grande">
+
+            <p>
+                Ariana Grande é uma cantora, compositora e atriz
+                norte-americana, conhecida por sua extensão vocal
+                e por sua contribuição à música pop.
+            </p>
+
+            <p>
+                Ao longo de sua carreira, conquistou reconhecimento
+                internacional com diversos álbuns e singles.
+            </p>
+
+            <ul>
+                <li>Artista internacional de música pop.</li>
+                <li>Conhecida por sua versatilidade vocal.</li>
+                <li>Possui diversos álbuns de sucesso.</li>
+            </ul>
+
+        </section>
+
+    </div>
+</div>
+
+
+<footer class="footer">
+    <div class="footer-cima">
+        <img class="logo-footer" src="~/img/Logo Quad.png" alt="MusicHub">
+
+        <div class="footer-cima-dir">
+            <h3>Quem somos</h3>
+            <a href="#">MusicHub</a>
+            <a href="#">Fale Conosco</a>
+
+            <h3>Fique por dentro</h3>
+
+            <div class="icones-footer">
+                <a href="#"><img src="~/img/icones/Face.svg" alt="Facebook"></a>
+                <a href="#"><img src="~/img/icones/Instagram.svg" alt="Instagram"></a>
+                <a href="#"><img src="~/img/icones/Linkedin.svg" alt="LinkedIn"></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+
+@section Scripts {
+    <script src="~/js/artistas.js" asp-append-version="true"></script>
+}
