@@ -118,7 +118,7 @@ namespace MusicHubMVC.Controllers
             );
 
             // redireciona o usuario para a tela de login
-            return RedirectToAction("Index", "Login");
+            return RedirectToAction("Home", "Visitantes");
         }
 
         [HttpGet]
@@ -127,4 +127,4 @@ namespace MusicHubMVC.Controllers
             return View();
         }
     }
-}
+    }
