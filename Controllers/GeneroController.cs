@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using AspNetCoreGeneratedDocument;
 using Microsoft.AspNetCore.Mvc;
 using MusicHubMVC.Data;
+using MusicHubMVC.Models;
 
 namespace MusicHubMVC.Controllers
 {
