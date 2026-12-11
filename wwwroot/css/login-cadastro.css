@@ -1,66 +1,62 @@
-
-/*==================================================
-                    CONFIGURAÇÕES
-==================================================*/
-
+/* =================================================================
+1. ESTRUTURA BASE E CONTAINER PRINCIPAL
+   ================================================================= */
 body {
     background-color: var(--fundoAzul);
 }
 
-
-/*==================================================
-                    TELA PRINCIPAL
-==================================================*/
-
 .tela-login {
-    width: calc(100% - 6rem);
-    max-width: 1500px;
-
-    margin: 2rem auto;
-    padding-bottom: 3rem;
-
-    border: 3px solid var(--vinho);
+    background-color: #73143225;
+    color: var(--branco);
+    border: 2px solid var(--destaque);
+    border-radius: 10px;
+    margin: 24px auto;
+    max-width: 1100px;
+    width: 90%;
+    min-height: 680px;
+    padding: 48px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
     box-sizing: border-box;
 }
 
-
-/*==================================================
-                    CABEÇALHO
-==================================================*/
-
+/* =================================================================
+2. CABEÇALHO
+   ================================================================= */
 .cabecalho {
+    position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    position: relative;
     width: 100%;
-    min-height: 160px;
-
-    padding: 2rem;
+    min-height: 110px;
+    padding: 10px 0 20px 0;
     box-sizing: border-box;
 }
 
-.cabecalho > a {
+.cabecalho > a,
+.imagem-cabecalho {
     position: absolute;
-    top: 2rem;
-    left: 2.5rem;
-}
-
-.cabecalho > a img {
-    width: 150px;
-    height: auto;
-}
-
-.texto-cabecalho-cadastro {
-    width: 100%;
+    top: 0;
+    left: 0;
     margin: 0;
 }
 
+.cabecalho > a img,
+.imagem-cabecalho img {
+    width: 120px;
+    height: auto;
+}
+
+.texto-cabecalho-cadastro,
 .texto-cabecalho-login {
     display: flex;
     justify-content: center;
+    align-items: center;
     width: 100%;
+    margin: 0;
 }
 
 .texto-cabecalho {
@@ -68,48 +64,45 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     text-align: center;
-    padding: 2rem;
+    gap: 8px;
+    padding: 0 140px;
 }
 
 .texto-cabecalho h1 {
-    color: var(--branquinho);
-    font-size: 60px;
-    padding-bottom: 0.7rem;
+    color: var(--branco);
+    font-size: 32px;
     margin: 0;
 }
 
 .texto-cabecalho p {
-    color: var(--branquinho);
+    color: var(--branco);
+    font-size: 14px;
+    font-weight: 100;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin: 0;
 }
 
-
-/*==================================================
-              PERSONALIZAÇÃO DO PERFIL
-==================================================*/
-
-/* Banner */
-
+/* =================================================================
+3. PERSONALIZAÇÃO DO PERFIL (BANNER E FOTO)
+   ================================================================= */
 .personalizacao-perfil {
     width: 100%;
-    margin-bottom: 2rem;
+    margin-bottom: 10px;
 }
 
 .banner-cadastro {
     position: relative;
     width: 100%;
-    height: 190px;
-
-    border-radius: 12px;
+    height: 180px;
+    border-radius: 8px;
     overflow: hidden;
-
     background:
         radial-gradient(circle at 15% 30%, #D90B4F90, transparent 35%),
         radial-gradient(circle at 80% 80%, #731432, transparent 45%),
         linear-gradient(120deg, #21243A, #101323);
-
-    border: 1px solid #FFFFFF20;
+    border: 1px solid rgba(255, 255, 255, 0.15);
     box-sizing: border-box;
 }
 
@@ -122,209 +115,217 @@ body {
     position: absolute;
     right: 15px;
     bottom: 15px;
-
-    display: flex;
+    display: inline-flex;
     align-items: center;
-    gap: 8px;
-
-    padding: 10px 15px;
-
-    border-radius: 8px;
-    background-color: #21243A;
-
-    color: var(--branquinho);
-    font-size: 0.85rem;
-
+    gap: 6px;
+    padding: 9px 16px;
+    border-radius: 6px;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--branco);
+    font-size: 13px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: all 0.2s ease;
 }
 
 .adicionar-banner:hover {
-    background-color: var(--vinho);
+    background: var(--destaque);
+    border-color: var(--destaque);
+    transform: translateY(-2px);
 }
 
-
-/* Foto de perfil */
-
+/* Foto de Perfil */
 .foto-perfil-cadastro {
     position: relative;
-    width: 130px;
-    height: 130px;
-
-    margin: -65px 0 0 30px;
+    width: 120px;
+    height: 120px;
+    margin: -60px 0 0 24px;
     z-index: 2;
+}
+
+.foto-perfil-cadastro.sem-banner {
+    margin-top: 0;
 }
 
 .adicionar-foto {
     position: relative;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
-    width: 130px;
-    height: 130px;
-
+    width: 120px;
+    height: 120px;
     box-sizing: border-box;
-
     border-radius: 50%;
-    border: 5px solid var(--fundoAzul);
-
-    background: linear-gradient(135deg, #731432, #D90B4F);
-
-    color: var(--branquinho);
-    font-size: 2.5rem;
-
+    border: 4px solid var(--fundoAzul);
+    background: linear-gradient(135deg, #731432, var(--destaque));
+    color: var(--branco);
+    font-size: 2.2rem;
     cursor: pointer;
-    transition: 0.3s;
+    transition: opacity 0.2s ease, filter 0.2s ease;
 }
 
 .adicionar-foto:hover {
-    filter: brightness(1.15);
+    filter: brightness(1.1);
 }
 
 .icone-camera-foto {
     position: absolute;
     right: 0;
     bottom: 0;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
-    width: 38px;
-    height: 38px;
-
+    width: 34px;
+    height: 34px;
     border: 3px solid var(--fundoAzul);
     border-radius: 50%;
-
-    background-color: var(--vinho);
-    color: white;
-
-    font-size: 0.9rem;
+    background-color: var(--destaque);
+    color: var(--branco);
+    font-size: 13px;
 }
 
-
-/* Texto de personalização */
-
 .texto-personalizacao {
-    margin: 12px 0 0 30px;
+    margin: 12px 0 0 24px;
 }
 
 .texto-personalizacao h3 {
-    color: var(--branquinho);
-    font-size: 1.2rem;
-    margin: 0 0 5px;
+    color: var(--branco);
+    font-size: 20px;
+    margin: 0 0 4px;
 }
 
 .texto-personalizacao p {
-    color: #FFFFFF95;
-    font-size: 0.85rem;
+    color: var(--branco);
+    font-size: 13px;
+    font-weight: 100;
+    opacity: 0.85;
     margin: 0;
 }
 
-
-/*==================================================
-                    FORMULÁRIOS
-==================================================*/
-
+/* =================================================================
+4. FORMULÁRIOS E CAMPOS (PADRÃO SUPORTE)
+   ================================================================= */
 .formulario-login {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    max-width: 560px;
+    min-height: 440px;
+    margin: 0 auto;
+    padding: 42px 28px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    box-sizing: border-box;
 }
-
-
-/* Cadastro normal */
 
 .formulario-cadastro {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    width: 65%;
-    max-width: 900px;
-
-    margin: 1rem auto 0;
-
-    column-gap: 3rem;
-}
-
-
-/* Cadastro de artista */
-
-.formulario-cadastroArtista {
-    display: flex;
-    flex-direction: column;
-
-    width: 85%;
-    max-width: 1100px;
-
-    margin: 1rem auto 0;
-    gap: 2.5rem;
-}
-
-
-/*==================================================
-                    CAMPOS
-==================================================*/
-
-.campo {
-    display: flex;
-    flex-direction: column;
-
     width: 100%;
-    margin: 0;
-    gap: 0.6rem;
+    max-width: 900px;
+    margin: 0 auto;
+    column-gap: 24px;
+    row-gap: 16px;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    box-sizing: border-box;
 }
-
-.campo label {
-    color: var(--branquinho);
-    font-size: 0.95rem;
-}
-
-
-/* Colunas do cadastro normal */
 
 .formulario-cadastro .input-esquerda,
 .formulario-cadastro .input-direita {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-
+    gap: 14px;
     margin: 0;
     min-width: 0;
 }
 
+.formulario-cadastroArtista {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0 auto;
+    gap: 20px;
+}
 
-/* Campos de entrada */
+.formulario-cadastroArtista .perfil-artistico,
+.formulario-cadastroArtista .informacoes-pessoais {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 14px;
+    padding: 24px;
+    background: rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.perfil-artistico h2,
+.informacoes-pessoais h2 {
+    color: var(--branco);
+    font-size: 22px;
+    font-weight: 500;
+    padding-bottom: 6px;
+    margin: 0;
+}
+
+.grade-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+    row-gap: 14px;
+    width: 100%;
+}
+
+/* Campos e Inputs */
+.campo {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin: 0;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.campo label {
+    color: var(--branco);
+    font-size: 13px;
+    line-height: 1.3;
+}
 
 .input-form {
+    font-family: inherit;
     width: 100%;
-    height: 50px;
-
-    box-sizing: border-box;
-    padding: 12px 16px;
-
-    border: 2px solid var(--vinho);
-    border-radius: 10px;
-
-    color: #CCCCCC;
-    background-color: var(--fundoAzul);
-
+    height: 46px;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.35);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 6px;
+    color: var(--branco);
+    font-size: 14px;
     outline: none;
+    box-sizing: border-box;
     margin: 0;
+    transition: border-color 0.2s;
+}
+
+.input-form::placeholder {
+    color: rgba(255, 255, 255, 0.45);
 }
 
 .input-form:focus {
     border-color: var(--destaque);
 }
 
-
-/*==================================================
-                    DATA
-==================================================*/
-
+/* Campo de Data */
 .campo-data {
     position: relative;
     width: 100%;
@@ -332,18 +333,17 @@ body {
 
 .campo-data input {
     width: 100%;
-    padding-right: 45px;
+    padding-right: 42px;
 }
 
 .campo-data > i {
     position: absolute;
-    right: 15px;
+    right: 13px;
     top: 50%;
     transform: translateY(-50%);
-
-    color: var(--branquinho);
-    font-size: 20px;
-
+    color: var(--branco);
+    font-size: 16px;
+    opacity: 0.85;
     pointer-events: none;
 }
 
@@ -352,422 +352,251 @@ body {
     cursor: pointer;
 }
 
-
-/*==================================================
-                CADASTRO DE ARTISTA
-==================================================*/
-
-.formulario-cadastroArtista .perfil-artistico,
-.formulario-cadastroArtista .informacoes-pessoais {
+/* Campo de Senha com Botão Olho */
+.campo-senha {
+    position: relative !important;
     display: flex;
-    flex-direction: column;
-
-    width: 100%;
-    gap: 1rem;
-}
-
-.perfil-artistico h2,
-.informacoes-pessoais h2 {
-    color: var(--branquinho);
-
-    font-size: 1.4rem;
-    font-weight: 600;
-
-    text-align: center;
-    margin: 0 0 0.5rem;
-}
-
-
-/* Grade dos campos */
-
-.grade-campos {
-    display: grid;
-
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    column-gap: 3rem;
-    row-gap: 1.5rem;
-
-    width: 100%;
-}
-
-
-/* Campos do artista */
-
-.formulario-cadastroArtista .campo {
-    display: flex;
-    flex-direction: column;
-
-    width: 100%;
-    margin: 0;
-    gap: 0.6rem;
-}
-
-.formulario-cadastroArtista .campo label {
-    color: var(--branquinho);
-    font-size: 0.95rem;
-}
-
-.formulario-cadastroArtista .input-form {
-    width: 100%;
-    height: 50px;
-
-    box-sizing: border-box;
-    padding: 12px 16px;
-
-    border: 2px solid var(--vinho);
-    border-radius: 10px;
-
-    background-color: var(--fundoAzul);
-    color: #CCCCCC;
-
-    outline: none;
-    margin: 0;
-}
-
-.formulario-cadastroArtista .input-form:focus {
-    border-color: var(--destaque);
-}
-
-
-/*==================================================
-                    BOTÕES
-==================================================*/
-
-.botao-entrar,
-.botao-cadastrar {
-    width: 450px;
-    height: 50px;
-    margin: 30px;
-}
-
-.botoes {
-    margin-top: 3rem;
-
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
     align-items: center;
-
-    gap: 1.5rem;
+    width: 100%;
 }
 
-.botao-cadastrar {
-    width: 280px;
-    height: 50px;
-
-    margin: 0;
-    border: none;
-    border-radius: 8px;
-
-    cursor: pointer;
+.campo-senha .input-form,
+.campo input[type="password"] {
+    padding-right: 46px !important;
 }
 
-
-/*==================================================
-                  LINKS E TERMOS
-==================================================*/
-
-.texto-link {
-    color: var(--branquinho);
-    margin-top: 45px;
-    margin-bottom: 70px;
+/* Fallback caso o botão esteja direto dentro de .campo (sem .campo-senha) */
+.tela-login .campo > button[type="button"],
+.tela-login .campo > .botao-olho {
+    position: absolute !important;
+    right: 14px !important;
+    top: 48px !important;
+    transform: translateY(-50%) !important;
 }
 
-.texto-link a {
-    color: #A6083C;
+/* Posicionamento exato dentro de .campo-senha */
+.tela-login .campo-senha button,
+.tela-login .campo-senha .botao-olho,
+.tela-login .formulario-login .campo-senha button,
+.tela-login .formulario-login .campo-senha .botao-olho {
+    position: absolute !important;
+    right: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
 }
 
-.link-termos {
-    color: var(--branquinho);
-    text-align: center;
+/* Aparência transparente forçada sobre qualquer estilo global de button */
+.tela-login .campo > button[type="button"],
+.tela-login .campo > .botao-olho,
+.tela-login .campo-senha button,
+.tela-login .campo-senha .botao-olho,
+.tela-login .formulario-login .campo-senha button,
+.tela-login .formulario-login .campo-senha .botao-olho {
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    padding: 4px !important;
+    margin: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    color: var(--branco) !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    opacity: 0.75;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    z-index: 2;
+    transition: opacity 0.2s ease;
 }
 
-.link-termos a {
-    color: #A6083C;
+.tela-login .campo > button[type="button"]:hover,
+.tela-login .campo > .botao-olho:hover,
+.tela-login .campo-senha button:hover,
+.tela-login .campo-senha .botao-olho:hover,
+.tela-login .formulario-login .campo-senha button:hover,
+.tela-login .formulario-login .campo-senha .botao-olho:hover {
+    background: transparent !important;
+    background-color: transparent !important;
+    opacity: 1;
 }
 
-/*==================================================
-                    CHECKBOX
-==================================================*/
-
+/* Checkbox */
 input[type="checkbox"] {
-    border-radius: 50%;
     cursor: pointer;
     accent-color: var(--destaque);
 }
 
+/* =================================================================
+5. BOTÕES, LINKS, DIVISÓRIAS E VALIDAÇÃO
+   ================================================================= */
+.botoes {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+}
 
-/*==================================================
-                  RESPONSIVIDADE
-==================================================*/
+.tela-login .botao-entrar,
+.tela-login .botao-cadastrar,
+.tela-login .formulario-login button[type="submit"] {
+    width: 100% !important;
+    max-width: 380px !important;
+    height: 52px !important;
+    margin: 4px 0 !important;
+    padding: 14px 24px !important;
+    background: var(--destaque) !important;
+    color: var(--branco) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    font-weight: 600 !important;
+    font-size: 16px !important;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
 
-@media (max-width: 750px) {
+.tela-login .botao-entrar:hover,
+.tela-login .botao-cadastrar:hover,
+.tela-login .formulario-login button[type="submit"]:hover {
+    opacity: 0.9;
+}
 
+/* Links e Termos */
+.texto-link,
+.link-termos {
+    color: var(--branco);
+    font-size: 14px;
+    text-align: center;
+    margin: 6px 0 0;
+    opacity: 0.95;
+}
+
+.texto-link a,
+.link-termos a {
+    color: var(--destaque);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.texto-link a:hover,
+.link-termos a:hover {
+    text-decoration: underline;
+}
+
+/* Linha Divisória */
+span {
+    display: block;
+    width: 90%;
+    height: 1px;
+    background-color: var(--branco);
+    opacity: 0.25;
+    margin: 24px auto;
+}
+
+.formulario-login span {
+    width: 100%;
+    margin: 10px 0;
+}
+
+/* Mensagens de Erro */
+.erro-validacao,
+span.erro-validacao,
+.formulario-login span.mensagem-erro {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: transparent;
+    opacity: 1;
+    margin: 2px 0 0;
+    color: #ff4d6d;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* =================================================================
+6. RESPONSIVIDADE
+   ================================================================= */
+@media (max-width: 850px) {
     .tela-login {
-        width: calc(100% - 2rem);
-        margin: 1rem auto;
+        width: 95%;
+        min-height: auto;
+        padding: 24px 20px;
     }
 
     .cabecalho {
-        padding-top: 130px;
+        flex-direction: column;
+        gap: 15px;
+        min-height: auto;
+        padding: 10px 0;
     }
 
-    .cabecalho > a {
-        top: 1rem;
-        left: 1rem;
+    .cabecalho > a,
+    .imagem-cabecalho {
+        position: static;
     }
 
-    .cabecalho > a img {
-        width: 75px;
+    .cabecalho > a img,
+    .imagem-cabecalho img {
+        width: 85px;
+    }
+
+    .texto-cabecalho {
+        padding: 0;
     }
 
     .texto-cabecalho h1 {
-        font-size: 2.2rem;
+        font-size: 26px;
     }
 
-    /* Cadastro normal */
-
-    .formulario-cadastro {
-        width: 85%;
-        grid-template-columns: 1fr;
-        gap: 1.2rem;
+    .formulario-login {
+        min-height: auto;
+        padding: 28px 18px;
+        gap: 18px;
     }
 
-    /* Cadastro de artista */
-
-    .formulario-cadastroArtista {
-        width: 88%;
+    .formulario-cadastro,
+    .formulario-cadastroArtista .perfil-artistico,
+    .formulario-cadastroArtista .informacoes-pessoais {
+        padding: 18px;
     }
 
+    .formulario-cadastro,
     .grade-campos {
         grid-template-columns: 1fr;
-        gap: 1.2rem;
+        gap: 14px;
     }
-
-    /* Banner e foto */
 
     .banner-cadastro {
         height: 140px;
     }
 
-    .foto-perfil-cadastro {
-        width: 105px;
-        height: 105px;
-        margin-top: -52px;
-        margin-left: 15px;
+    .foto-perfil-cadastro,
+    .adicionar-foto {
+        width: 100px;
+        height: 100px;
     }
 
-    .adicionar-foto {
-        width: 105px;
-        height: 105px;
+    .foto-perfil-cadastro {
+        margin: -50px 0 0 15px;
     }
 
     .texto-personalizacao {
-        margin-left: 15px;
-        margin-top: 15px;
+        margin: 12px 0 0 15px;
     }
 
-    /* Botões */
-
-    .botao-cadastrar {
-        width: 100%;
-        max-width: 280px;
+    .tela-login .botao-entrar,
+    .tela-login .botao-cadastrar,
+    .tela-login .formulario-login button[type="submit"] {
+        max-width: 100% !important;
     }
-}
-
-/*==================================================
-                    TELA DE LOGIN
-==================================================*/
-
-
-/*==================================================
-                    TELA DE LOGIN
-==================================================*/
-
-.tela-login {
-    width: calc(100% - 6rem);
-    max-width: 1500px;
-    min-height: 700px;
-
-    margin: 2rem auto;
-    padding-bottom: 2rem;
-
-    border: 3px solid var(--vinho);
-    box-sizing: border-box;
-}
-
-/* Cabeçalho */
-.cabecalho {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-    min-height: 220px;
-    padding: 2rem;
-    box-sizing: border-box;
-}
-
-.imagem-cabecalho {
-    position: absolute;
-    top: 2rem;
-    left: 2.5rem;
-    margin: 0;
-}
-
-.imagem-cabecalho img {
-    width: 150px;
-    height: auto;
-}
-
-/* Título centralizado de verdade */
-.texto-cabecalho-login {
-    position: absolute;
-    inset: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    width: 100%;
-}
-
-.texto-cabecalho {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-
-    text-align: center;
-    padding: 0;
-}
-
-.texto-cabecalho h1 {
-    color: var(--branquinho);
-    font-size: 60px;
-    margin: 0 0 0.7rem;
-}
-
-.texto-cabecalho p {
-    color: var(--branquinho);
-    margin: 0;
-}
-
-/* Formulário */
-.formulario-login {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-
-    width: 100%;
-    max-width: 650px;
-
-    margin: 2rem auto 0;
-    padding: 0 1.5rem;
-
-    box-sizing: border-box;
-}
-
-.formulario-login .campo {
-    display: flex;
-    flex-direction: column;
-
-    width: 100%;
-    margin: 0 0 1.2rem;
-    gap: 0.6rem;
-}
-
-.formulario-login .campo label {
-    color: var(--branquinho);
-}
-
-.formulario-login .input-form {
-    width: 100%;
-    height: 50px;
-
-    box-sizing: border-box;
-    padding: 12px 16px;
-
-    border: 2px solid var(--vinho);
-    border-radius: 10px;
-
-    background-color: var(--fundoAzul);
-    color: #CCCCCC;
-
-    outline: none;
-    margin: 0;
-}
-
-.formulario-login .input-form:focus {
-    border-color: var(--destaque);
-}
-
-/* Botão */
-.formulario-login .botao-entrar {
-    width: 65%;
-    max-width: 450px;
-    height: 50px;
-
-    margin: 1.5rem 0;
-
-    border: none;
-    border-radius: 9px;
-    cursor: pointer;
-}
-
-/* Link */
-.formulario-login .texto-link {
-    color: var(--branquinho);
-    text-align: center;
-
-    margin: 2rem 0 3rem;
-}
-
-.formulario-login .texto-link a {
-    color: var(--destaque);
-}
-
-/* Responsividade */
-@media (max-width: 750px) {
-
-    .tela-login {
-        width: calc(100% - 2rem);
-    }
-
-    .cabecalho {
-        min-height: 200px;
-        padding-top: 120px;
-    }
-
-    .imagem-cabecalho {
-        top: 1rem;
-        left: 1rem;
-    }
-
-    .imagem-cabecalho img {
-        width: 75px;
-    }
-
-    .texto-cabecalho h1 {
-        font-size: 2.2rem;
-    }
-
-    .formulario-login {
-        padding: 0 1rem;
-    }
-
-    .formulario-login .botao-entrar {
-        width: 100%;
-    }
-}   
-
-.erro-validacao {
-    color: tomato;
-    text-decoration: none;
-}
-
-.foto-perfil-cadastro.sem-banner {
-    margin-top: 0;
 }

@@ -12,7 +12,7 @@
     @* Permite adicionar CSS específico de cada view ao layout *@
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body class="@ViewData["BodyClass"]">
+<body class="@ViewData["BodyClass"]>
     @RenderBody()
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

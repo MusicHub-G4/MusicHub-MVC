@@ -1,0 +1,47 @@
+USE MusicHub;
+GO
+
+DECLARE @NovoId INT;
+DECLARE @IdRock  INT = (SELECT IdGenero FROM Genero WHERE Nome_Genero = 'Rock');
+DECLARE @IdIndie INT = (SELECT IdGenero FROM Genero WHERE Nome_Genero = 'Indie');
+DECLARE @IdMetal INT = (SELECT IdGenero FROM Genero WHERE Nome_Genero = 'Metal');
+
+-- Arctic Monkeys
+IF NOT EXISTS (SELECT 1 FROM Usuario WHERE Email = 'arcticmonkeys@musichub.com')
+BEGIN
+    INSERT INTO Usuario (Nome, Email, Senha, FotoURL, Excluido)
+    VALUES ('Alex Turner', 'arcticmonkeys@musichub.com', '123456', '../img/— artic monkeys.jpg', 0);
+    SET @NovoId = SCOPE_IDENTITY();
+
+    INSERT INTO Administrador (IdUsuario, NomeArtistico, BannerURL, EstiloMusical, AnoInicioCarreira, CPF, Nacionalidade, OuvintesMensais)
+    VALUES (@NovoId, 'Arctic Monkeys', '../img/colagemRock.jpg', 'Indie', 2002, '111.222.333-44', 'Reino Unido', 54200000);
+
+    INSERT INTO AdministradorGenero (IdUsuario, IdGenero) VALUES (@NovoId, @IdIndie), (@NovoId, @IdRock);
+END
+
+-- Linkin Park
+IF NOT EXISTS (SELECT 1 FROM Usuario WHERE Email = 'linkinpark@musichub.com')
+BEGIN
+    INSERT INTO Usuario (Nome, Email, Senha, FotoURL, Excluido)
+    VALUES ('Mike Shinoda', 'linkinpark@musichub.com', '123456', '../img/LinkinPark.jpg', 0);
+    SET @NovoId = SCOPE_IDENTITY();
+
+    INSERT INTO Administrador (IdUsuario, NomeArtistico, BannerURL, EstiloMusical, AnoInicioCarreira, CPF, Nacionalidade, OuvintesMensais)
+    VALUES (@NovoId, 'Linkin Park', '../img/colagemRock.jpg', 'Rock', 1996, '222.333.444-55', 'Estados Unidos', 51800000);
+
+    INSERT INTO AdministradorGenero (IdUsuario, IdGenero) VALUES (@NovoId, @IdRock);
+END
+
+-- Metallica
+IF NOT EXISTS (SELECT 1 FROM Usuario WHERE Email = 'metallica@musichub.com')
+BEGIN
+    INSERT INTO Usuario (Nome, Email, Senha, FotoURL, Excluido)
+    VALUES ('James Hetfield', 'metallica@musichub.com', '123456', '../img/684476843377564681.jpg', 0);
+    SET @NovoId = SCOPE_IDENTITY();
+
+    INSERT INTO Administrador (IdUsuario, NomeArtistico, BannerURL, EstiloMusical, AnoInicioCarreira, CPF, Nacionalidade, OuvintesMensais)
+    VALUES (@NovoId, 'Metallica', '../img/colagemRock.jpg', 'Metal', 1981, '333.444.555-66', 'Estados Unidos', 28600000);
+
+    INSERT INTO AdministradorGenero (IdUsuario, IdGenero) VALUES (@NovoId, @IdMetal), (@NovoId, @IdRock);
+END
+GO
