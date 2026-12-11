@@ -218,10 +218,6 @@
                             <input asp-for="BannerURL" type="file" accept=".jpg,.jpeg,.png,.webp"
                                    onchange="previewImagem(this, 'previewBanner', 'boxPreviewBanner')">
                             <span asp-validation-for="BannerURL" class="erro-campo"></span>
-
-                            <span class="foto-observacao">
-                                Formatos aceitos: .jpg, .jpeg, .png ou .webp.
-                            </span>
                         </div>
                     </div>
                 </section>
@@ -287,8 +283,27 @@
 
                         <div class="campo-edit">
                             <label asp-for="EstiloMusical">Estilo musical</label>
-                            <input asp-for="EstiloMusical" type="text" placeholder="Ex: Pop, Rock, Trap, MPB..."
-                                   maxlength="50">
+                            <select asp-for="EstiloMusical" required>
+                                <option value="" disabled>Selecione seu estilo musical...</option>
+                                <option value="Rock">Rock</option>
+                                <option value="POP">POP</option>
+                                <option value="Funk">Funk</option>
+                                <option value="Sertanejo">Sertanejo</option>
+                                <option value="Clássico">Clássico</option>
+                                <option value="MPB">MPB</option>
+                                <option value="Rap">Rap</option>
+                                <option value="Jazz">Jazz</option>
+                                <option value="Indie">Indie</option>
+                                <option value="Blues">Blues</option>
+                                <option value="Metal">Metal</option>
+                                <option value="R&B">R&amp;B</option>
+                                <option value="Punk">Punk</option>
+                                <option value="Eletrônica">Eletrônica</option>
+                                <option value="Reggae">Reggae</option>
+                                <option value="K-pop">K-pop</option>
+                                <option value="Lo-fi">Lo-fi</option>
+                                <option value="Gospel">Gospel</option>
+                            </select>
                             <span asp-validation-for="EstiloMusical" class="erro-campo"></span>
                         </div>
 

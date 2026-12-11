@@ -82,13 +82,10 @@ public class UsuarioController : Controller
 
         if (model.FotoURL != null)
         {
-            // obtém a extensão do arquivo e converte para letras minúsculas.
             var extensao = Path.GetExtension(model.FotoURL.FileName).ToLower();
 
             string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
-            // Verifica se a extensão do arquivo está entre as permitidas
-            // Contains(extensao) -> verifica se determinado valor está dentro do array, retorna true ou false.
             if (!extensoesPermitidas.Contains(extensao))
             {
                 ModelState.AddModelError("FotoURL", "Formato de imagem inválido.");
@@ -98,7 +95,6 @@ public class UsuarioController : Controller
         // Valida dados do Ouvinte
         if (model.TipoUsuario == "Ouvinte")
         {
-            // Valida o nome de usuário
             if (string.IsNullOrWhiteSpace(model.NomeUsuario))
             {
                 ModelState.AddModelError("NomeUsuario", "Informe seu nome de usuário.");
@@ -137,13 +133,10 @@ public class UsuarioController : Controller
             }
             else
             {
-                // obtém a extensão do arquivo e converte para letras minúsculas.
                 var extensao = Path.GetExtension(model.BannerURL.FileName).ToLower();
 
                 string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
-                // Verifica se a extensão do arquivo está entre as permitidas
-                // Contains(extensao) -> verifica se determinado valor está dentro do array, retorna true ou false.
                 if (!extensoesPermitidas.Contains(extensao))
                 {
                     ModelState.AddModelError("BannerURL", "Formato de imagem inválido.");
@@ -208,10 +201,8 @@ public class UsuarioController : Controller
             Excluido = false
         };
 
-        // gera o hash da senha
         usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
 
-        // Verifica se uma foto de perfil foi enviada
         if (model.FotoURL != null && model.FotoURL.Length > 0)
         {
             var pastaFoto = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
@@ -226,7 +217,6 @@ public class UsuarioController : Controller
                 await model.FotoURL.CopyToAsync(stream);
             }
 
-            // Mesma variável 'usuario' criada acima
             usuario.FotoURL = "/imgs/usuarios/" + nomeArquivoFoto;
         }
 
@@ -277,7 +267,6 @@ public class UsuarioController : Controller
             _context.Administrador.Add(administrador);
         }
 
-        // Salva o usuário e seu respectivo perfil (adm ou conv)
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Usuário cadastrado com sucesso";
@@ -288,16 +277,11 @@ public class UsuarioController : Controller
     [HttpGet]
     public async Task<IActionResult> Index(string? busca, string? tipoUsuario, bool? excluido)
     {
-        // Cria a consulta dos usuários e seus relacionamentos (JOIN)
         var consulta = _context.Usuario
-            // Carrega os dados de ouvinte associados ao usuário (se houver)
             .Include(u => u.Ouvinte)
-            // Carrega os dados de Administrador/Artista associados ao usuário (se houver)
             .Include(u => u.Administrador)
-            // Permite adicionar filtros dinamicamente antes de executar a query no banco
             .AsQueryable();
 
-        // se existir alguma coisa na busca, vai procurar por email, nome ou curso
         if (!string.IsNullOrWhiteSpace(busca))
         {
             consulta = consulta.Where(u =>
@@ -306,7 +290,6 @@ public class UsuarioController : Controller
             );
         }
 
-        // Filtra pelo tipo de usuário
         if (tipoUsuario == "Ouvinte")
         {
             consulta = consulta.Where(u => u.Ouvinte != null);
@@ -316,33 +299,27 @@ public class UsuarioController : Controller
             consulta = consulta.Where(u => u.Administrador != null);
         }
 
-        // Filtra pelo status do usuário
         if (excluido.HasValue)
         {
             consulta = consulta.Where(u => u.Excluido == excluido.Value);
         }
 
-        // Mantém os valores preenchidos nos campos de busca e filtros
         ViewBag.Busca = busca;
         ViewBag.TipoUsuario = tipoUsuario;
         ViewBag.Excluido = excluido;
 
-        // Executa a consulta e ordena os usuários pelo nome
         var usuarios = await consulta
             .OrderBy(u => u.Nome)
             .ToListAsync();
 
-        // Retorna a visualização da index(listagem de usuários), com os usuários encontrados (com filtro ou não).
         return View(usuarios);
     }
 
     [HttpPost]
     public async Task<IActionResult> Excluir(int id)
     {
-        // Obtem o ID do usuário autenticado
         var idUsuarioLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        // Impede que o adm exclua a própria conta
         if (idUsuarioLogado == id.ToString())
         {
             TempData["Erro"] = "Você não pode excluir sua própria conta";
@@ -350,38 +327,38 @@ public class UsuarioController : Controller
             return RedirectToAction("Index");
         }
 
-        // Busca usuário pelo ID
         var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.IdUsuario == id);
 
-        // Verifica se o usuário existe
         if (usuario == null)
         {
             return NotFound();
         }
 
-        // Realiza a exclusão lógica do usuário
         usuario.Excluido = true;
 
-        // Salva a alteração no banco de dados
         await _context.SaveChangesAsync();
 
-        // Define mensagem de sucesso
         TempData["Sucesso"] = "Usuário excluído com sucesso";
 
-        // Redireciona para a listagem de usuários.
         return RedirectToAction("Index");
     }
 
     [HttpGet]
-    public async Task<IActionResult> EditarPerfil(int id)
+    public async Task<IActionResult> EditarPerfil(int? id)
     {
-        // Busca o usuário pelo ID, incluindo os relacionamentos com Ouvinte e Administrador
+        var claimId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        int? usuarioId = id ?? (int.TryParse(claimId, out int parsedId) ? parsedId : null);
+
+        if (usuarioId == null)
+        {
+            return RedirectToAction("Login", "Auth");
+        }
+
         var usuario = await _context.Usuario
             .Include(u => u.Ouvinte)
             .Include(u => u.Administrador)
-            .FirstOrDefaultAsync(u => u.IdUsuario == id);
+            .FirstOrDefaultAsync(u => u.IdUsuario == usuarioId);
 
-        // Verifica se o usuário existe
         if (usuario == null)
         {
             return NotFound();
@@ -419,11 +396,10 @@ public class UsuarioController : Controller
     [HttpPost]
     public async Task<IActionResult> EditarPerfil(EditarPerfilViewModel model)
     {
-
         var usuario = await _context.Usuario
-        .Include(u => u.Ouvinte)
-        .Include(u => u.Administrador)
-        .FirstOrDefaultAsync(u => u.IdUsuario == model.IdUsuario);
+            .Include(u => u.Ouvinte)
+            .Include(u => u.Administrador)
+            .FirstOrDefaultAsync(u => u.IdUsuario == model.IdUsuario);
 
         if (usuario == null)
         {
@@ -431,13 +407,12 @@ public class UsuarioController : Controller
         }
 
         model.TipoUsuario = usuario.Administrador != null ? "Administrador" : "Ouvinte";
-
         model.FotoAtual = usuario.FotoURL;
 
         bool emailExiste = await _context.Usuario
-        .AnyAsync(u =>
-        u.Email == model.Email &&
-        u.IdUsuario != model.IdUsuario);
+            .AnyAsync(u =>
+                u.Email == model.Email &&
+                u.IdUsuario != model.IdUsuario);
 
         if (emailExiste)
         {
@@ -500,7 +475,6 @@ public class UsuarioController : Controller
                 }
             }
 
-            // Aqui perimte que dois artistas tenham o mesmo nome
             if (string.IsNullOrWhiteSpace(model.NomeArtistico))
             {
                 ModelState.AddModelError("NomeArtistico", "Informe o nome artístico.");
@@ -519,13 +493,9 @@ public class UsuarioController : Controller
 
         if (model.FotoURL != null)
         {
-            // obtém a extensão do arquivo e converte para letras minúsculas.
             var extensao = Path.GetExtension(model.FotoURL.FileName).ToLower();
-
             string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
-            // Verifica se a extensão do arquivo está entre as permitidas
-            // Contains(extensao) -> verifica se determinado valor está dentro do array, retorna true ou false.
             if (!extensoesPermitidas.Contains(extensao))
             {
                 ModelState.AddModelError("FotoURL", "Formato de imagem inválido");
@@ -534,20 +504,15 @@ public class UsuarioController : Controller
 
         if (model.BannerURL != null)
         {
-            // obtém a extensão do arquivo e converte para letras minúsculas.
             var extensao = Path.GetExtension(model.BannerURL.FileName).ToLower();
-
             string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
-            // Verifica se a extensão do arquivo está entre as permitidas
-            // Contains(extensao) -> verifica se determinado valor está dentro do array, retorna true ou false.
             if (!extensoesPermitidas.Contains(extensao))
             {
                 ModelState.AddModelError("BannerURL", "Formato de imagem inválido");
             }
         }
 
-        // Verifica se existem erros de validação
         if (!ModelState.IsValid)
         {
             model.FotoAtual = usuario.FotoURL;
@@ -555,7 +520,6 @@ public class UsuarioController : Controller
             return View(model);
         }
 
-        // Atualiza os dados do usuário
         usuario.Nome = model.Nome;
         usuario.Email = model.Email;
 
@@ -563,15 +527,13 @@ public class UsuarioController : Controller
         {
             usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
         }
-        // Atualiza dados específicos do ouvinte
+
         if (usuario.Ouvinte != null)
         {
             usuario.Ouvinte.NomeUsuario = model.NomeUsuario!;
             usuario.Ouvinte.DataNascimento = model.DataNascimento!.Value.ToDateTime(TimeOnly.MinValue);
         }
 
-
-        // Atualiza dados específicos do adm
         if (usuario.Administrador != null)
         {
             usuario.Administrador.CPF = model.CPF!;
@@ -581,17 +543,13 @@ public class UsuarioController : Controller
             usuario.Administrador.Nacionalidade = model.Nacionalidade;
             usuario.Administrador.Biografia = model.Biografia;
 
-            // Upload do Banner (apenas Administrador)
             if (model.BannerURL != null)
             {
                 var pastaBanner = Path.Combine(_environment.WebRootPath, "imgs", "banners");
-
                 Directory.CreateDirectory(pastaBanner);
 
                 var extensaoBanner = Path.GetExtension(model.BannerURL.FileName).ToLower();
-
                 var nomeArquivoBanner = Guid.NewGuid().ToString() + extensaoBanner;
-
                 var caminhoBanner = Path.Combine(pastaBanner, nomeArquivoBanner);
 
                 using (var stream = new FileStream(caminhoBanner, FileMode.Create))
@@ -603,17 +561,13 @@ public class UsuarioController : Controller
             }
         }
 
-        // Upload da Foto de Perfil (comum para Ouvinte e Administrador)
         if (model.FotoURL != null)
         {
             var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
-
             Directory.CreateDirectory(pasta);
 
             var extensao = Path.GetExtension(model.FotoURL.FileName).ToLower();
-
             var nomeArquivo = Guid.NewGuid().ToString() + extensao;
-
             var caminho = Path.Combine(pasta, nomeArquivo);
 
             using (var stream = new FileStream(caminho, FileMode.Create))
@@ -626,16 +580,24 @@ public class UsuarioController : Controller
 
         await _context.SaveChangesAsync();
 
-        return RedirectToAction("Perfil"); // ou a Action de destino após salvar
+        return RedirectToAction("Perfil");
     }
 
     [HttpGet]
-    public async Task<IActionResult> Perfil(int id)
+    public async Task<IActionResult> Perfil(int? id)
     {
+        var claimId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        int? usuarioId = id ?? (int.TryParse(claimId, out int parsedId) ? parsedId : null);
+
+        if (usuarioId == null)
+        {
+            return RedirectToAction("Login", "Auth");
+        }
+
         var usuario = await _context.Usuario
             .Include(u => u.Ouvinte)
             .Include(u => u.Administrador)
-            .FirstOrDefaultAsync(u => u.IdUsuario == id);
+            .FirstOrDefaultAsync(u => u.IdUsuario == usuarioId);
 
         if (usuario == null)
         {
@@ -644,7 +606,4 @@ public class UsuarioController : Controller
 
         return View(usuario);
     }
-
-
 }
-
