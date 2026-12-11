@@ -29,17 +29,17 @@
         <!-- Cabeçalho Visual de Banner e Foto (já usa suas classes prontas) -->
         <div class="personalizacao-perfil">
             <div class="banner-cadastro" id="box-banner" style="display: none;">
-                <label asp-for="BannerURL" class="adicionar-banner">
+                <label asp-for="BannerURL" id="campo-foto" class="adicionar-banner">
                     Adicionar Banner
-                    <input asp-for="BannerURL" type="file" accept=".jpg,.jpeg,.png,.webp" />
+                    <input asp-for="BannerURL" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp" />
                 </label>
             </div>
 
             <div class="foto-perfil-cadastro" id="box-foto">
-                <label asp-for="FotoURL" class="adicionar-foto">
+                <label asp-for="FotoURL" id="campo-foto" class="adicionar-foto">
                     +
-                    <input asp-for="FotoURL" type="file" accept=".jpg,.jpeg,.png,.webp" />
                 </label>
+                    <input asp-for="FotoURL" type="file" id="foto" accept=".jpg,.jpeg,.png,.webp" />
             </div>
 
             <div class="texto-personalizacao">

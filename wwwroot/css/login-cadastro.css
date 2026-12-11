@@ -771,18 +771,3 @@ input[type="checkbox"] {
 .foto-perfil-cadastro.sem-banner {
     margin-top: 0;
 }
-
-/* Esconde o span vazio (acaba com a linha branca) */
-span.field-validation-valid {
-    display: none !important;
-}
-
-/* Mantém a mensagem visível (sem linha branca) apenas quando der erro */
-span.field-validation-error {
-    display: block !important;
-    width: auto !important;
-    height: auto !important;
-    background: transparent !important;
-    margin: 4px 0 0 0 !important;
-    color: tomato;
-}
