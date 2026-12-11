@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.Design;
+using System.Diagnostics.Eventing.Reader;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -8,6 +9,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using MusicHubMVC.Data;
 using MusicHubMVC.Models;
 using MusicHubMVC.ViewModel;
@@ -45,23 +47,45 @@ public class UsuarioController : Controller
             ModelState.AddModelError("TipoUsuario", "Tipo de usuário inválido.");
         }
 
-        // Valida se o email já existe
-        bool emailExiste = await _context.Usuario.AnyAsync(u => u.Email == model.Email);
+        // Dados básicos obrigatórios
+        if (string.IsNullOrWhiteSpace(model.Nome))
+            ModelState.AddModelError("Nome", "Informe seu nome completo.");
 
-        if (emailExiste)
+        // Valida se o email já existe
+        if (string.IsNullOrWhiteSpace(model.Email))
         {
+            ModelState.AddModelError("Email", "Informe seu e-mail.");
+        }
+        else 
+        {
+            bool emailExiste = await _context.Usuario.AnyAsync(u => u.Email == model.Email);
+            
+            if (emailExiste)
+            {
             ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+            }
+        }
+
+        if (string.IsNullOrWhiteSpace(model.Senha))
+        {
+            ModelState.AddModelError("Senha", "Informe uma senha.");
+        }
+        else if (model.Senha.Length < 6)
+        {
+            ModelState.AddModelError("Senha", "A senha deve ter no mínimo 6 caracteres.");
+        }
+
+        if (model.Senha != model.ConfirmarSenha)
+        {
+            ModelState.AddModelError("ConfirmarSenha", "As senhas não coincidem.");
         }
 
         if (model.FotoURL != null)
         {
-            // obtém a extensão do arquivo e converte para letras minúsculas.
             var extensao = Path.GetExtension(model.FotoURL.FileName).ToLower();
 
             string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
-            // Verifica se a extensão do arquivo está entre as permitidas
-            // Contains(extensao) -> verifica se determinado valor está dentro do array, retorna true ou false.
             if (!extensoesPermitidas.Contains(extensao))
             {
                 ModelState.AddModelError("FotoURL", "Formato de imagem inválido.");
@@ -71,7 +95,6 @@ public class UsuarioController : Controller
         // Valida dados do Ouvinte
         if (model.TipoUsuario == "Ouvinte")
         {
-            // Valida o nome de usuário
             if (string.IsNullOrWhiteSpace(model.NomeUsuario))
             {
                 ModelState.AddModelError("NomeUsuario", "Informe seu nome de usuário.");
@@ -84,7 +107,6 @@ public class UsuarioController : Controller
                     ModelState.AddModelError("NomeUsuario", "Este nome de usuário já está sendo usado.");
                 }
             }
-
 
             // Valida data de nascimento
             if (!model.DataNascimento.HasValue)
@@ -111,13 +133,10 @@ public class UsuarioController : Controller
             }
             else
             {
-                // obtém a extensão do arquivo e converte para letras minúsculas.
                 var extensao = Path.GetExtension(model.BannerURL.FileName).ToLower();
 
                 string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
 
-                // Verifica se a extensão do arquivo está entre as permitidas
-                // Contains(extensao) -> verifica se determinado valor está dentro do array, retorna true ou false.
                 if (!extensoesPermitidas.Contains(extensao))
                 {
                     ModelState.AddModelError("BannerURL", "Formato de imagem inválido.");
@@ -139,6 +158,15 @@ public class UsuarioController : Controller
                 ModelState.AddModelError("Nacionalidade", "Informe sua nacionalidade.");
             }
 
+            if (!model.AnoInicioCarreira.HasValue)
+            {
+                ModelState.AddModelError("AnoInicioCarreira", "Informe o ano de início da sua carreira.");
+            }
+            else if (model.AnoInicioCarreira.Value < 1900 || model.AnoInicioCarreira.Value > DateTime.Today.Year)
+            {
+                ModelState.AddModelError("AnoInicioCarreira", "Ano de início de carreira inválido.");
+            }
+
             if (string.IsNullOrWhiteSpace(model.CPF))
             {
                 ModelState.AddModelError("CPF", "Informe seu CPF.");
@@ -152,6 +180,11 @@ public class UsuarioController : Controller
                     ModelState.AddModelError("CPF", "Esse CPF já está cadastrado.");
                 }
             }
+        }
+
+        if (model.Senha != model.ConfirmarSenha)
+        {
+            ModelState.AddModelError("ConfirmarSenha", "As senhas não coicidem.");
         }
 
         if (!ModelState.IsValid)
@@ -168,10 +201,8 @@ public class UsuarioController : Controller
             Excluido = false
         };
 
-        // gera o hash da senha
         usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
 
-        // Verifica se uma foto de perfil foi enviada
         if (model.FotoURL != null && model.FotoURL.Length > 0)
         {
             var pastaFoto = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
@@ -186,7 +217,6 @@ public class UsuarioController : Controller
                 await model.FotoURL.CopyToAsync(stream);
             }
 
-            // Mesma variável 'usuario' criada acima
             usuario.FotoURL = "/imgs/usuarios/" + nomeArquivoFoto;
         }
 
@@ -237,27 +267,21 @@ public class UsuarioController : Controller
             _context.Administrador.Add(administrador);
         }
 
-        // Salva o usuário e seu respectivo perfil (adm ou conv)
         await _context.SaveChangesAsync();
 
         TempData["Sucesso"] = "Usuário cadastrado com sucesso";
 
-        return RedirectToAction("Index");
+        return RedirectToAction("Index", "Home");
     }
 
     [HttpGet]
     public async Task<IActionResult> Index(string? busca, string? tipoUsuario, bool? excluido)
     {
-        // Cria a consulta dos usuários e seus relacionamentos (JOIN)
         var consulta = _context.Usuario
-            // Carrega os dados de ouvinte associados ao usuário (se houver)
             .Include(u => u.Ouvinte)
-            // Carrega os dados de Administrador/Artista associados ao usuário (se houver)
             .Include(u => u.Administrador)
-            // Permite adicionar filtros dinamicamente antes de executar a query no banco
             .AsQueryable();
 
-        // se existir alguma coisa na busca, vai procurar por email, nome ou curso
         if (!string.IsNullOrWhiteSpace(busca))
         {
             consulta = consulta.Where(u =>
@@ -266,7 +290,6 @@ public class UsuarioController : Controller
             );
         }
 
-        // Filtra pelo tipo de usuário
         if (tipoUsuario == "Ouvinte")
         {
             consulta = consulta.Where(u => u.Ouvinte != null);
@@ -276,33 +299,27 @@ public class UsuarioController : Controller
             consulta = consulta.Where(u => u.Administrador != null);
         }
 
-        // Filtra pelo status do usuário
         if (excluido.HasValue)
         {
             consulta = consulta.Where(u => u.Excluido == excluido.Value);
         }
 
-        // Mantém os valores preenchidos nos campos de busca e filtros
         ViewBag.Busca = busca;
         ViewBag.TipoUsuario = tipoUsuario;
         ViewBag.Excluido = excluido;
 
-        // Executa a consulta e ordena os usuários pelo nome
         var usuarios = await consulta
             .OrderBy(u => u.Nome)
             .ToListAsync();
 
-        // Retorna a visualização da index(listagem de usuários), com os usuários encontrados (com filtro ou não).
         return View(usuarios);
     }
 
     [HttpPost]
     public async Task<IActionResult> Excluir(int id)
     {
-        // Obtem o ID do usuário autenticado
         var idUsuarioLogado = User.FindFirstValue(ClaimTypes.NameIdentifier);
 
-        // Impede que o adm exclua a própria conta
         if (idUsuarioLogado == id.ToString())
         {
             TempData["Erro"] = "Você não pode excluir sua própria conta";
@@ -310,26 +327,283 @@ public class UsuarioController : Controller
             return RedirectToAction("Index");
         }
 
-        // Busca usuário pelo ID
         var usuario = await _context.Usuario.FirstOrDefaultAsync(u => u.IdUsuario == id);
 
-        // Verifica se o usuário existe
         if (usuario == null)
         {
             return NotFound();
         }
 
-        // Realiza a exclusão lógica do usuário
         usuario.Excluido = true;
 
-        // Salva a alteração no banco de dados
         await _context.SaveChangesAsync();
 
-        // Define mensagem de sucesso
         TempData["Sucesso"] = "Usuário excluído com sucesso";
 
-        // Redireciona para a listagem de usuários.
         return RedirectToAction("Index");
     }
-}
 
+    [HttpGet]
+    public async Task<IActionResult> EditarPerfil(int? id)
+    {
+        var claimId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        int? usuarioId = id ?? (int.TryParse(claimId, out int parsedId) ? parsedId : null);
+
+        if (usuarioId == null)
+        {
+            return RedirectToAction("Login", "Auth");
+        }
+
+        var usuario = await _context.Usuario
+            .Include(u => u.Ouvinte)
+            .Include(u => u.Administrador)
+            .FirstOrDefaultAsync(u => u.IdUsuario == usuarioId);
+
+        if (usuario == null)
+        {
+            return NotFound();
+        }
+
+        var model = new EditarPerfilViewModel
+        {
+            // Dados comuns
+            IdUsuario = usuario.IdUsuario,
+            Nome = usuario.Nome ?? "",
+            Email = usuario.Email,
+            FotoAtual = usuario.FotoURL,
+            Plano = usuario.Plano,
+            TipoUsuario = usuario.Ouvinte != null ? "Ouvinte" : "Administrador",
+
+            // Dados específicos de Ouvinte
+            NomeUsuario = usuario.Ouvinte?.NomeUsuario,
+            DataNascimento = usuario.Ouvinte?.DataNascimento != null
+                ? DateOnly.FromDateTime(usuario.Ouvinte.DataNascimento.Value)
+                : null,
+
+            // Dados específicos de Administrador
+            BannerAtual = usuario.Administrador?.BannerURL,
+            NomeArtistico = usuario.Administrador?.NomeArtistico,
+            EstiloMusical = usuario.Administrador?.EstiloMusical,
+            AnoInicioCarreira = usuario.Administrador?.AnoInicioCarreira,
+            CPF = usuario.Administrador?.CPF,
+            Nacionalidade = usuario.Administrador?.Nacionalidade,
+            Biografia = usuario.Administrador?.Biografia
+        };
+
+        return View(model);
+    }
+
+    [HttpPost]
+    public async Task<IActionResult> EditarPerfil(EditarPerfilViewModel model)
+    {
+        var usuario = await _context.Usuario
+            .Include(u => u.Ouvinte)
+            .Include(u => u.Administrador)
+            .FirstOrDefaultAsync(u => u.IdUsuario == model.IdUsuario);
+
+        if (usuario == null)
+        {
+            return NotFound();
+        }
+
+        model.TipoUsuario = usuario.Administrador != null ? "Administrador" : "Ouvinte";
+        model.FotoAtual = usuario.FotoURL;
+
+        bool emailExiste = await _context.Usuario
+            .AnyAsync(u =>
+                u.Email == model.Email &&
+                u.IdUsuario != model.IdUsuario);
+
+        if (emailExiste)
+        {
+            ModelState.AddModelError("Email", "Este e-mail já está cadastrado.");
+        }
+
+        if (!string.IsNullOrWhiteSpace(model.Senha))
+        {
+            if (model.Senha != model.ConfirmarSenha)
+            {
+                ModelState.AddModelError("ConfirmarSenha", "As senhas não coincidem.");
+            }
+        }
+
+        if (usuario.Ouvinte != null)
+        {
+            if (string.IsNullOrWhiteSpace(model.NomeUsuario))
+            {
+                ModelState.AddModelError("NomeUsuario", "Informe o nome de usuário.");
+            }
+            else
+            {
+                bool nomeUsuarioExiste = await _context.Ouvinte
+                    .AnyAsync(o =>
+                        o.NomeUsuario == model.NomeUsuario &&
+                        o.IdUsuario != model.IdUsuario);
+
+                if (nomeUsuarioExiste)
+                {
+                    ModelState.AddModelError("NomeUsuario", "Este nome de usuário já está em uso.");
+                }
+            }
+
+            if (!model.DataNascimento.HasValue)
+            {
+                ModelState.AddModelError("DataNascimento", "Informe a data de nascimento.");
+            }
+            else if (model.DataNascimento.Value >= DateOnly.FromDateTime(DateTime.Now))
+            {
+                ModelState.AddModelError("DataNascimento", "Data de nascimento inválida.");
+            }
+        }
+
+        if (usuario.Administrador != null)
+        {
+            if (string.IsNullOrWhiteSpace(model.CPF))
+            {
+                ModelState.AddModelError("CPF", "Informe o CPF.");
+            }
+            else
+            {
+                bool cpfExiste = await _context.Administrador
+                    .AnyAsync(a =>
+                        a.CPF == model.CPF &&
+                        a.IdUsuario != model.IdUsuario);
+
+                if (cpfExiste)
+                {
+                    ModelState.AddModelError("CPF", "Este CPF já está cadastrado.");
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(model.NomeArtistico))
+            {
+                ModelState.AddModelError("NomeArtistico", "Informe o nome artístico.");
+            }
+
+            if (string.IsNullOrWhiteSpace(model.EstiloMusical))
+            {
+                ModelState.AddModelError("EstiloMusical", "Informe o estilo musical.");
+            }
+
+            if (!model.AnoInicioCarreira.HasValue)
+            {
+                ModelState.AddModelError("AnoInicioCarreira", "Informe o ano de início da carreira.");
+            }
+        }
+
+        if (model.FotoURL != null)
+        {
+            var extensao = Path.GetExtension(model.FotoURL.FileName).ToLower();
+            string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
+
+            if (!extensoesPermitidas.Contains(extensao))
+            {
+                ModelState.AddModelError("FotoURL", "Formato de imagem inválido");
+            }
+        }
+
+        if (model.BannerURL != null)
+        {
+            var extensao = Path.GetExtension(model.BannerURL.FileName).ToLower();
+            string[] extensoesPermitidas = { ".jpg", ".jpeg", ".png", ".webp" };
+
+            if (!extensoesPermitidas.Contains(extensao))
+            {
+                ModelState.AddModelError("BannerURL", "Formato de imagem inválido");
+            }
+        }
+
+        if (!ModelState.IsValid)
+        {
+            model.FotoAtual = usuario.FotoURL;
+            model.BannerAtual = usuario.Administrador?.BannerURL;
+            return View(model);
+        }
+
+        usuario.Nome = model.Nome;
+        usuario.Email = model.Email;
+
+        if (!string.IsNullOrWhiteSpace(model.Senha))
+        {
+            usuario.Senha = _passwordHasher.HashPassword(usuario, model.Senha);
+        }
+
+        if (usuario.Ouvinte != null)
+        {
+            usuario.Ouvinte.NomeUsuario = model.NomeUsuario!;
+            usuario.Ouvinte.DataNascimento = model.DataNascimento!.Value.ToDateTime(TimeOnly.MinValue);
+        }
+
+        if (usuario.Administrador != null)
+        {
+            usuario.Administrador.CPF = model.CPF!;
+            usuario.Administrador.NomeArtistico = model.NomeArtistico!;
+            usuario.Administrador.EstiloMusical = model.EstiloMusical!;
+            usuario.Administrador.AnoInicioCarreira = model.AnoInicioCarreira!.Value;
+            usuario.Administrador.Nacionalidade = model.Nacionalidade;
+            usuario.Administrador.Biografia = model.Biografia;
+
+            if (model.BannerURL != null)
+            {
+                var pastaBanner = Path.Combine(_environment.WebRootPath, "imgs", "banners");
+                Directory.CreateDirectory(pastaBanner);
+
+                var extensaoBanner = Path.GetExtension(model.BannerURL.FileName).ToLower();
+                var nomeArquivoBanner = Guid.NewGuid().ToString() + extensaoBanner;
+                var caminhoBanner = Path.Combine(pastaBanner, nomeArquivoBanner);
+
+                using (var stream = new FileStream(caminhoBanner, FileMode.Create))
+                {
+                    await model.BannerURL.CopyToAsync(stream);
+                }
+
+                usuario.Administrador.BannerURL = "/imgs/banners/" + nomeArquivoBanner;
+            }
+        }
+
+        if (model.FotoURL != null)
+        {
+            var pasta = Path.Combine(_environment.WebRootPath, "imgs", "usuarios");
+            Directory.CreateDirectory(pasta);
+
+            var extensao = Path.GetExtension(model.FotoURL.FileName).ToLower();
+            var nomeArquivo = Guid.NewGuid().ToString() + extensao;
+            var caminho = Path.Combine(pasta, nomeArquivo);
+
+            using (var stream = new FileStream(caminho, FileMode.Create))
+            {
+                await model.FotoURL.CopyToAsync(stream);
+            }
+
+            usuario.FotoURL = "/imgs/usuarios/" + nomeArquivo;
+        }
+
+        await _context.SaveChangesAsync();
+
+        return RedirectToAction("Perfil");
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Perfil(int? id)
+    {
+        var claimId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        int? usuarioId = id ?? (int.TryParse(claimId, out int parsedId) ? parsedId : null);
+
+        if (usuarioId == null)
+        {
+            return RedirectToAction("Login", "Auth");
+        }
+
+        var usuario = await _context.Usuario
+            .Include(u => u.Ouvinte)
+            .Include(u => u.Administrador)
+            .FirstOrDefaultAsync(u => u.IdUsuario == usuarioId);
+
+        if (usuario == null)
+        {
+            return NotFound();
+        }
+
+        return View(usuario);
+    }
+}

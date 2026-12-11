@@ -25,12 +25,11 @@ public class CadastrarUsuarioViewModel
     [Required(ErrorMessage = "Selecione o tipo de usuário.")]
     public string TipoUsuario { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Informe a URL da foto de perfil.")]
     public IFormFile? FotoURL { get; set; }
 
     public int? Plano { get; set; }
 
-    public DateOnly? DataCadastro { get; set; }
+    public DateTime DataCadastro { get; } = DateTime.Now;
 
     // Convidado
     [StringLength(50)]
@@ -55,5 +54,6 @@ public class CadastrarUsuarioViewModel
     [StringLength(60)]
     public string? Nacionalidade { get; set; }
 
+    [StringLength(500)]
     public string? Biografia { get; set; }
 }
