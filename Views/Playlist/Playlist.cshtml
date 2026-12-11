@@ -1,0 +1,258 @@
+@model MusicHubMVC.Models.Playlist
+
+
+@{
+    ViewData["Title"] = "Playlist";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/global.css">
+    <link rel="stylesheet" href="~/css/playlist.css">
+
+}
+
+
+
+@* <!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlists</title>
+    <link rel="stylesheet" href="../Global/global.css">
+    <link rel="stylesheet" href="../Playrists/playrist.css">
+    <link rel="shortcut icon" href="../img/logoMusicHub.png" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+</head> *@
+
+<body>
+    <header class="header">
+        <input type="text" placeholder="Buscar" id="input-buscar">
+        <a href="" id="menu">
+            <img id="menu-img" src="~/img/icones/menu.svg" alt="Menu">
+        </a>
+    </header>
+
+    <aside>
+        <div class="topo">
+            <h1>MusicHub</h1>
+        </div>
+
+        <div class="conteudo">
+            <h3 class="item-menu">Menu</h3>
+            <a href="../Home/index.html" class="item-menu">
+                <img src="~/img/icones/exploreIcon.svg" alt="">
+                <span>Explore</span>
+            </a>
+            <a href="../Generos/genero.html" class="item-menu">
+                <img src="~/img/icones/generoIcon.svg" alt="">
+                <span>Gênero</span>
+            </a>
+            <a href="../Álbuns/albuns.html" class="item-menu">
+                <img src="~/img/icones/albunsIcon.svg" alt="">
+                <span>Álbuns</span>
+            </a>
+            <a href="../Artistas/artistas.html" class="item-menu">
+                <img src="~/img/icones/artistasIcon.svg" alt="">
+                <span>Artistas</span>
+            </a>
+            <a href="../Social/social.html" class="item-menu">
+                <img src="~/img/icones/socialIcon.svg" alt="">
+                <span>Social</span>
+            </a>
+
+            <h3 class="item-menu">Biblioteca</h3>
+            <a href="" class="item-menu">
+                <img src="~/img/icones/recentesIcon.svg" alt="">
+                <span>Recentes</span>
+            </a>
+            <a href="../Playrists/playrist.html" class="item-menu">
+                <img src="~/img/icones/baixadosIcon.svg" alt="">
+                <span>Baixados</span>
+            </a>
+            <a href="../Playrists/playrist.html" class="item-menu">
+                <img src="~/img/icones/favoritosIcon.svg" alt="">
+                <span>Favoritos</span>
+            </a>
+
+            <h3 class="item-menu">Playlists</h3>
+            <a href="" class="item-menu ativo">
+                <img src="~/img/icones/favoritosIcon.svg" alt="">
+                <span>Favoritos</span>
+            </a>
+            <a href="" class="item-menu">
+                <img src="~/img/icones/iconePlayrist.png" alt="">
+                <span>Playlist 1</span>
+            </a>
+            <a href="" class="item-menu">
+                <img src="~/img/icones/iconePlayrist.png" alt="">
+                <span>Playlist 2</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="body2">
+        <div class="coluna">
+            <main>
+                 <!-- <div class="voltar">
+                <button><img src="../img/icones/sair.svg" alt="Botão de sair"></button>
+                <nav></nav>
+            </div> -->
+
+               <main class="conteudo-playlist">
+
+    <section class="biblioteca">
+
+
+        <!-- TÍTULO -->
+        <div class="topo-biblioteca">
+
+            <div class="titulo-biblioteca">
+                <h1>Suas Playlists</h1>
+            </div>
+
+            <button class="btn-criar-playlist" id="criarPlaylist">
+                <span>+</span> Criar playlist
+            </button>
+
+        </div>
+
+
+        <!-- FILTROS -->
+        <div class="filtros-playlist">
+
+            <button class="filtro ativo" data-filtro="todas">
+                Todas
+            </button>
+
+            <button class="filtro" data-filtro="playlist">
+                Playlists
+            </button>
+
+            <button class="filtro" data-filtro="album">
+                Álbuns
+            </button>
+
+            <button class="filtro" data-filtro="artista">
+                Artistas
+            </button>
+
+        </div>
+
+
+        <!-- ORGANIZAÇÃO -->
+        <div class="organizacao-playlist">
+
+            <h2>Suas playlists</h2>
+
+            <select id="ordenarPlaylist">
+                <option value="recentes">Adicionadas recentemente</option>
+                <option value="nome">Ordem alfabética</option>
+            </select>
+        </div>
+
+
+        <!-- Playlists -->
+        <div class="grade-playlists" id="gradePlaylists">
+            
+            <article class="playlist-item" data-tipo="playlist" data-nome="Favoritas">
+    <a href="../Favoritos/playlistFavoritos.html" style="text-decoration: none; color: inherit;">
+                <div class="capa-playlist capa-favoritas">
+                    <img src="~/img/logoMHmaior.png" alt="Favoritas">
+                    <button class="play-playlist" aria-label="Reproduzir Favoritas">
+                        <i class="fa-solid fa-play"></i>
+                    </button>   
+               
+                </div>
+
+                <h3>Favoritas</h3>
+                <p>Playlist • Suas músicas favoritas</p>
+            </a>
+            </article>
+
+            <article class="playlist-item" data-tipo="playlist" data-nome="Rock">
+             <a href="../Favoritos/playlistRock.html" style="text-decoration: none; color: inherit;">
+                <div class="capa-playlist">
+                    <img src="~/img/colagemRock.jpg" alt="Playlist Rock">
+                    <button class="play-playlist" aria-label="Reproduzir Rock">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </a>
+                </div>
+
+                <h3>Rock</h3>
+                <p>Playlist • Suas músicas de rock</p>
+</a>
+            </article>
+
+            <article class="playlist-item" data-tipo="playlist" data-nome="Pop">
+
+                <div class="capa-playlist">
+                    <img src="~/img/PopHits.jpg" alt="Playlist Pop">
+                    <button class="play-playlist" aria-label="Reproduzir Pop">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+
+                <h3>Pop internacional</h3>
+                <p>Playlist • Seus hits favoritos</p>
+
+            </article>
+
+
+            <article class="playlist-item" data-tipo="playlist" data-nome="Indie">
+
+                <div class="capa-playlist">
+                    <img src="~/img/Indie.jpg" alt="Playlist Indie">
+                    <button class="play-playlist" aria-label="Reproduzir Indie">
+                        <i class="fa-solid fa-play"></i>
+                    </button>
+                </div>
+
+                <h3>Indie vibes</h3>
+                <p>Playlist • Um pouco de indie</p>
+
+            </article>
+        </div>
+    </section>
+
+</main>
+
+            <footer class="footer">
+                <div class="footer-cima">
+                    <img class="logo-footer" src="~/img/Logo Quad.png" alt="">
+                    <div class="footer-cima-dir">
+                        <h3>Quem somos</h3>
+                        <p></p>
+                        <a href="">Musichub</a>
+                        <a href="">Fale Conosco</a>
+                        <h3>Fique por dentro</h3>
+                        <div class="icones-footer">
+                            <a href=""><img src="~/img/icones/Face.svg" alt=""></a>
+                            <a href=""><img src="~/img/icones/Instagram.svg" alt=""></a>
+                            <a href=""><img src="~/img/icones/Linkedin.svg" alt=""></a>
+                        </div>
+                    </div>
+                </div>
+                <span class="traco2"></span>
+                <div class="footer-baixo">
+                    <p>©MusicHub</p>
+                    <div class="esq">
+                        <a href="">Acessibilidade</a>
+                        <a href="">Política de Privacidade</a>
+                        <a href="">Política de Privacidade</a>
+                    </div>
+
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="../Global/global.js"></script>
+    <script src="~/js/playlist.js"></script>
+</body>
+
+</html>

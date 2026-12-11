@@ -1,0 +1,608 @@
+@model MusicHubMVC.Models.Genero
+
+@{
+    ViewData["Title"] = "Gênero";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/global.css">
+    <link rel="stylesheet" href="~/css/genero.css">
+    @* <link rel="stylesheet" href="~/js/genero.js"> *@
+}
+
+
+
+<body>
+    <header class="header">
+        <input type="text" placeholder="Buscar" id="input-buscar">
+        <a href="" id="menu">
+            <img id="menu-img" src="~/img/icones/menu.svg" alt="Menu">
+        </a>
+    </header>
+
+    <aside>
+        <div class="topo">
+            <h1>MusicHub</h1>
+        </div>
+
+        <div class="conteudo">
+            <h3 class="item-menu">Menu</h3>
+            <a href="../Home/index.html" class="item-menu">
+                <img src="~/img/icones/exploreIcon.svg" alt="">
+                <span>Explore</span>
+            </a>
+            <a href="../Generos/genero.html" class="item-menu ativo">
+                <img src="~/img/icones/generoIcon.svg" alt="">
+                <span>Gênero</span>
+            </a>
+            <a href="../Álbuns/albuns.html" class="item-menu">
+                <img src="~/img/icones/albunsIcon.svg" alt="">
+                <span>Álbuns</span>
+            </a>
+            <a href="../Artistas/artistas.html" class="item-menu">
+                <img src="~/img/icones/artistasIcon.svg" alt="">
+                <span>Artistas</span>
+            </a>
+            <a href="../Social/social.html" class="item-menu">
+                <img src="~/img/icones/socialIcon.svg" alt="">
+                <span>Social</span>
+            </a>
+
+            <h3 class="item-menu">Biblioteca</h3>
+            <a href="" class="item-menu">
+                <img src="~/img/icones/recentesIcon.svg" alt="">
+                <span>Recentes</span>
+            </a>
+            <a href="../Playrists/playrist.html" class="item-menu">
+                <img src="~/img/icones/baixadosIcon.svg" alt="">
+                <span>Baixados</span>
+            </a>
+            <a href="../Playrists/playrist.html" class="item-menu">
+                <img src="~/img/icones/favoritosIcon.svg" alt="">
+                <span>Favoritos</span>
+            </a>
+
+            <h3 class="item-menu">Playlists</h3>
+            <a href="" class="item-menu">
+                <img src="~/img/icones/favoritosIcon.svg" alt="">
+                <span>Favoritos</span>
+            </a>
+            <a href="" class="item-menu">
+                <img src="~/img/icones/iconePlayrist.png" alt="">
+                <span>Playlist 1</span>
+            </a>
+            <a href="" class="item-menu">
+                <img src="~/img/icones/iconePlayrist.png" alt="">
+                <span>Playlist 2</span>
+            </a>
+        </div>
+    </aside>
+
+    <div class="body2">
+        <div class="coluna">
+            <main>
+       <div class="voltar">
+                <button><img src="~/img/icones/sair.svg" alt="Botão de sair"></button>
+                <nav></nav>
+            </div>
+            
+                <section class="banner">
+    
+            <!-- <section class="artistas">
+                <div class="capa-artista">
+                    <img src="../img/colagemRock.jpg" alt="Capa da página">
+                </div> -->
+
+                    <div class="info-banner">
+                        <h1>Gênero</h1>
+                        <h2>@Model?.Nome_Genero</h2>
+                    </div>
+                </section>
+
+                <article>
+                    <section class="card">
+                        <div class="texto-card">
+                            <h3>Top artistas globais</h3>
+                        </div>
+
+                        <div class="card-fundo">
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/— artic monkeys.jpg" alt="">
+                                        Arctic Monkeys
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/LinkinPark.jpg" alt="">
+                                    Linkin Park
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Queen.jpg" alt="">
+                                    Queen
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Fleetwood Mac.jpg" alt="">
+                                    Fleetwood Mac
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Cabeça de rádio.jpg" alt="">
+                                    Radiohead
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Red Hot Chili Peppers, also sometimes shortened to….jpg" alt="">
+                                   Red Hot Chili Peppers
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/BandaLinger.jpg" alt="">
+                                   The Cranberries
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/GreenDay.jpg" alt="">
+                                    Green Day
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/718253840624524817.jpg" alt="">
+                                    Guns N' Roses
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="texto-card">
+                            <h3>Seus artistas mais ouvidos</h3>
+                        </div>
+
+                        <div class="card-fundo">
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Queen.jpg" alt="">
+                                    Queen
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/MÅNESKIN.jpg" alt="">
+                                    Måneskin
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/DEFTONES.jpg" alt="">
+                                    Deftones
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/LinkinPark.jpg" alt="">
+                                    Linkin Park
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/718253840624524817.jpg" alt="">
+                                    Guns N' Roses
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/El origen de las cruces en Black Sabbath.jpg" alt="">
+                                    Black Sabbath
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/684476843377564681.jpg" alt="">
+                                    Metallica
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/ACDC.jpg" alt="">
+                                    AC/DC
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/nirvana.jpg" alt="">
+                                    Nirvana
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="texto-card">
+                            <h3>Álbuns mais ouvidos</h3>
+                        </div>
+
+                        <div class="card-fundo">
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/AM-ArcticM.jpg" alt="">
+                                    AM (2013) — Arctic Monkeys
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Hybrid Theory- Linkin Park (Album Cover).jpg" alt="">
+                                    Hybrid Theory (2000) — Linkin Park
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Meteora.jpg" alt="">
+                                    Meteora (2003) — Linkin Park
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/nirvana- nevermind album cover.jpg" alt="">
+                                    Nevermind (1991) — Nirvana
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/The Killers - Hot Fuss.jpg" alt="">
+                                    Hot Fuss (2004) — The Killers
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Oasis-(What’s The Story)Morning Glory_.jpg" alt="">
+                                    (What's the Story) Morning Glory? (1995) — Oasis
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Rhcp.jpg" alt="">
+                                    Californication - Red Hot Chilli Peppers
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Metallica - “Black Album” (1991).jpg" alt="">
+                                    Metallica (The Black Album) - Metallica
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/In this album cover I found I liked the way the….jpg" alt="">
+                                    Toxicity - System of a Down
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="texto-card">
+                            <h3>Playlists para você</h3>
+                        </div>
+
+                        <div class="card-fundo">
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Grunge Albuns 90's.jpg" alt="">
+                                    Rock Classics
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/FWN-AM.jpg" alt="">
+                                    Favourite Worst Nightmare
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Alternatives.jpg" alt="">
+                                    90s Rock Anthems
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Back in black.jpg" alt="">
+                                   Back in Black
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Para a Batalha.jpg" alt="">
+                                    Rock Party
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Rock in roll.jpg" alt="">
+                                    Rock This
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Grunge punk.jpg" alt="">
+                                    Classic Punk
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Queen_ A Night At The Opera.jpg" alt="">
+                                    A Night at the Opera
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/emo music, always and forever 💕 just something….jpg" alt="">
+                                    Emo Forever
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="texto-card">
+                            <h3>Mais ouvidas</h3>
+                        </div>
+
+                        <div class="card-fundo">
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/AM-ArcticM.jpg" alt="">
+                                    I Wanna Be Yours - Arctic Monkeys
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/carossel4.png" alt="">
+                                    Every Breath You Take - The Police
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Iris.jpg" alt="">
+                                    Iris - The Goo Goo Dolls
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/The Killers - Hot Fuss.jpg" alt="">
+                                    Mr. Brightside - The Killers
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                     <img src="~/img/Hybrid Theory- Linkin Park (Album Cover).jpg" alt="">
+                                    In the End - Linkin Park
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Bohemian Rhapsody _ Queen Cover.jpg" alt="">
+                                   Bohemian Rhapsody
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/Radiohead - Creep.jpg" alt="">
+                                   Creep
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/AM-ArcticM.jpg" alt="">
+                                   Do I Wanna Know?
+                                </a>
+                            </div>
+
+                            <div class="cantores">
+                                <a href="">
+                                    <img src="~/img/nirvana- nevermind album cover.jpg" alt="">
+                                   Smells Like Teen Spirit
+                                </a>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="card">
+                        <div class="texto-card">
+                            <h3>Gêneros</h3>
+                        </div>
+
+                        <div class="generos-container">  
+                            <!-- <button class="seta-genero anterior" aria-label="Anterior"> &#10094; </button> </div> -->
+ 
+                            <div class="card-fundo">
+                            <div class="genero rock">
+                                <a href="">
+                                    Rock
+                                </a>
+                            </div>
+
+                            <div class="genero pop">
+                                <a href="">
+                                    POP
+                                </a>
+                            </div>
+
+                            <div class="genero funk">
+                                <a href="">
+                                    Funk
+                                </a>
+                            </div>
+
+                            <div class="genero sertanejo">
+                                <a href="">
+                                    Sertanejo
+                                </a>
+                            </div>
+
+                            <div class="genero classico">
+                                <a href="">
+                                    Classico
+                                </a>
+                            </div>
+
+                            <div class="genero mpb">
+                                <a href="">
+                                    MPB
+                                </a>
+                            </div>
+                            <div class="genero rap">
+                                <a href="">
+                                    Rap
+                                </a>
+                            </div>
+                            <div class="genero jazz">
+                                <a href="">
+                                    Jazz
+                                </a>
+                            </div>
+                            <div class="genero indie">
+                                <a href="">
+                                    Indie
+                                </a>
+                            </div>
+
+                            <div class="genero blues">
+                                <a href="">
+                                    Blues
+                                </a>
+                            </div>
+                            <div class="genero metal">
+                                <a href="">
+                                    Metal
+                                </a>
+                            </div>
+                            <div class="genero reb">
+                                <a href="">
+                                    R&B
+                                </a>
+                            </div>
+                            <div class="genero punk">
+                                <a href="">
+                                    Punk
+                                </a>
+                            </div>
+
+                            <div class="genero eletronica">
+                                <a href="">
+                                    Eletronica
+                                </a>
+                            </div>
+                            <div class="genero reggae">
+                                <a href="">
+                                    Reggae
+                                </a>
+                            </div>
+                            <div class="genero kpop">
+                                <a href="">
+                                    K-pop
+                                </a>
+                            </div>
+
+                            <div class="genero lofi">
+                                <a href="">
+                                    Lo-fi
+                                </a>
+                            </div>
+                            <div class="genero gospel">
+                                <a href="">
+                                    Gospel
+                                </a>
+                            </div>
+                            <!-- <button class="seta-genero proxima" aria-label="Próximo"> &#10095; </button> -->
+                        </div>
+                        <div class="indicadores-genero"></div>
+                    </section>
+
+                </article>
+            </main>
+
+            <footer class="footer">
+                <div class="footer-cima">
+                    <img class="logo-footer" src="~/img/Logo Quad.png" alt="">
+                    <div class="footer-cima-dir">
+                        <h3>Quem somos</h3>
+                        <p></p>
+                        <a href="">Musichub</a>
+                        <a href="">Fale Conosco</a>
+                        <h3>Fique por dentro</h3>
+                        <div class="icones-footer">
+                            <a href=""><img src="~/img/icones/Face.svg" alt=""></a>
+                            <a href=""><img src="~/img/icones/Instagram.svg" alt=""></a>
+                            <a href=""><img src="~/img/icones/Linkedin.svg" alt=""></a>
+                        </div>
+                    </div>
+                </div>
+                <span class="traco2"></span>
+                <div class="footer-baixo">
+                    <p>©MusicHub</p>
+                    <div class="esq">
+                        <a href="">Acessibilidade</a>
+                        <a href="">Política de Privacidade</a>
+                        <a href="">Política de Privacidade</a>
+                    </div>
+
+                </div>
+            </footer>
+
+        </div>
+    </div>
+
+    <script src="../Global/global.js"></script>
+    <script src="~/js/genero.js"></script>
+</body>
+
+</html>
