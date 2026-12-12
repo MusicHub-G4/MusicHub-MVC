@@ -28,7 +28,8 @@ namespace MusicHubMVC.Controllers
 
             var generoAtual = id.HasValue
                 ? _context.Genero.FirstOrDefault(g => g.IdGenero == id.Value)
-                : todosGeneros.FirstOrDefault();
+                : todosGeneros.FirstOrDefault(g => string.Equals(g.Nome_Genero, "Rock", StringComparison.OrdinalIgnoreCase))
+                    ?? todosGeneros.FirstOrDefault();
 
                 string Genero = generoAtual?.Nome_Genero ?? "Rock";
 

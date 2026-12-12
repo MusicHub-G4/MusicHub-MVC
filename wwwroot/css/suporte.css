@@ -1,0 +1,127 @@
+.pagina-suporte {
+    display: grid;
+    gap: 20px;
+    max-width: 1100px;
+    margin-inline: auto;
+    padding: 25px clamp(12px, 4vw, 40px) 45px;
+}
+
+.pagina-suporte h1 {
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+.conteudo-suporte {
+    display: grid;
+    gap: 28px;
+    padding: clamp(12px, 4vw, 36px);
+    border: 2px solid var(--destaque);
+    border-radius: 10px;
+    background: #73143225;
+    color: var(--branco);
+}
+
+.secao-contato,
+.faq-lista {
+    display: grid;
+    gap: 12px;
+}
+
+.faq-lista {
+    margin-top: 12px;
+}
+
+.faq-item,
+.form-container,
+.secao-feedback {
+    padding: clamp(10px, 2vw, 20px);
+    border: 1px solid #ffffff26;
+    border-radius: 8px;
+    background: #0003;
+}
+
+.faq-item summary {
+    cursor: pointer;
+}
+
+.faq-item p,
+.txt-simples,
+.aviso-suporte {
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+.aviso-suporte {
+    color: #e0dbe5;
+}
+
+.form-suporte {
+    display: grid;
+    min-width: 0;
+    gap: 12px;
+    margin-top: 12px;
+    border: none;
+}
+
+.pagina-suporte .input-group {
+    display: grid;
+    gap: 6px;
+}
+
+.pagina-suporte .input-group :is(input, select, textarea) {
+    width: 100%;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ffffff55;
+    border-radius: 6px;
+    background: #171321;
+    color: var(--branco);
+    font: inherit;
+}
+
+.pagina-suporte .input-group ::placeholder {
+    color: #d7cfd9;
+}
+
+.pagina-suporte button {
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.pagina-suporte button:disabled {
+    cursor: default;
+    transform: none;
+}
+
+.pagina-suporte button:disabled:hover {
+    background-color: var(--destaque);
+}
+
+.social-links,
+.feedback-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.social-btn {
+    padding: 8px 12px;
+    border: 1px solid #ffffff33;
+    border-radius: 6px;
+    color: var(--branco);
+    font-size: 14px;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+a.social-btn:hover {
+    background: var(--destaque);
+}
+
+.secao-feedback {
+    text-align: center;
+}
+
+.feedback-botoes {
+    justify-content: center;
+}

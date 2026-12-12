@@ -5,128 +5,8 @@
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/global.css">
     <link rel="stylesheet" href="~/css/editar-perfil.css" />
 }
-
-<!-- HEADER -->
-<header class="header">
-    <input type="text" placeholder="Buscar" id="input-buscar">
-
-    <a href="#meuModal" id="menu">
-        <img id="menu-img" src="~/img/icones/menu.svg" alt="Menu">
-    </a>
-</header>
-
-<!-- MODAL DO MENU -->
-<div id="meuModal" class="modal">
-    <a href="#" class="modal-fundo"></a>
-
-    <div class="modal-coisas">
-        <a href="#" class="btn-fechar">
-            <img src="~/img/icones/fecharMenu.svg" alt="Fechar menu">
-        </a>
-
-        <div class="nav-modal">
-            <img src="~/img/LogoMusicHub.png" alt="MusicHub">
-
-            <a asp-controller="Configuracoes" asp-action="Index" class="item-menu">
-                <img src="~/img/icones/engrenagem.svg" alt="">
-                <p>Configurações</p>
-            </a>
-
-            <a asp-controller="Usuario" asp-action="Perfil" class="item-menu">
-                <img src="~/img/icones/user.svg" alt="">
-                <p>Perfil</p>
-            </a>
-
-            <a href="" class="item-menu">
-                <img src="~/img/icones/assinatura.svg" alt="">
-                <p>Assinaturas</p>
-            </a>
-
-            <a asp-controller="Suporte" asp-action="Index" class="item-menu">
-                <img src="~/img/icones/suporte.svg" alt="">
-                <p>Suporte</p>
-            </a>
-
-            <a asp-controller="Auth" asp-action="Logout" class="item-menu">
-                <img src="~/img/icones/sair.svg" alt="">
-                <p>Sair</p>
-            </a>
-        </div>
-    </div>
-</div>
-
-<!-- ASIDE -->
-<aside>
-    <div class="topo">
-        <h1>MusicHub</h1>
-    </div>
-
-    <div class="conteudo">
-        <h3 class="item-menu">Menu</h3>
-
-        <a asp-controller="Home" asp-action="Index" class="item-menu">
-            <img src="~/img/icones/exploreIcon.svg" alt="">
-            <span>Explore</span>
-        </a>
-
-        <a href="#generos" class="item-menu">
-            <img src="~/img/icones/generoIcon.svg" alt="">
-            <span>Gênero</span>
-        </a>
-
-        <a href="#albuns" class="item-menu">
-            <img src="~/img/icones/albunsIcon.svg" alt="">
-            <span>Álbuns</span>
-        </a>
-
-        <a href="#artistas" class="item-menu">
-            <img src="~/img/icones/artistasIcon.svg" alt="">
-            <span>Artistas</span>
-        </a>
-
-        <a asp-controller="Social" asp-action="Index" class="item-menu">
-            <img src="~/img/icones/socialIcon.svg" alt="">
-            <span>Social</span>
-        </a>
-
-        <h3 class="item-menu">Biblioteca</h3>
-
-        <a href="" class="item-menu">
-            <img src="~/img/icones/recentesIcon.svg" alt="">
-            <span>Recentes</span>
-        </a>
-
-        <a asp-controller="Playlist" asp-action="Baixados" class="item-menu">
-            <img src="~/img/icones/baixadosIcon.svg" alt="">
-            <span>Baixados</span>
-        </a>
-
-        <a asp-controller="Playlist" asp-action="Favoritos" class="item-menu">
-            <img src="~/img/icones/favoritosIcon.svg" alt="">
-            <span>Favoritos</span>
-        </a>
-
-        <h3 class="item-menu">Playlists</h3>
-
-        <a href="" class="item-menu">
-            <img src="~/img/icones/favoritosIcon.svg" alt="">
-            <span>Favoritos</span>
-        </a>
-
-        <a href="" class="item-menu">
-            <img src="~/img/icones/iconePlayrist.png" alt="">
-            <span>Playlist 1</span>
-        </a>
-
-        <a href="" class="item-menu">
-            <img src="~/img/icones/iconePlayrist.png" alt="">
-            <span>Playlist 2</span>
-        </a>
-    </div>
-</aside>
 
 <!-- CONTEÚDO PRINCIPAL -->
 <main class="pagina">
@@ -375,8 +255,6 @@
     </section>
 </main>
 
-<div class="body2">
-    <div class="coluna">
         <!-- FOOTER -->
         <footer class="footer">
             <div class="footer-cima">
@@ -412,8 +290,6 @@
                 </div>
             </div>
         </footer>
-    </div>
-</div>
 
 @section Scripts {
     <script src="~/js/editar-perfil.js"></script>

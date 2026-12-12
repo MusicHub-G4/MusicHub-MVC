@@ -110,6 +110,7 @@ namespace MusicHubMVC.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Logout()
         {
             // remove os cookies de autenticação
@@ -117,8 +118,7 @@ namespace MusicHubMVC.Controllers
                 CookieAuthenticationDefaults.AuthenticationScheme
             );
 
-            // redireciona o usuario para a tela de login
-            return RedirectToAction("Home", "Visitantes");
+            return RedirectToAction("Visitantes", "Home");
         }
 
         [HttpGet]

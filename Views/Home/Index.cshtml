@@ -1,115 +1,13 @@
-﻿@{
+﻿@model MusicHubMVC.ViewModel.HomeIndexViewModel
+
+@{
     ViewData["Title"] = "Explore";
 }
 
 @section Styles {
-    <link rel="stylesheet" href="~/css/global.css" />
     <link rel="stylesheet" href="~/css/index.css" />
 }
 
-<header class="header">
-    <input type="text" placeholder="Buscar" id="input-buscar" />
-    <a href="#meuModal" id="menu">
-        <img id="menu-img" src="~/img/icones/menu.svg" alt="Menu" />
-    </a>
-</header>
-
-<div id="meuModal" class="modal">
-    <a href="#" class="modal-fundo"></a>
-
-    <div class="modal-coisas">
-        <a href="#" class="btn-fechar"><img src="~/img/icones/fecharMenu.svg" alt="Fechar" /></a>
-        <div class="nav-modal">
-            <img src="~/img/LogoMusicHub.png" alt="Logo MusicHub" />
-
-            <a href="#" class="item-menu">
-                <img src="~/img/icones/engrenagem.svg" alt="" />
-                <p>Configurações</p>
-            </a>
-
-            <a  asp-controller="Usuario" asp-action="Perfil" class="item-menu">
-                <img src="~/img/icones/user.svg" alt="" />
-                <p>Perfil</p>
-            </a>
-
-            <a href="#" class="item-menu">
-                <img src="~/img/icones/assinatura.svg" alt="" />
-                <p>Assinaturas</p>
-            </a>
-
-            <a href="#" class="item-menu">
-                <img src="~/img/icones/suporte.svg" alt="" />
-                <p>Suporte</p>
-            </a>
-
-            <a asp-controller="Home" asp-action="Visitantes" class="item-menu">
-                <img src="~/img/icones/sair.svg" alt="" />
-                <p>Sair</p>
-            </a>
-        </div>
-    </div>
-</div>
-
-<aside>
-    <div class="topo">
-        <h1>MusicHub</h1>
-    </div>
-
-    <div class="conteudo">
-        <h3 class="item-menu">Menu</h3>
-        <a asp-controller="Home" asp-action="Index" class="item-menu ativo">
-            <img src="~/img/icones/exploreIcon.svg" alt="" />
-            <span>Explore</span>
-        </a>
-        <a href="#generos" class="item-menu">
-            <img src="~/img/icones/generoIcon.svg" alt="" />
-            <span>Gênero</span>
-        </a>
-        <a href="#albuns" class="item-menu">
-            <img src="~/img/icones/albunsIcon.svg" alt="" />
-            <span>Álbuns</span>
-        </a>
-        <a href="#artistas" class="item-menu">
-            <img src="~/img/icones/artistasIcon.svg" alt="" />
-            <span>Artistas</span>
-        </a>
-        <a href="#" class="item-menu">
-            <img src="~/img/icones/socialIcon.svg" alt="" />
-            <span>Social</span>
-        </a>
-
-        <h3 class="item-menu">Biblioteca</h3>
-        <a href="#" class="item-menu">
-            <img src="~/img/icones/recentesIcon.svg" alt="" />
-            <span>Recentes</span>
-        </a>
-        <a href="#" class="item-menu">
-            <img src="~/img/icones/baixadosIcon.svg" alt="" />
-            <span>Baixados</span>
-        </a>
-        <a href="#" class="item-menu">
-            <img src="~/img/icones/favoritosIcon.svg" alt="" />
-            <span>Favoritos</span>
-        </a>
-
-        <h3 class="item-menu">Playlists</h3>
-        <a href="#" class="item-menu">
-            <img src="~/img/icones/favoritosIcon.svg" alt="" />
-            <span>Favoritos</span>
-        </a>
-        <a href="#" class="item-menu">
-            <img src="~/img/icones/iconePlayrist.png" alt="" />
-            <span>Playlist 1</span>
-        </a>
-        <a href="#" class="item-menu">
-            <img src="~/img/icones/iconePlayrist.png" alt="" />
-            <span>Playlist 2</span>
-        </a>
-    </div>
-</aside>
-
-<div class="body2">
-    <div class="coluna">
         <main>
             <section class="banner">
                 <div class="info-banner">
@@ -126,350 +24,42 @@
             </section>
 
             <article>
-                <section class="card" id="artistas">
-                    <div class="texto-card">
-                        <h3>Top artistas</h3>
-                    </div>
+                @foreach (var lista in new[]
+                {
+                    (Id: "artistas", Titulo: "Top artistas", Itens: Model.TopArtistas, ImagemPadrao: "~/img/foto-perfil.jpg"),
+                    (Id: (string?)null, Titulo: "Seus artistas mais ouvidos", Itens: Model.ArtistasMaisOuvidos, ImagemPadrao: "~/img/foto-perfil.jpg"),
+                    (Id: "albuns", Titulo: "Álbuns mais ouvidos atualmente", Itens: Model.Albuns, ImagemPadrao: "~/img/LogoQuadFundo.png"),
+                    (Id: (string?)null, Titulo: "Playlists para você", Itens: Model.Playlists, ImagemPadrao: "~/img/LogoQuadFundo.png"),
+                    (Id: (string?)null, Titulo: "Mais ouvidas", Itens: Model.Musicas, ImagemPadrao: "~/img/LogoQuadFundo.png")
+                })
+                {
+                    <section class="card" id="@lista.Id">
+                        <div class="texto-card">
+                            <h3>@lista.Titulo</h3>
+                        </div>
 
-                    <div class="card-fundo">
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/@@whosgalleta ♡.jpg" alt="Ariana Grande" />
-                                Ariana Grande
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/henriqueEJuliano.png" alt="Henrique e Juliano" />
-                                Henrique e Juliano
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/menosEmais.png" alt="Grupo Menos é Mais" />
-                                Grupo Menos é Mais
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/jorgeEMatheus.png" alt="Jorge & Matheus" />
-                                Jorge &amp; Matheus
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/anitta.png" alt="Anitta" />
-                                Anitta
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Bad Bunny.jpg" alt="Bad Bunny" />
-                                Bad Bunny
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/carrossel6.png" alt="The Weeknd" />
-                                The Weeknd
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/carrossel1.png" alt="Olivia Rodrigo" />
-                                Olivia Rodrigo
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Rita Lee - Rita Lee.jpg" alt="Rita Lee" />
-                                Rita Lee
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/MÅNESKIN.jpg" alt="Måneskin" />
-                                Måneskin
-                            </a>
-                        </div>
-                    </div>
-                </section>
+                        <div class="card-fundo">
+                            @if (lista.Itens.Count == 0)
+                            {
+                                <p>Nenhum item disponível.</p>
+                            }
 
-                <section class="card">
-                    <div class="texto-card">
-                        <h3>Seus artistas mais ouvidos</h3>
-                    </div>
+                            @foreach (var item in lista.Itens)
+                            {
+                                var imagem = string.IsNullOrWhiteSpace(item.ImagemUrl)
+                                    ? lista.ImagemPadrao
+                                    : item.ImagemUrl;
 
-                    <div class="card-fundo">
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/@@whosgalleta ♡.jpg" alt="Ariana Grande" />
-                                Ariana Grande
-                            </a>
+                                <div class="cantores">
+                                    <a href="#">
+                                        <img src="@Url.Content(imagem)" alt="@item.Titulo" />
+                                        @item.Titulo
+                                    </a>
+                                </div>
+                            }
                         </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/RitaLee.jpg" alt="Rita Lee" />
-                                Rita Lee
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/kdot.jpg" alt="Kendrick Lamar" />
-                                Kendrick Lamar
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/anitta.png" alt="Anitta" />
-                                Anitta
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/pesam.jpg" alt="Veigh" />
-                                Veigh
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Rihanna.jpg" alt="Rihanna" />
-                                Rihanna
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Chico-Buarque.jpg" alt="Chico Buarque" />
-                                Chico Buarque
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Queen.jpg" alt="Queen" />
-                                Queen
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Bad Bunny.jpg" alt="Bad Bunny" />
-                                Bad Bunny
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/718253840624524817.jpg" alt="Guns N' Roses" />
-                                Guns N' Roses
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="card" id="albuns">
-                    <div class="texto-card">
-                        <h3>Álbuns mais ouvidos atualmente</h3>
-                    </div>
-
-                    <div class="card-fundo">
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Eu deveria ter tirado mais fotos.jpg" alt="DeBÍ TiRAR MáS FOToS - Bad Bunny" />
-                                DeBÍ TiRAR MáS FOToS - Bad Bunny
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/arirang.jpg" alt="ARIRANG - BTS" />
-                                ARIRANG - BTS
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/SOS Álbum.jpg" alt="SOS - SZA" />
-                                SOS - SZA
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/A arte de amar — Olivia Dean.jpg" alt="The Art of Loving - Olivia Dean" />
-                                The Art of Loving - Olivia Dean
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Um Verão Sem Você - Bad Bunny.jpg" alt="Un Verano Sin Ti - Bad Bunny" />
-                                Un Verano Sin Ti - Bad Bunny
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/thriller.jpg" alt="Thriller - Michael Jackson" />
-                                Thriller - Michael Jackson
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/DINASTÍA_ Peso Pluma & Tito Double P (Portada del álbum).jpg" alt="DINASTÍA - Peso Pluma & Tito Double P" />
-                                DINASTÍA - Peso Pluma &amp; Tito Double P
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/taylor swift _ the life of a showgirl.jpg" alt="The Life of a Showgirl - Taylor Swift" />
-                                The Life of a Showgirl - Taylor Swift
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Sombr album cover_ I barely know her_.jpg" alt="I Barely Know Her - sombr" />
-                                I Barely Know Her - sombr
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/taylor swift _ the life of a showgirl.jpg" alt="The Great Divide - Noah Kahan" />
-                                The Great Divide - Noah Kahan
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="card">
-                    <div class="texto-card">
-                        <h3>Playlists para você</h3>
-                    </div>
-
-                    <div class="card-fundo">
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Grunge Albuns 90's.jpg" alt="Rock Classics" />
-                                Rock Classics
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Back in black.jpg" alt="Back in Black" />
-                                Back in Black
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/CapaGym.jpg" alt="Gym Hits" />
-                                Gym Hits
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Reggaton.jpg" alt="Latinos" />
-                                Latinos
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Para a Batalha.jpg" alt="Rock Party" />
-                                Rock Party
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/MadeINBrazil.jpg" alt="Made In Brazil" />
-                                Made In Brazil
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/PopHits.jpg" alt="Pop Hits" />
-                                Pop Hits
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/PlaylistAntiga.jpg" alt="Old Hits" />
-                                Old Hits
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Grunge punk.jpg" alt="Classic Punk" />
-                                Classic Punk
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Queen_ A Night At The Opera.jpg" alt="A Night at the Opera" />
-                                A Night at the Opera
-                            </a>
-                        </div>
-                    </div>
-                </section>
-
-                <section class="card">
-                    <div class="texto-card">
-                        <h3>Mais ouvidas</h3>
-                    </div>
-
-                    <div class="card-fundo">
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/EOB-Djo.jpg" alt="End of Beginning - Djo" />
-                                End of Beginning - Djo
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Boneca.jpg" alt="Babydoll - Dominic Fike" />
-                                Babydoll - Dominic Fike
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Sombr album cover_ I barely know her_.jpg" alt="back to friends - sombr" />
-                                back to friends - sombr
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Beauty And A Beat.jpg" alt="Beauty And A Beat - Justin Bieber & Nicki Minaj" />
-                                Beauty And A Beat - Justin Bieber &amp; Nicki Minaj
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/arirang.jpg" alt="SWIM - BTS" />
-                                SWIM - BTS
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/A arte de amar — Olivia Dean.jpg" alt="Man I Need - Olivia Dean" />
-                                Man I Need - Olivia Dean
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/taylor swift _ the life of a showgirl.jpg" alt="The Fate of Ophelia - Taylor Swift" />
-                                The Fate of Ophelia - Taylor Swift
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Eu deveria ter tirado mais fotos.jpg" alt="DtMF - Bad Bunny" />
-                                DtMF - Bad Bunny
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/thriller.jpg" alt="Billie Jean - Michael Jackson" />
-                                Billie Jean - Michael Jackson
-                            </a>
-                        </div>
-                        <div class="cantores">
-                            <a href="#">
-                                <img src="~/img/Iris.jpg" alt="Iris - The Goo Goo Dolls" />
-                                Iris - The Goo Goo Dolls
-                            </a>
-                        </div>
-                    </div>
-                </section>
+                    </section>
+                }
 
                 <section class="card" id="generos">
                     <div class="texto-card">
@@ -482,7 +72,7 @@
                         </button>
 
                         <div class="card-fundo carrossel-generos">
-                            <div class="genero rock"><a asp-controller="Generos" asp-action="Rock">Rock</a></div>
+                            <div class="genero rock"><a asp-controller="Genero" asp-action="Index">Rock</a></div>
                             <div class="genero pop"><a href="#">POP</a></div>
                             <div class="genero funk"><a href="#">Funk</a></div>
                             <div class="genero sertanejo"><a href="#">Sertanejo</a></div>
@@ -536,8 +126,6 @@
                 </div>
             </div>
         </footer>
-    </div>
-</div>
 
 @section Scripts {
     <script src="~/js/index.js"></script>

@@ -21,12 +21,7 @@ body {
 ========================================= */
 
 .pagina {
-    width: calc(100% - 240px);
-    margin-left: 240px;
-
-    padding: calc(var(--altura-header, 80px) + 35px) 5% 50px;
-
-    box-sizing: border-box;
+    padding: 35px 5% 50px;
 }
 
 .editar-perfil {

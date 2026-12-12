@@ -30,4 +30,5 @@ public partial class Usuario
     public virtual ICollection<Playlist> Playlist { get; set; } = new List<Playlist>();
 
     public virtual ICollection<Social> Social { get; set; } = new List<Social>();
+    public virtual ICollection<FavoritoArtista> FavoritoArtista { get; set; } = new List<FavoritoArtista>();
 }

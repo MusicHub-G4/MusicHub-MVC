@@ -10,31 +10,8 @@ main {
     color: var(--branco);
 }
 
-/* ======== BOTÃO VOLTAR =============== */
-.voltar {
-    margin-bottom: 10px;
-    margin-top: 20px;
-}
-
-.voltar button {
-    width: 90px;
-    height: 35px;
-
-    border: none;
-    border-radius: 5px;
-
-    background-color: var(--destaque);
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    cursor: pointer;
-}
-
-.voltar button img {
-    width: 18px;
-    height: 18px;
+.voltar-home {
+    margin: 20px 0 10px;
 }
 
 /* ====== CAPA ALBUM ======= */

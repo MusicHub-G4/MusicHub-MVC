@@ -1,0 +1,379 @@
+/* ===== AJUSTE GERAL DE CAIXA E CENTRALIZAÇÃO ===== */
+main,
+main * {
+    box-sizing: border-box;
+}
+
+main {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 25px 40px 50px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* ===== BANNER ===== */
+.banner {
+    width: 100%;
+    padding: 5px 0 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.info-banner {
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.info-banner h1 {
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    color: var(--branco);
+    margin-bottom: 8px;
+    line-height: 1.1;
+}
+
+.info-banner h2 {
+    font-size: clamp(1rem, 1.8vw, 1.25rem);
+    color: var(--branco);
+    opacity: 0.8;
+    font-weight: 400;
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+article {
+    width: 100%;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+.card {
+    width: 100%;
+    background-color: var(--fundoAzul);
+    border-radius: 15px;
+    box-shadow: -7px 4px 7px rgba(0, 0, 0, 0.3);
+    padding: 24px;
+}
+
+.texto-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 8px 16px 8px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    margin-bottom: 18px;
+}
+
+.texto-card h3 {
+    color: var(--branco);
+    margin: 0;
+}
+
+.contador-artistas {
+    color: var(--branco);
+    opacity: 0.75;
+    font-size: 0.9rem;
+}
+
+/* ===== CONTROLES E FILTROS (CENTRALIZADOS) ===== */
+.controles-artistas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 16px 28px;
+}
+
+.filtros-genero {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.chip-filtro {
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: transparent;
+    color: var(--branco);
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.chip-filtro:hover,
+.chip-filtro.ativo {
+    background-color: var(--destaque);
+    border-color: var(--destaque);
+    font-weight: 600;
+}
+
+.acoes-lista {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+#select-ordenar {
+    height: 38px;
+    padding: 0 14px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background-color: rgba(0, 0, 0, 0.25);
+    color: var(--branco);
+    font-size: 0.9rem;
+    cursor: pointer;
+    outline: none;
+}
+
+#select-ordenar option {
+    background-color: #141a2e;
+    color: var(--branco);
+}
+
+.botoes-visualizacao {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.25);
+    border-radius: 8px;
+    padding: 3px;
+    gap: 4px;
+}
+
+.btn-view {
+    height: 100%;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    color: var(--branco);
+    opacity: 0.7;
+    cursor: pointer;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+}
+
+.btn-view.ativo {
+    background-color: var(--destaque);
+    opacity: 1;
+    font-weight: 600;
+}
+
+/* ===== VISUALIZAÇÃO EM TABELA / LISTA ===== */
+.lista-artistas-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.tabela-artistas {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--branco);
+}
+
+.tabela-artistas thead th {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.65;
+    padding: 12px 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabela-artistas tbody tr {
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.tabela-artistas tbody tr:hover {
+    background-color: rgba(255, 255, 255, 0.06);
+}
+
+.tabela-artistas td {
+    padding: 12px 16px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tabela-artistas th:nth-child(2),
+.tabela-artistas td:nth-child(2) {
+    text-align: left;
+}
+
+.col-rank {
+    width: 55px;
+    font-weight: 700;
+    opacity: 0.75;
+}
+
+.artista-celula {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: var(--branco);
+}
+
+.artista-celula img {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.artista-nome {
+    font-weight: 600;
+    font-size: 1rem;
+    display: block;
+}
+
+.artista-subtitulo {
+    font-size: 0.8rem;
+    opacity: 0.65;
+    display: block;
+}
+
+/* ===== VISUALIZAÇÃO EM GRADE (CARDS CENTRALIZADOS) ===== */
+.grade-artistas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(185px, 215px));
+    justify-content: center;
+    gap: 22px;
+    width: 100%;
+}
+
+.card-artista {
+    background-color: rgba(255, 255, 255, 0.05);
+    border-radius: 14px;
+    padding: 20px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
+    position: relative;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.card-artista:hover {
+    transform: translateY(-4px);
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.card-artista a {
+    text-decoration: none;
+    color: var(--branco);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.card-artista img {
+    width: 115px;
+    height: 115px;
+    border-radius: 50%;
+    object-fit: cover;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+.card-artista .btn-favorito {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+/* ===== BADGES DE GÊNERO ===== */
+.badge-genero {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 14px;
+    border-radius: 14px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-rock { background-color: #C6284F; color: #fff; }
+.badge-indie { background-color: #719B7A; color: #162319; }
+.badge-metal { background-color: #667085; color: #fff; }
+.badge-punk { background-color: #D66A32; color: #fff; }
+.badge-padrao { background-color: var(--destaque); color: var(--branco); }
+
+/* ===== BOTÃO FAVORITAR ===== */
+.btn-favorito {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 1.3rem;
+    line-height: 1;
+    transition: transform 0.15s ease, color 0.2s ease;
+    padding: 4px 8px;
+}
+
+.btn-favorito:hover {
+    transform: scale(1.15);
+    color: var(--branco);
+}
+
+.btn-favorito.favoritado {
+    color: #E85D9E;
+}
+
+.estado-vazio {
+    text-align: center;
+    color: var(--branco);
+    opacity: 0.75;
+    padding: 40px 15px;
+}
+
+.btn-limpar {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    background-color: var(--destaque);
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* ===== RESPONSIVIDADE ===== */
+@media (max-width: 768px) {
+    main {
+        padding: 20px 16px 40px 16px;
+    }
+
+    .card {
+        padding: 16px;
+    }
+
+    .col-ocultar-mobile {
+        display: none;
+    }
+}

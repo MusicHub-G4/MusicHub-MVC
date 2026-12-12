@@ -4,6 +4,7 @@ using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Models;
 
 namespace MusicHubMVC.Data;
+
 public partial class AppDbContext : DbContext
 {
     public AppDbContext(DbContextOptions<AppDbContext> options)
@@ -16,6 +17,8 @@ public partial class AppDbContext : DbContext
     public virtual DbSet<Album> Album { get; set; }
 
     public virtual DbSet<Favorito> Favorito { get; set; }
+
+    public virtual DbSet<FavoritoArtista> FavoritoArtista { get; set; }
 
     public virtual DbSet<Genero> Genero { get; set; }
 
@@ -54,6 +57,7 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.NomeArtistico)
                 .HasMaxLength(150)
                 .IsUnicode(false);
+            entity.Property(e => e.OuvintesMensais).HasDefaultValue(0, "DF_Administrador_OuvintesMensais");
 
             entity.HasOne(d => d.IdUsuarioNavigation).WithOne(p => p.Administrador)
                 .HasForeignKey<Administrador>(d => d.IdUsuario)
@@ -104,6 +108,22 @@ public partial class AppDbContext : DbContext
             entity.HasOne(d => d.IdUsuarioNavigation).WithMany(p => p.Favorito)
                 .HasForeignKey(d => d.IdUsuario)
                 .HasConstraintName("FK_Favorito_Usuario");
+        });
+
+        modelBuilder.Entity<FavoritoArtista>(entity =>
+        {
+            entity.HasKey(e => new { e.IdUsuario, e.IdAdministrador });
+
+            entity.Property(e => e.DataFavorito).HasDefaultValueSql("(getdate())", "DF_FavoritoArtista_Data");
+
+            entity.HasOne(d => d.IdAdministradorNavigation).WithMany(p => p.FavoritoArtista)
+                .HasForeignKey(d => d.IdAdministrador)
+                .OnDelete(DeleteBehavior.ClientSetNull)
+                .HasConstraintName("FK_FavoritoArtista_Administrador");
+
+            entity.HasOne(d => d.IdUsuarioNavigation).WithMany(p => p.FavoritoArtista)
+                .HasForeignKey(d => d.IdUsuario)
+                .HasConstraintName("FK_FavoritoArtista_Usuario");
         });
 
         modelBuilder.Entity<Genero>(entity =>

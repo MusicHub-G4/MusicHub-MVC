@@ -21,6 +21,10 @@ public partial class Administrador
 
     public string? Biografia { get; set; }
 
+    public int OuvintesMensais { get; set; }
+
+    public virtual ICollection<FavoritoArtista> FavoritoArtista { get; set; } = new List<FavoritoArtista>();
+
     public virtual ICollection<Album> Album { get; set; } = new List<Album>();
 
     public virtual Usuario IdUsuarioNavigation { get; set; } = null!;

@@ -1,0 +1,201 @@
+@model MusicHubMVC.Models.ViewModels.ArtistasIndexViewModel
+
+@{
+    ViewData["Title"] = "Artistas";
+    var generoAtual = string.IsNullOrWhiteSpace(Model.GeneroAtual) ? "Todos" : Model.GeneroAtual;
+    var tituloListagem = generoAtual.Equals("Todos", StringComparison.OrdinalIgnoreCase)
+        ? "Todos os artistas"
+        : generoAtual;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/artistas.css" asp-append-version="true" />
+
+}
+
+<main>
+    <partial name="_VoltarHome" />
+
+    <section class="banner">
+        <div class="info-banner">
+            <h1>Artistas</h1>
+            <h2>Explore os artistas cadastrados na plataforma</h2>
+        </div>
+    </section>
+
+    <article>
+        <!-- Barra de controles: filtros, ordenação e modo de visualização -->
+        <form asp-controller="Artistas" asp-action="Index" method="get" id="form-filtros-artistas" class="card controles-artistas">
+            <input type="hidden" name="busca" id="input-busca-hidden" value="@Model.BuscaAtual" />
+            <input type="hidden" name="genero" id="input-genero-hidden" value="@generoAtual" />
+
+            <div class="filtros-genero" id="filtros-genero">
+                <button type="button"
+                        class="chip-filtro @(generoAtual.Equals("Todos", StringComparison.OrdinalIgnoreCase) ? "ativo" : "")"
+                        data-genero="Todos">
+                    Todos
+                </button>
+
+                @if (Model.GenerosDisponiveis != null)
+                {
+                    foreach (var genero in Model.GenerosDisponiveis)
+                    {
+                        <button type="button"
+                                class="chip-filtro @(generoAtual.Equals(genero, StringComparison.OrdinalIgnoreCase) ? "ativo" : "")"
+                                data-genero="@genero">
+                            @genero
+                        </button>
+                    }
+                }
+
+                <button type="button"
+                        class="chip-filtro @(generoAtual.Equals("Favoritos", StringComparison.OrdinalIgnoreCase) ? "ativo" : "")"
+                        data-genero="Favoritos">
+                    Favoritos
+                </button>
+            </div>
+
+            <div class="acoes-lista">
+                <select name="ordem" id="select-ordenar" aria-label="Ordenar artistas">
+                    <option value="ouvintes" selected="@(Model.OrdemAtual == "ouvintes")">Mais ouvidos</option>
+                    <option value="az" selected="@(Model.OrdemAtual == "az")">Nome (A - Z)</option>
+                    <option value="za" selected="@(Model.OrdemAtual == "za")">Nome (Z - A)</option>
+                    <option value="albuns" selected="@(Model.OrdemAtual == "albuns")">Mais álbuns</option>
+                </select>
+
+                <div class="botoes-visualizacao">
+                    <button type="button" class="btn-view ativo" data-view="tabela" title="Visualização em lista">
+                        Lista
+                    </button>
+                    <button type="button" class="btn-view" data-view="grade" title="Visualização em grade">
+                        Grade
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <!-- Card principal com a listagem de artistas -->
+        <section class="card">
+            <div class="texto-card">
+                <h3 id="titulo-listagem">@tituloListagem</h3>
+                <span id="contador-artistas" class="contador-artistas">
+                    @Model.Artistas.Count @(Model.Artistas.Count == 1 ? "artista" : "artistas")
+                </span>
+            </div>
+
+            <div id="container-artistas" class="lista-artistas-wrapper">
+                @if (!Model.Artistas.Any())
+                {
+                    <div class="estado-vazio">
+                        <p>Nenhum artista encontrado com esses filtros.</p>
+                        <a asp-action="Index" class="btn-limpar">Limpar filtros</a>
+                    </div>
+                }
+                else
+                {
+                    <!-- MODO LISTA (TABELA) -->
+                    <table id="view-tabela" class="tabela-artistas">
+                        <thead>
+                            <tr>
+                                <th class="col-rank">#</th>
+                                <th>Artista</th>
+                                <th>Gênero</th>
+                                <th class="col-ocultar-mobile">Ouvintes</th>
+                                <th class="col-ocultar-mobile">Álbuns</th>
+                                <th>Favorito</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var rank = 1;
+                            }
+                            @foreach (var artista in Model.Artistas)
+                            {
+                                var foto = string.IsNullOrEmpty(artista.FotoUrl) ? Url.Content("~/img/default-artist.jpg") : artista.FotoUrl;
+                                var estiloLower = (artista.EstiloMusical ?? "").Trim().ToLower();
+                                var badgeClass = estiloLower switch
+                                {
+                                    "rock" => "badge-rock",
+                                    "indie" => "badge-indie",
+                                    "metal" => "badge-metal",
+                                    "punk" => "badge-punk",
+                                    _ => "badge-padrao"
+                                };
+
+                                <tr class="item-artista"
+                                    data-nome="@artista.NomeArtistico.ToLower()"
+                                    data-genero="@estiloLower"
+                                    data-favorito='@(artista.Favorito ? "true" : "false")'>
+                                    <td class="col-rank">@rank</td>
+                                    <td>
+                                        <a asp-controller="Artistas" asp-action="Detalhes" asp-route-id="@artista.IdArtista" class="artista-celula">
+                                            <img src="@foto" alt="@artista.NomeArtistico" />
+                                            <div>
+                                                <span class="artista-nome">@artista.NomeArtistico</span>
+                                                <span class="artista-subtitulo">@artista.OuvintesFormatados • @artista.TotalAlbuns álbum(ns)</span>
+                                            </div>
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <span class="badge-genero @badgeClass">@artista.EstiloMusical</span>
+                                    </td>
+                                    <td class="col-ocultar-mobile">@artista.OuvintesFormatados</td>
+                                    <td class="col-ocultar-mobile">@artista.TotalAlbuns</td>
+                                    <td>
+                                        <button type="button"
+                                                class="btn-favorito @(artista.Favorito ? "favoritado" : "")"
+                                                data-id="@artista.IdArtista"
+                                                title="Favoritar artista">
+                                            @(artista.Favorito ? "♥" : "♡")
+                                        </button>
+                                    </td>
+                                </tr>
+                                rank++;
+                            }
+                        </tbody>
+                    </table>
+
+                    <!-- MODO GRADE (CARDS) -->
+                    <div id="view-grade" class="grade-artistas" hidden>
+                        @foreach (var artista in Model.Artistas)
+                        {
+                            var foto = string.IsNullOrEmpty(artista.FotoUrl) ? Url.Content("~/img/default-artist.jpg") : artista.FotoUrl;
+                            var estiloLower = (artista.EstiloMusical ?? "").Trim().ToLower();
+                            var badgeClass = estiloLower switch
+                            {
+                                "rock" => "badge-rock",
+                                "indie" => "badge-indie",
+                                "metal" => "badge-metal",
+                                "punk" => "badge-punk",
+                                _ => "badge-padrao"
+                            };
+
+                            <div class="card-artista item-artista"
+                                 data-nome="@artista.NomeArtistico.ToLower()"
+                                 data-genero="@estiloLower"
+                                 data-favorito="@(artista.Favorito ? "true" : "false")">
+                                <button type="button"
+                                        class="btn-favorito @(artista.Favorito ? "favoritado" : "")"
+                                        data-id="@artista.IdArtista"
+                                        title="Favoritar artista">
+                                    @(artista.Favorito ? "♥" : "♡")
+                                </button>
+
+                                <a asp-controller="Artistas" asp-action="Detalhes" asp-route-id="@artista.IdArtista">
+                                    <img src="@foto" alt="@artista.NomeArtistico" />
+                                    <span class="artista-nome">@artista.NomeArtistico</span>
+                                    <span class="badge-genero @badgeClass">@artista.EstiloMusical</span>
+                                    <span class="artista-subtitulo">@artista.OuvintesFormatados • @artista.TotalAlbuns álbum(ns)</span>
+                                </a>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </section>
+    </article>
+</main>
+
+@section Scripts {
+    <script src="~/js/artistas.js" asp-append-version="true"></script>
+}

@@ -1,33 +1,15 @@
-const inputFoto = document.getElementById("foto");
-const campoFoto = document.getElementById("campo-foto");
+document.querySelectorAll('input[type="file"][data-previa-imagem]').forEach((input) => {
+    const previa = document.getElementById(input.dataset.previaImagem);
+    let urlImagem;
 
-let urlImagem;
-
-// Executa quando uma imagem é selecionada.
-inputFoto.addEventListener("change", function () {
-
-    // Obtém o arquivo selecionado.
-    const arquivo = inputFoto.files[0];
-
-    if (arquivo) {
-
-        // Libera a URL temporária da imagem anterior.
+    input.addEventListener("change", () => {
         if (urlImagem) {
             URL.revokeObjectURL(urlImagem);
         }
 
-        // Cria uma URL temporária para a imagem.
-        urlImagem = URL.createObjectURL(arquivo);
-
-        // Remove os elementos internos do campo de foto.
-        campoFoto.innerHTML = "";
-
-        // Apresenta a imagem selecionada.
-        campoFoto.style.backgroundImage = `url("${urlImagem}")`;
-
-    }
-
+        const arquivo = input.files[0];
+        urlImagem = arquivo ? URL.createObjectURL(arquivo) : null;
+        previa.style.backgroundImage = urlImagem ? `url("${urlImagem}")` : "";
+        previa.classList.toggle("previa-imagem", Boolean(urlImagem));
+    });
 });
-
-console.log(urlImagem);
-console.log("teste foto");
