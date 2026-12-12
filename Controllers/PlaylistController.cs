@@ -1,108 +1,130 @@
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MusicHubMVC.Data;
 using MusicHubMVC.Models;
+using MusicHubMVC.ViewModel;
 
-namespace MusicHubMVC.Controllers
+namespace MusicHubMVC.Controllers;
+
+public class PlaylistController : Controller
 {
-    public class PlaylistController : Controller
+    private const string EmailCuradoria = "curadoria@musichub.example";
+    private static readonly string[] NomesPlaylistsFixas = ["Rock Classics", "Pop Hits", "Old Hits"];
+    private readonly AppDbContext _context;
+
+    public PlaylistController(AppDbContext context)
     {
-        private readonly AppDbContext _context;
+        _context = context;
+    }
 
-        public PlaylistController(AppDbContext context)
+    public async Task<IActionResult> Index(
+        int? id,
+        string filtro = "playlist",
+        string ordem = "recentes",
+        CancellationToken cancellationToken = default)
+    {
+        filtro = filtro is "todas" or "album" or "artista" ? filtro : "playlist";
+        ordem = ordem == "nome" ? ordem : "recentes";
+
+        var playlists = await _context.Playlist.AsNoTracking()
+            .Where(p => p.IdUsuarioNavigation.Email == EmailCuradoria &&
+                p.IdUsuarioNavigation.Excluido != true &&
+                p.NomePlaylist != null && NomesPlaylistsFixas.Contains(p.NomePlaylist))
+            .OrderBy(p => p.IdPlaylist)
+            .ToListAsync(cancellationToken);
+
+        var playlistsFixas = NomesPlaylistsFixas
+            .Select(nome => playlists.FirstOrDefault(p => string.Equals(p.NomePlaylist, nome, StringComparison.OrdinalIgnoreCase)))
+            .OfType<Playlist>()
+            .ToList();
+
+        var albuns = await _context.Album.AsNoTracking()
+            .Include(a => a.IdAdministradorNavigation)
+            .Where(a => a.Titulo != null && a.Titulo != "" &&
+                a.IdAdministradorNavigation.IdUsuarioNavigation.Excluido != true)
+            .OrderByDescending(a => !string.IsNullOrEmpty(a.FotoCapa) && a.AnoLancamento.HasValue)
+            .ThenByDescending(a => a.AnoLancamento)
+            .ThenBy(a => a.IdAlbum)
+            .Take(4)
+            .ToListAsync(cancellationToken);
+
+        var artistas = await _context.Administrador.AsNoTracking()
+            .Include(a => a.IdUsuarioNavigation)
+            .Where(a => a.IdUsuarioNavigation.Excluido != true)
+            .OrderByDescending(a => a.OuvintesMensais)
+            .ThenBy(a => a.IdUsuario)
+            .Take(4)
+            .ToListAsync(cancellationToken);
+
+        Playlist? playlistAtual = null;
+        IReadOnlyList<Musica> musicas = [];
+
+        if (id.HasValue)
         {
-            _context = context;
+            var idUsuario = ObterIdUsuarioLogado();
+            playlistAtual = playlistsFixas.FirstOrDefault(p => p.IdPlaylist == id.Value);
+            if (playlistAtual == null && idUsuario.HasValue)
+            {
+                playlistAtual = await _context.Playlist.AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.IdPlaylist == id.Value && p.IdUsuario == idUsuario.Value, cancellationToken);
+            }
 
+            if (playlistAtual == null)
+            {
+                return NotFound();
+            }
+
+            musicas = await _context.Musica.AsNoTracking()
+                .Include(m => m.IdAdministradorNavigation)
+                .Where(m => m.IdPlaylist.Any(p => p.IdPlaylist == id.Value))
+                .OrderBy(m => m.IdMusica)
+                .ToListAsync(cancellationToken);
         }
 
-        public async Task<IActionResult> Index(int? id, string ordem = "recentes")
+        if (ordem == "nome")
         {
-
-            var queryPlaylists = _context.Playlist.AsQueryable();
-
-            if (ordem == "nome")
-            {
-                queryPlaylists = queryPlaylists.OrderBy(p => p.NomePlaylist);
-            }
-            else
-            {
-                queryPlaylists = queryPlaylists.OrderByDescending(p => p.IdPlaylist);
-            }
-
-            var todasAsPlaylists = await queryPlaylists.ToListAsync();
-
-            ViewBag.TodasAsPlaylists = todasAsPlaylists;
-            ViewBag.OrdemAtual = ordem;
-
-            var playlistAtual = id.HasValue
-                ? todasAsPlaylists.FirstOrDefault(p => p.IdPlaylist == id.Value)
-                : todasAsPlaylists.FirstOrDefault();
-
-            var musicasDaPlaylist = new List<Musica>();
-
-            if (playlistAtual != null)
-            {
-                var connection = _context.Database.GetDbConnection();
-                bool fecharConexao = connection.State == ConnectionState.Closed;
-
-                try
-                {
-                    if (fecharConexao)
-                        await connection.OpenAsync();
-
-                    using var command = connection.CreateCommand();
-                    command.CommandText = "SELECT IdMusica FROM PlaylistMusica WHERE IdPlaylist = @IdPlaylist";
-
-                    var parametro = command.CreateParameter();
-                    parametro.ParameterName = "@IdPlaylist";
-                    parametro.Value = playlistAtual.IdPlaylist;
-                    command.Parameters.Add(parametro);
-
-                    using var reader = await command.ExecuteReaderAsync();
-                    var idsMusicas = new List<int>();
-
-                    while (await reader.ReadAsync())
-                    {
-                        idsMusicas.Add(reader.GetInt32(0));
-                    }
-
-                    musicasDaPlaylist = _context.Musica
-                        .Where(m => idsMusicas.Contains(m.IdMusica))
-                        .ToList();
-                }
-                finally
-                {
-                    if (fecharConexao)
-                        await connection.CloseAsync();
-                }
-            }
-
-            ViewBag.MusicasPlaylist = musicasDaPlaylist;
-
-            return View("playlist", playlistAtual);
+            playlistsFixas = playlistsFixas.OrderBy(p => p.NomePlaylist).ToList();
+            albuns = albuns.OrderBy(a => a.Titulo).ToList();
+            artistas = artistas.OrderBy(a => a.NomeArtistico).ToList();
         }
 
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Criar(string nome)
+        return View("Playlist", new PlaylistBibliotecaViewModel(
+            filtro, ordem, playlistsFixas, albuns, artistas, playlistAtual, musicas));
+    }
+
+    [Authorize]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Criar(string? nome, CancellationToken cancellationToken)
+    {
+        var idUsuario = ObterIdUsuarioLogado();
+        if (!idUsuario.HasValue)
         {
-            if (!string.IsNullOrWhiteSpace(nome))
-            {
-                var novaPlaylist = new Playlist
-                {
-                    NomePlaylist = nome
-                };
-
-                _context.Playlist.Add(novaPlaylist);
-                await _context.SaveChangesAsync();
-            }
-
-            return RedirectToAction(nameof(Index));
+            return Challenge();
         }
+
+        nome = nome?.Trim();
+        if (string.IsNullOrEmpty(nome) || nome.Length > 150)
+        {
+            return BadRequest();
+        }
+
+        var novaPlaylist = new Playlist
+        {
+            IdUsuario = idUsuario.Value,
+            NomePlaylist = nome
+        };
+
+        _context.Playlist.Add(novaPlaylist);
+        await _context.SaveChangesAsync(cancellationToken);
+        return RedirectToAction(nameof(Index), new { id = novaPlaylist.IdPlaylist });
+    }
+
+    private int? ObterIdUsuarioLogado()
+    {
+        var id = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        return int.TryParse(id, out int idUsuario) ? idUsuario : null;
     }
 }

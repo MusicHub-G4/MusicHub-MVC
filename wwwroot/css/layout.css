@@ -1,0 +1,257 @@
+:root {
+    --largura-aside: 240px;
+    --altura-header: 80px;
+}
+
+.header {
+    position: fixed;
+    inset: 0 0 auto var(--largura-aside);
+    z-index: 99;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 30px;
+    height: var(--altura-header);
+    padding: 0 50px;
+    background-color: var(--fundoAzul);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+#input-buscar {
+    width: 240px;
+    max-width: 100%;
+    height: 40px;
+    border: none;
+    border-radius: 30px;
+    padding: 10px 45px 10px 20px;
+    background: #4e5060 url("../img/icones/lupa.svg") no-repeat right 15px center / 18px;
+    color: var(--branco);
+    font-size: 14px;
+    transition: 0.3s ease;
+}
+
+#input-buscar::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+
+#input-buscar:focus {
+    outline: none;
+    box-shadow: 0 0 10px rgba(217, 11, 79, 0.5);
+}
+
+#menu-img {
+    width: 30px;
+}
+
+.menu-lateral {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 100;
+    width: var(--largura-aside);
+    overflow-y: auto;
+    background-color: var(--fundoAzul);
+    box-shadow: 4px 0 10px rgba(0, 0, 0, 0.3);
+    border-radius: 0 20px 20px 0;
+}
+
+.topo-menu {
+    padding: 25px 20px 15px 25px;
+}
+
+.topo-menu h1 {
+    font-size: 20px;
+    color: var(--branco);
+}
+
+.navegacao-lateral {
+    display: flex;
+    flex-direction: column;
+    padding: 0 10px;
+}
+
+.menu-lateral h3.item-menu {
+    margin: 20px 0 10px 15px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.menu-lateral a.item-menu,
+.nav-modal .item-menu {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    color: var(--branco);
+    font-size: 14px;
+    text-decoration: none;
+    transition: background-color 0.4s ease-out, padding 0.4s ease-out;
+}
+
+.menu-lateral a.item-menu:hover,
+.menu-lateral a.item-menu.ativo,
+.nav-modal .item-menu:hover {
+    background-color: rgba(217, 11, 79, 0.52);
+    padding-left: 30px;
+}
+
+.menu-lateral img {
+    width: 18px;
+    height: 18px;
+}
+
+.layout-conteudo {
+    display: flow-root;
+    margin-left: var(--largura-aside);
+    padding-top: var(--altura-header);
+    min-height: 100vh;
+    min-width: 0;
+    overflow-x: clip;
+}
+
+.layout-conteudo [id] {
+    scroll-margin-top: var(--altura-header);
+}
+
+.voltar-home {
+    display: inline-flex;
+    align-self: flex-start;
+    align-items: center;
+    justify-content: center;
+    width: 90px;
+    height: 35px;
+    border-radius: 5px;
+    background-color: var(--destaque);
+}
+
+.voltar-home:hover {
+    opacity: 0.85;
+}
+
+.voltar-home img {
+    width: 18px;
+    height: 18px;
+}
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: none;
+    justify-content: flex-end;
+    align-items: flex-start;
+}
+
+.modal:target {
+    display: flex;
+}
+
+.modal-fundo {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    cursor: default;
+}
+
+.modal-coisas {
+    position: relative;
+    min-width: 250px;
+    max-height: calc(100dvh - var(--altura-header));
+    margin: var(--altura-header) 20px 0 0;
+    padding: 24px;
+    overflow-y: auto;
+    border-radius: 30px 0 0 30px;
+    background-color: var(--fundoAzul);
+}
+
+.btn-fechar {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+}
+
+.nav-modal {
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    max-width: 170px;
+}
+
+.nav-modal > img {
+    max-width: 100%;
+}
+
+.nav-modal button.item-menu {
+    width: 100%;
+    background: transparent;
+    font-weight: inherit;
+    transform: none;
+}
+
+.nav-modal button.item-menu:hover {
+    background-color: rgba(217, 11, 79, 0.52);
+}
+
+.header-visitantes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 100px;
+    background-color: var(--fundoAzul);
+}
+
+.header-visitantes > img {
+    max-width: 100%;
+}
+
+.itens-visitantes,
+.item-visitantes {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.itens-visitantes {
+    gap: 50px;
+}
+
+.item-visitantes {
+    gap: 10px;
+    color: var(--branco);
+    text-decoration: none;
+}
+
+@media (max-width: 992px) {
+    :root {
+        --largura-aside: 160px;
+    }
+
+    .menu-lateral a.item-menu {
+        justify-content: center;
+        padding: 15px 0;
+    }
+
+    .header {
+        padding: 0 20px;
+    }
+}
+
+@media (max-width: 720px) {
+    .header-visitantes {
+        flex-direction: column;
+        gap: 10px;
+        padding-inline: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    #input-buscar {
+        width: 160px;
+        min-width: 0;
+    }
+
+    .header {
+        gap: 12px;
+    }
+}

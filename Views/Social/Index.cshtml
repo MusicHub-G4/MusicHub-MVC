@@ -1,0 +1,82 @@
+@{
+    ViewData["Title"] = "Social";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/social.css" asp-append-version="true" />
+}
+
+<main class="pagina-social">
+    <partial name="_VoltarHome" />
+
+    <section class="banner-social">
+        <img src="~/img/banner.webp" alt="" />
+        <div class="banner-conteudo">
+            <h1>Social</h1>
+            <h2>Encontre sua próxima playlist favorita</h2>
+            <p>Descubra playlists compartilhadas por pessoas com gostos parecidos com o seu.</p>
+            <button type="button" disabled>
+                Ver matches
+                <img src="~/img/icones/brilhosIcon.svg" alt="" />
+            </button>
+        </div>
+    </section>
+
+    <p class="aviso-social">Prévia da página Social. Salas de escuta e matches ainda estão indisponíveis.</p>
+
+    <section class="salas-social" aria-label="Salas de escuta">
+        <article class="sala-social">
+            <img class="fundo-sala" src="~/img/criar-img.png" alt="" />
+            <div class="topo-sala">
+                <img src="~/img/criar-mic.png" alt="" />
+                <div>
+                    <h2>Crie sua sala de escuta</h2>
+                    <p>Convide amigos para ouvir playlists em tempo real e conversar.</p>
+                </div>
+            </div>
+            <fieldset disabled aria-label="Criar sala">
+                <input type="text" aria-label="Nome da sala" placeholder="Nome da sala" />
+                <button type="button">Criar sala</button>
+            </fieldset>
+        </article>
+
+        <article class="sala-social">
+            <img class="fundo-sala" src="~/img/entrar-img.png" alt="" />
+            <div class="topo-sala">
+                <img src="~/img/entrar-link.png" alt="" />
+                <div>
+                    <h2>Tem um convite?</h2>
+                    <p>Digite o código da sala para entrar.</p>
+                </div>
+            </div>
+            <fieldset disabled aria-label="Entrar em uma sala">
+                <input type="text" aria-label="Código da sala" placeholder="Digite o código" />
+                <button type="button">Entrar</button>
+            </fieldset>
+        </article>
+    </section>
+
+    <section class="compartilhadas-social">
+        <h2>Playlists compartilhadas</h2>
+        <div class="grade-social">
+            @for (var numero = 1; numero <= 5; numero++)
+            {
+                <article class="card-social">
+                    <div class="capa-social">
+                        <img src="~/img/bannerzinho.png" alt="" />
+                        <img class="icone-favorito-social" src="~/img/icones/favoritosIcon.svg" alt="" />
+                        <h3>Playlist @numero</h3>
+                    </div>
+                    <div class="descricao-social">
+                        <p class="participantes-social">
+                            <img src="~/img/icones/user.svg" alt="" />
+                            0 pessoas
+                        </p>
+                        <p>Descrição da playlist</p>
+                        <p>Gênero 1 · Gênero 2</p>
+                    </div>
+                </article>
+            }
+        </div>
+    </section>
+</main>

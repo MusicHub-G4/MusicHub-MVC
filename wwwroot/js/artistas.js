@@ -75,8 +75,4 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // 5. Botão voltar
-    document.getElementById('btn-voltar')?.addEventListener('click', () => {
-        window.history.back();
-    });
 });

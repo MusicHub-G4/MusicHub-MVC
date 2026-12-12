@@ -1,4 +1,21 @@
-﻿<!DOCTYPE html>
+﻿@{
+    var controller = ViewContext.ActionDescriptor.RouteValues["controller"];
+    var action = ViewContext.ActionDescriptor.RouteValues["action"];
+    var explore = controller == "Home" && action == "Index";
+    var visitantes = controller == "Home" && action == "Visitantes";
+    var autenticado = User.Identity?.IsAuthenticated == true;
+    var albuns = controller == "Playlist" && Context.Request.Query["filtro"] == "album";
+    var menuLateral = (controller, action) is
+        ("Home", "Index") or
+        ("Usuario", "Perfil" or "EditarPerfil") or
+        ("Genero", "Index" or "Teste") or
+        ("Artistas", "Index") or
+        ("Social", "Index") or
+        ("Suporte", "Index") or
+        ("Playlist", "Index") or
+        ("Favorito", "Favorito" or "Index");
+}
+<!DOCTYPE html>
 <html lang="pt-br">
 <head>
     <meta charset="utf-8" />
@@ -6,6 +23,11 @@
     <title>MusicHub - @ViewData["Title"]</title>
 
     <link rel="stylesheet" href="~/css/site.css" />
+    <link rel="stylesheet" href="~/css/global.css" asp-append-version="true" />
+    @if (menuLateral || visitantes)
+    {
+        <link rel="stylesheet" href="~/css/layout.css" asp-append-version="true" />
+    }
     <link rel="shortcut icon" href="~/img/LogoQuadFundo.png" type="image/png" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
 
@@ -13,7 +35,140 @@
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body class="@ViewData["BodyClass"]">
-    @RenderBody()
+    @if (menuLateral)
+    {
+        <header class="header">
+            <input type="text" placeholder="Buscar" id="input-buscar" aria-label="Buscar" />
+            <a href="#meuModal" id="menu">
+                <img id="menu-img" src="~/img/icones/menu.svg" alt="Abrir menu da conta" />
+            </a>
+        </header>
+
+        <div id="meuModal" class="modal">
+            <a href="#" class="modal-fundo" tabindex="-1" aria-hidden="true"></a>
+            <div class="modal-coisas">
+                <a href="#" class="btn-fechar">
+                    <img src="~/img/icones/fecharMenu.svg" alt="Fechar menu" />
+                </a>
+                <nav class="nav-modal" aria-label="Menu da conta">
+                    <img src="~/img/logoMusicHub.png" alt="MusicHub" />
+                    <a href="#" class="item-menu">
+                        <img src="~/img/icones/engrenagem.svg" alt="" />
+                        <span>Configurações</span>
+                    </a>
+                    <a asp-controller="@(autenticado ? "Usuario" : "Login")"
+                       asp-action="@(autenticado ? "Perfil" : "Index")" class="item-menu">
+                        <img src="~/img/icones/user.svg" alt="" />
+                        <span>Perfil</span>
+                    </a>
+                    <a href="#" class="item-menu">
+                        <img src="~/img/icones/assinatura.svg" alt="" />
+                        <span>Assinaturas</span>
+                    </a>
+                    <a asp-controller="Suporte" asp-action="Index" class="item-menu">
+                        <img src="~/img/icones/suporte.svg" alt="" />
+                        <span>Suporte</span>
+                    </a>
+                    @if (autenticado)
+                    {
+                        <form asp-controller="Login" asp-action="Logout" method="post">
+                            <button type="submit" class="item-menu">
+                                <img src="~/img/icones/sair.svg" alt="" />
+                                <span>Sair</span>
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <a asp-controller="Home" asp-action="Visitantes" class="item-menu">
+                            <img src="~/img/icones/sair.svg" alt="" />
+                            <span>Sair</span>
+                        </a>
+                    }
+                </nav>
+            </div>
+        </div>
+
+        <aside class="menu-lateral">
+            <div class="topo-menu">
+                <h1>MusicHub</h1>
+            </div>
+            <nav class="navegacao-lateral" aria-label="Navegação principal">
+                <h3 class="item-menu">Menu</h3>
+                <a asp-controller="Home" asp-action="Index" class="item-menu @(explore ? "ativo" : null)"
+                   aria-current="@(explore ? "page" : null)">
+                    <img src="~/img/icones/exploreIcon.svg" alt="" />
+                    <span>Explore</span>
+                </a>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="generos" class="item-menu">
+                    <img src="~/img/icones/generoIcon.svg" alt="" />
+                    <span>Gênero</span>
+                </a>
+                <a asp-controller="Playlist" asp-action="Index" asp-route-filtro="album"
+                   class="item-menu @(albuns ? "ativo" : null)" aria-current="@(albuns ? "page" : null)">
+                    <img src="~/img/icones/albunsIcon.svg" alt="" />
+                    <span>Álbuns</span>
+                </a>
+                <a asp-controller="Artistas" asp-action="Index" class="item-menu @(controller == "Artistas" ? "ativo" : null)"
+                   aria-current="@(controller == "Artistas" ? "page" : null)">
+                    <img src="~/img/icones/artistasIcon.svg" alt="" />
+                    <span>Artistas</span>
+                </a>
+                <a asp-controller="Social" asp-action="Index" class="item-menu @(controller == "Social" ? "ativo" : null)"
+                   aria-current="@(controller == "Social" ? "page" : null)">
+                    <img src="~/img/icones/socialIcon.svg" alt="" />
+                    <span>Social</span>
+                </a>
+
+                <h3 class="item-menu">Biblioteca</h3>
+                <a asp-controller="Home" asp-action="Index" class="item-menu">
+                    <img src="~/img/icones/recentesIcon.svg" alt="" />
+                    <span>Recentes</span>
+                </a>
+                <a asp-controller="Home" asp-action="Index" class="item-menu">
+                    <img src="~/img/icones/baixadosIcon.svg" alt="" />
+                    <span>Baixados</span>
+                </a>
+                <a asp-controller="Favorito" asp-action="Favorito" class="item-menu @(controller == "Favorito" ? "ativo" : null)"
+                   aria-current="@(controller == "Favorito" ? "page" : null)">
+                    <img src="~/img/icones/favoritosIcon.svg" alt="" />
+                    <span>Favoritos</span>
+                </a>
+
+                <h3 class="item-menu">Playlists</h3>
+                <a asp-controller="Playlist" asp-action="Index" class="item-menu @(controller == "Playlist" && !albuns ? "ativo" : null)"
+                   aria-current="@(controller == "Playlist" && !albuns ? "page" : null)">
+                    <img src="~/img/icones/iconePlayrist.png" alt="" />
+                    <span>Playlists</span>
+                </a>
+            </nav>
+        </aside>
+
+        <div class="layout-conteudo">
+            @RenderBody()
+        </div>
+    }
+    else
+    {
+        @if (visitantes)
+        {
+            <header class="header-visitantes">
+                <img src="~/img/logoHorizontalExtensa.png" alt="MusicHub" />
+                <nav class="itens-visitantes" aria-label="Navegação de visitantes">
+                    <a href="#planos" class="item-visitantes">
+                        <img src="~/img/icones/planos.svg" alt="" />
+                        <span>Planos</span>
+                    </a>
+                    <a asp-controller="Login" asp-action="Index" class="item-visitantes">
+                        <img src="~/img/icones/user.svg" alt="" />
+                        <span>Entrar</span>
+                    </a>
+                </nav>
+            </header>
+        }
+
+        @RenderBody()
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)

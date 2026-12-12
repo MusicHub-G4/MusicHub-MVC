@@ -19,35 +19,6 @@ main {
     display: none !important;
 }
 
-/* ===== BOTÃO VOLTAR ===== */
-.voltar {
-    width: 100%;
-    display: flex;
-    justify-content: flex-start;
-}
-
-.voltar button {
-    width: 90px;
-    height: 35px;
-    border: none;
-    border-radius: 5px;
-    background-color: var(--destaque);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: opacity 0.2s ease;
-}
-
-.voltar button:hover {
-    opacity: 0.85;
-}
-
-.voltar button img {
-    width: 18px;
-    height: 18px;
-}
-
 /* ===== BANNER ===== */
 .banner {
     width: 100%;

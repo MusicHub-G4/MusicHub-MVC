@@ -1,0 +1,199 @@
+.pagina-social {
+    display: grid;
+    gap: 22px;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding: 25px clamp(12px, 4vw, 45px) 45px;
+}
+
+.banner-social,
+.sala-social {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.banner-social > img,
+.fundo-sala {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.banner-social::before,
+.sala-social::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba(14, 16, 28, 0.85), rgba(14, 16, 28, 0.22));
+    content: "";
+}
+
+.banner-conteudo {
+    display: grid;
+    justify-items: start;
+    align-content: center;
+    gap: 10px;
+    min-height: 300px;
+    padding: clamp(16px, 6vw, 62px);
+}
+
+.banner-conteudo h1 {
+    font-size: clamp(25px, 4vw, 42px);
+}
+
+.banner-conteudo p {
+    max-width: 44ch;
+}
+
+.pagina-social button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+.pagina-social :disabled {
+    cursor: default;
+    transform: none;
+}
+
+.pagina-social button:disabled:hover {
+    background-color: var(--destaque);
+}
+
+.aviso-social {
+    color: #e0dbe5;
+    font-size: 14px;
+}
+
+.salas-social {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.sala-social {
+    display: grid;
+    gap: 16px;
+    align-content: space-between;
+    padding: 18px;
+}
+
+.topo-sala {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.topo-sala > img {
+    width: 50px;
+}
+
+.topo-sala h2 {
+    margin-bottom: 5px;
+    font-size: 18px;
+}
+
+.topo-sala p {
+    font-size: 14px;
+}
+
+.sala-social fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 8px;
+    border: none;
+}
+
+.sala-social input {
+    flex: 1 1 130px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ffffff55;
+    border-radius: 8px;
+    background: #15162688;
+    color: var(--branco);
+}
+
+.sala-social input::placeholder {
+    color: #eee;
+}
+
+.compartilhadas-social h2 {
+    margin-bottom: 14px;
+}
+
+.grade-social {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
+    gap: 14px;
+}
+
+.card-social {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #ffffff22;
+    border-radius: 10px;
+    background: #25283f;
+}
+
+.capa-social {
+    position: relative;
+}
+
+.capa-social > img:first-child {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1.7;
+    object-fit: cover;
+}
+
+.capa-social h3 {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 8px 10px;
+    background: #101321b3;
+    font-size: 16px;
+}
+
+.icone-favorito-social {
+    position: absolute;
+    top: 10px;
+    right: 8px;
+    width: 23px;
+}
+
+.descricao-social {
+    display: grid;
+    gap: 7px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.participantes-social {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.participantes-social img {
+    width: 18px;
+}
+
+@media (max-width: 740px) {
+    .salas-social {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .topo-sala > img {
+        width: 34px;
+    }
+}

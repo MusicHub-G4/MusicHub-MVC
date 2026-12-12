@@ -37,7 +37,7 @@ IF @IdAriana IS NOT NULL
 BEGIN
     UPDATE dbo.Usuario
     SET FotoURL = '../img/Ariana Grande.jpg'
-    WHERE IdUsuario = @IdAriana;
+    WHERE IdUsuario = @IdAriana AND NULLIF(FotoURL, '') IS NULL;
 
     UPDATE dbo.Administrador
     SET OuvintesMensais = 85400000

@@ -1,301 +1,192 @@
-main {
-    margin-left: 40px;
-    /* padding-top: 60px; */
-
-    padding-left: 30px;
-    padding-right: 30px;
-
-    /* width: calc(100% - 270px); */
+.conteudo-playlist {
+    max-width: 1240px;
+    min-height: 100vh;
+    margin-inline: auto;
+    padding: 46px clamp(16px, 5vw, 55px);
     color: var(--branco);
 }
-
-/* PÁGINA DA BIBLIOTECA */
-
-
-.conteudo-playlist {
-    /* margin-left: 150px; */
-    padding: 50px 45px 50px;
-    width: calc(100% - 270px);
-    min-height: 100vh;
-    box-sizing: border-box;
-}
-
-
-/* BIBLIOTECA */
-
-
-.biblioteca {
-    width: 100%;
-}
-
-
-/* TOPO */
-
 
 .topo-biblioteca {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 35px;
-}
-
-
-.titulo-biblioteca h1 {
-    color: var(--branco);
-    font-size: 32px;
-    margin: 0;
-}
-
-
-.titulo-biblioteca p {
-    color: var(--cinza);
-    font-size: 15px;
-    margin-top: 8px;
-}
-
-
-/* BOTÃO CRIAR */
-
-
-.btn-criar-playlist {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-
-    padding: 12px 20px;
-    border: none;
-    border-radius: 25px;
-
-
-    background-color: var(--destaque);
-    color: white;
-
-
-    font-size: 15px;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-
-.btn-criar-playlist span {
-    font-size: 23px;
-    line-height: 15px;
-}
-
-
-.btn-criar-playlist:hover {
-    transform: scale(1.05);
-    filter: brightness(1.1);
-}
-
-.organizacao-playlist {
-    margin-top: 90px;
-}
-
-
-/* FILTROS */
-
-
-.filtros-playlist {
-    display: flex;
-    gap: 12px;
-    margin-bottom: 35px;
-    /* margin-top: 50px; */
     flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 24px;
 }
 
+.topo-biblioteca h1 {
+    font-size: clamp(24px, 4vw, 32px);
+}
+
+.criar-playlist summary,
+.organizacao-playlist button,
+.criar-playlist button {
+    padding: 10px 15px;
+    border-radius: 20px;
+    background-color: var(--destaque);
+    color: var(--branco);
+    cursor: pointer;
+}
+
+.criar-playlist form {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.criar-playlist input,
+.organizacao-playlist select {
+    max-width: 100%;
+    padding: 10px 12px;
+    border: none;
+    border-radius: 12px;
+    background-color: #343746;
+    color: var(--branco);
+}
+
+.filtros-playlist,
+.organizacao-playlist {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
 
 .filtro {
-    border: none;
+    padding: 10px 18px;
     border-radius: 25px;
-
-
-    padding: 10px 23px;
-
-
     background-color: #343746;
-    color: white;
-
-
+    color: var(--branco);
     font-size: 14px;
-    cursor: pointer;
-    transition: 0.3s;
+    text-decoration: none;
 }
-
 
 .filtro:hover {
     background-color: #505365;
 }
 
-
 .filtro.ativo {
     background-color: var(--destaque);
-    color: white;
 }
-
-
-/* ORGANIZAÇÃO */
-
-
-.organizacao-playlist {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 25px;
-}
-
-
-.organizacao-playlist h2 {
-    color: var(--branco);
-    font-size: 22px;
-    margin: 0;
-}
-
-
-.organizacao-playlist select {
-    background-color: #343746;
-    color: white;
-
-
-    border: none;
-    border-radius: 20px;
-
-
-    padding: 10px 15px;
-    outline: none;
-    cursor: pointer;
-}
-
-
-/* GRADE DE PLAYLISTS */
-
 
 .grade-playlists {
     display: grid;
-    grid-template-columns: repeat(4, 170px);
-    gap: 35px;
-    margin-top: 150px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
 }
-
-
-/* CARD */
-
 
 .playlist-item {
     min-width: 0;
-    cursor: pointer;
-    transition: 0.3s;
 }
 
-
-.playlist-item:hover {
-    transform: translateY(-5px);
+.playlist-item a {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.2s ease;
 }
 
+.playlist-item a:hover {
+    transform: translateY(-4px);
+}
 
-/* CAPA */
-
+.playlist-item a[aria-current] .capa-playlist {
+    outline: 2px solid var(--destaque);
+    outline-offset: 2px;
+}
 
 .capa-playlist {
-    width: 170px;
-    height: 170px;
-
-
-    position: relative;
+    aspect-ratio: 1;
     overflow: hidden;
-
-
     border-radius: 12px;
-    /* background: linear-gradient(135deg, #383B59, #B94E87); */
+    background-color: #343746;
 }
 
-
 .capa-playlist img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    display: block;
 }
-
 
 .capa-favoritas {
-    /* background: linear-gradient(135deg, #263A72, #C43C83); */
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-color: #0000;
+    display: grid;
+    place-items: center;
+    background-color: var(--vinho);
 }
-
 
 .capa-favoritas img {
-    width: 55%;
-    height: 55%;
+    width: 60%;
+    height: 60%;
     object-fit: contain;
 }
-
-
-/* CAPA DE ARTISTA */
-
 
 .capa-artista {
     border-radius: 50%;
 }
 
-
-/* BOTÃO PLAY */
-
-
-.play-playlist {
-    position: absolute;
-    bottom: 12px;
-    right: 12px;
-
-
-    width: 48px;
-    height: 48px;
-
-
-    border: none;
-    border-radius: 50%;
-
-
-    background-color: var(--destaque);
-    color: white;
-
-
-    font-size: 17px;
-    cursor: pointer;
-
-
-    opacity: 0;
-    transform: translateY(10px);
-    transition: 0.3s;
-}
-
-
-.playlist-item:hover .play-playlist {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-
-/* INFORMAÇÕES */
-
-
 .playlist-item h3 {
-    color: var(--branco);
+    margin: 12px 0 4px;
     font-size: 17px;
-
-
-    margin: 13px 0 6px;
+    overflow-wrap: anywhere;
 }
 
+.playlist-item p,
+.musicas-playlist span {
+    color: #c3c6d4;
+    font-size: 14px;
+}
 
-.playlist-item p {
-    color: var(--cinza);
-    font-size: 13px;
+.musicas-playlist {
+    margin-top: 35px;
+}
 
+.musicas-playlist h2 {
+    margin-bottom: 14px;
+}
 
-    margin: 0;
+.musicas-playlist ol {
+    padding-left: 25px;
+}
+
+.musicas-playlist li {
+    padding: 6px 0;
+}
+
+@media (max-width: 950px) {
+    .grade-playlists {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .grade-playlists {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+}
+
+@media (max-width: 460px) {
+    .grade-playlists {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .footer {
+        padding-inline: 20px;
+    }
+
+    .footer-cima-dir {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .logo-footer {
+        max-width: 100%;
+    }
+
+    .footer .esq {
+        flex-wrap: wrap;
+    }
 }
